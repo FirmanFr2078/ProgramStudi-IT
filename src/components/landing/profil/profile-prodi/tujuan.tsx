@@ -1,15 +1,11 @@
 import { Reveal } from "@/components/landing/reveal"
+import { SectionHeading } from "@/components/landing/section-heading"
 
 export function Tujuan({ items }: { items: string[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
       <Reveal>
-        <span className="text-sm font-medium text-primary">
-          Tujuan
-        </span>
-        <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Tujuan program studi
-        </h2>
+        <SectionHeading title="Tujuan program studi" />
       </Reveal>
 
       <div className="mt-8 divide-y divide-border border-y border-border">

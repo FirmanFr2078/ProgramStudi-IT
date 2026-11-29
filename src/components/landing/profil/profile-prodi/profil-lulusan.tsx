@@ -7,6 +7,7 @@ import {
 } from "lucide-react"
 
 import { Reveal } from "@/components/landing/reveal"
+import { SectionHeading } from "@/components/landing/section-heading"
 import type { ProfilLulusanItem } from "@/lan-types"
 
 const roleIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -20,12 +21,7 @@ export function ProfilLulusan({ items }: { items: ProfilLulusanItem[] }) {
   return (
     <section id="profil-lulusan" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
       <Reveal>
-        <span className="text-sm font-medium text-primary">
-          Lulusan
-        </span>
-        <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Jadi apa setelah lulus?
-        </h2>
+        <SectionHeading title="Jadi apa setelah lulus?" />
       </Reveal>
 
       <div className="mt-8 grid gap-x-8 sm:grid-cols-2">

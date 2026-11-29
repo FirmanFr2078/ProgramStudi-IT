@@ -1,15 +1,15 @@
 import { Reveal } from "@/components/landing/reveal"
+import { SectionHeading } from "@/components/landing/section-heading"
 import type { OrgPosition } from "@/lan-types"
 
 export function Tupoksi({ items }: { items: OrgPosition[] }) {
   return (
     <section className="mx-auto max-w-6xl border-t border-border px-4 py-12 sm:px-6 md:py-16">
       <Reveal>
-        <div>
-          <p className="text-sm font-medium text-primary">Tupoksi</p>
-          <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">Peran dan tanggung jawab</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Rincian berikut menjelaskan tanggung jawab tiap posisi dalam pengelolaan kegiatan akademik dan administrasi program studi.</p>
-        </div>
+        <SectionHeading
+          title="Peran dan tanggung jawab"
+          description="Rincian berikut menjelaskan tanggung jawab tiap posisi dalam pengelolaan kegiatan akademik dan administrasi program studi."
+        />
       </Reveal>
 
       <div className="mt-10 md:mt-12">

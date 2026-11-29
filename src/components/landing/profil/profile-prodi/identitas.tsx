@@ -1,18 +1,14 @@
 import { cn } from "cn"
 
 import { Reveal } from "@/components/landing/reveal"
+import { SectionHeading } from "@/components/landing/section-heading"
 import type { IdentitasItem } from "@/lan-types"
 
 export function Identitas({ items }: { items: IdentitasItem[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
       <Reveal>
-        <span className="text-sm font-medium text-primary">
-          Identitas
-        </span>
-        <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Identitas program studi
-        </h2>
+        <SectionHeading title="Identitas program studi" />
       </Reveal>
 
       <Reveal delay={100} className="mt-8 border-y border-border">

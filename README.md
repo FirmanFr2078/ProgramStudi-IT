@@ -1,5 +1,5 @@
 
-```bash
+```
 web-prodi
 ├─ AGENTS.md
 ├─ components.json
@@ -379,6 +379,7 @@ web-prodi
 │  │  │  │     ├─ filter.tsx
 │  │  │  │     └─ list.tsx
 │  │  │  ├─ mobile-nav.tsx
+│  │  │  ├─ page-breadcrumb.tsx
 │  │  │  ├─ page-header.tsx
 │  │  │  ├─ pendidikan
 │  │  │  │  ├─ jadwal
@@ -418,7 +419,8 @@ web-prodi
 │  │  │  │  └─ tendik
 │  │  │  │     ├─ tendik-card.tsx
 │  │  │  │     └─ tendik-detail.tsx
-│  │  │  └─ search-page.tsx
+│  │  │  ├─ search-page.tsx
+│  │  │  └─ section-heading.tsx
 │  │  ├─ nav-projects.tsx
 │  │  ├─ team-switcher.tsx
 │  │  ├─ theme-toggle.tsx
@@ -448,6 +450,7 @@ web-prodi
 │  │  ├─ dashboard-nav.ts
 │  │  ├─ faq.ts
 │  │  ├─ focus-areas.ts
+│  │  ├─ nav-icons.ts
 │  │  ├─ organisasi-mahasiswa.ts
 │  │  ├─ site.ts
 │  │  ├─ stats.ts
@@ -513,6 +516,18 @@ web-prodi
 │  │  │  ├─ kabar
 │  │  │  │  ├─ use-kabar-form.ts
 │  │  │  │  └─ use-kabar-list.ts
+│  │  │  ├─ kerja-sama
+│  │  │  │  ├─ api.ts
+│  │  │  │  ├─ use-berkas.ts
+│  │  │  │  ├─ use-kegiatan-form.ts
+│  │  │  │  ├─ use-kegiatan-list.ts
+│  │  │  │  ├─ use-kode-unduh.ts
+│  │  │  │  ├─ use-mitra-form.ts
+│  │  │  │  ├─ use-mitra-list.ts
+│  │  │  │  ├─ use-naskah-form.ts
+│  │  │  │  ├─ use-naskah-list.ts
+│  │  │  │  ├─ use-naskah-opsi.ts
+│  │  │  │  └─ use-referensi.ts
 │  │  │  ├─ profil
 │  │  │  │  └─ use-profil-form.ts
 │  │  │  ├─ sdm
