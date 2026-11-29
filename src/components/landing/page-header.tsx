@@ -15,11 +15,14 @@ type Crumb = { label: string; href?: string }
 
 export function PageHeader({
   eyebrow,
+  showEyebrow = true,
   title,
   description,
   breadcrumbs,
 }: {
   eyebrow: string
+  /** Set false untuk menyembunyikan teks kecil di atas judul (mis. kalau sudah sama dengan breadcrumb). */
+  showEyebrow?: boolean
   title: string
   description?: string
   breadcrumbs: Crumb[]
@@ -51,10 +54,18 @@ export function PageHeader({
       </Breadcrumb>
 
       <Reveal>
-        <p className="mt-4 font-mono text-xs tracking-[0.35em] text-lavender uppercase">
-          {eyebrow}
-        </p>
-        <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
+        {showEyebrow && (
+          <p className="mt-4 font-mono text-xs tracking-[0.35em] text-lavender uppercase">
+            {eyebrow}
+          </p>
+        )}
+        <h1
+          className={
+            showEyebrow
+              ? "mt-2 font-heading text-3xl font-extrabold sm:text-4xl"
+              : "mt-4 font-heading text-3xl font-extrabold sm:text-4xl"
+          }
+        >
           {title}
         </h1>
         {description && (

@@ -1,12 +1,13 @@
-import Link from "next/link";
+import Link from "next/link"
 
-import { footerNav, siteConfig } from "@/config/site";
+import { footerLinks, siteConfig } from "@/config/site"
 
 export function Footer() {
   return (
     <footer className="border-t bg-card/40">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-3 lg:col-span-1">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1fr_1.8fr_1fr] lg:gap-12">
+        {/* identitas */}
+        <div className="order-1 flex flex-col gap-3">
           <div className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-lg bg-lime font-mono text-sm font-bold text-black">
               &lt;/&gt;
@@ -24,27 +25,30 @@ export function Footer() {
           </p>
         </div>
 
-        {footerNav.map((group) => (
-          <div key={group.title} className="flex flex-col gap-3">
-            <h2 className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-              {group.title}
-            </h2>
-            <ul className="flex flex-col gap-2">
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {/* semua halaman, tanpa kategori (diturunkan otomatis dari mainNav) */}
+        <nav
+          aria-label="Semua halaman"
+          className="order-3 flex flex-col gap-3 md:col-span-2 lg:order-2 lg:col-span-1"
+        >
+          <h2 className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+            Halaman
+          </h2>
+          <ul className="columns-2 gap-x-8 sm:columns-3">
+            {footerLinks.map((link) => (
+              <li key={link.href} className="break-inside-avoid py-1">
+                <Link
+                  href={link.href}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <div className="flex flex-col gap-3">
+        {/* kontak */}
+        <div className="order-2 flex flex-col gap-3 lg:order-3">
           <h2 className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
             Kontak
           </h2>
@@ -82,5 +86,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  );
+  )
 }

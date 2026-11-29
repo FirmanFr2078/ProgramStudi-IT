@@ -1,5 +1,5 @@
 
-```
+```bash
 web-prodi
 ├─ AGENTS.md
 ├─ components.json
@@ -90,6 +90,8 @@ web-prodi
 │  │  │  └─ migration.sql
 │  │  ├─ 20261127234039_kode_unduh_pratinjau
 │  │  │  └─ migration.sql
+│  │  ├─ 20261128065027_fasilitas_berkas_kolom
+│  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
 │  └─ seed.ts
@@ -108,8 +110,73 @@ web-prodi
 │  │  │  └─ login
 │  │  │     └─ page.tsx
 │  │  ├─ (landing)
+│  │  │  ├─ cari
+│  │  │  │  └─ page.tsx
+│  │  │  ├─ fasilitas
+│  │  │  │  ├─ gedung
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ laboratorium
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ perpustakaan
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ ruang-kelas
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ sarana-administrasi
+│  │  │  │     └─ page.tsx
+│  │  │  ├─ informasi
+│  │  │  │  ├─ event
+│  │  │  │  │  ├─ page.tsx
+│  │  │  │  │  └─ [slug]
+│  │  │  │  │     └─ page.tsx
+│  │  │  │  ├─ kabar
+│  │  │  │  │  ├─ page.tsx
+│  │  │  │  │  └─ [slug]
+│  │  │  │  │     └─ page.tsx
+│  │  │  │  ├─ kontak
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ pendaftaran
+│  │  │  │     └─ page.tsx
 │  │  │  ├─ layout.tsx
-│  │  │  └─ page.tsx
+│  │  │  ├─ mahasiswa
+│  │  │  │  ├─ alumni
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ organisasi
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ prestasi
+│  │  │  │     └─ page.tsx
+│  │  │  ├─ page.tsx
+│  │  │  ├─ pendidikan
+│  │  │  │  ├─ jadwal
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ kalender
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ kurikulum
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ mbkm
+│  │  │  │     └─ page.tsx
+│  │  │  ├─ profil
+│  │  │  │  ├─ kerja-sama
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ profil-prodi
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ struktur-organisasi
+│  │  │  │     └─ page.tsx
+│  │  │  ├─ riset
+│  │  │  │  ├─ hki
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  ├─ penelitian
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ pengabdian
+│  │  │  │     └─ page.tsx
+│  │  │  └─ sdm
+│  │  │     ├─ dosen
+│  │  │     │  ├─ page.tsx
+│  │  │     │  └─ [slug]
+│  │  │     │     └─ page.tsx
+│  │  │     └─ tendik
+│  │  │        ├─ page.tsx
+│  │  │        └─ [slug]
+│  │  │           └─ page.tsx
 │  │  ├─ api
 │  │  │  ├─ auth
 │  │  │  │  ├─ login
@@ -147,6 +214,52 @@ web-prodi
 │  │  │     │  │  └─ route.ts
 │  │  │     │  └─ [id]
 │  │  │     │     └─ route.ts
+│  │  │     ├─ kerja-sama
+│  │  │     │  ├─ berkas
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  ├─ upload
+│  │  │     │  │  │  └─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     ├─ route.ts
+│  │  │     │  │     ├─ unduh
+│  │  │     │  │     │  └─ route.ts
+│  │  │     │  │     └─ utama
+│  │  │     │  │        └─ route.ts
+│  │  │     │  ├─ kegiatan
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ route.ts
+│  │  │     │  ├─ kode
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ cabut
+│  │  │     │  │        └─ route.ts
+│  │  │     │  ├─ mitra
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  ├─ upload
+│  │  │     │  │  │  └─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ route.ts
+│  │  │     │  ├─ naskah
+│  │  │     │  │  ├─ opsi
+│  │  │     │  │  │  └─ route.ts
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  ├─ upload-preview
+│  │  │     │  │  │  └─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     ├─ kode
+│  │  │     │  │     │  └─ route.ts
+│  │  │     │  │     └─ route.ts
+│  │  │     │  ├─ referensi
+│  │  │     │  │  ├─ bentuk
+│  │  │     │  │  │  ├─ route.ts
+│  │  │     │  │  │  └─ [id]
+│  │  │     │  │  │     └─ route.ts
+│  │  │     │  │  └─ kategori
+│  │  │     │  │     ├─ route.ts
+│  │  │     │  │     └─ [id]
+│  │  │     │  │        └─ route.ts
+│  │  │     │  └─ unduh
+│  │  │     │     └─ route.ts
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
 │  │  │     ├─ sdm
@@ -159,6 +272,14 @@ web-prodi
 │  │  │     └─ struktur
 │  │  │        └─ route.ts
 │  │  ├─ dashboard
+│  │  │  ├─ fasilitas
+│  │  │  │  ├─ page.tsx
+│  │  │  │  ├─ tambah
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ [id]
+│  │  │  │     ├─ edit
+│  │  │  │     │  └─ page.tsx
+│  │  │  │     └─ page.tsx
 │  │  │  ├─ kabar
 │  │  │  │  ├─ page.tsx
 │  │  │  │  ├─ tambah
@@ -188,6 +309,11 @@ web-prodi
 │  │  │  └─ login-form.tsx
 │  │  ├─ dashboard
 │  │  │  ├─ app-sidebar.tsx
+│  │  │  ├─ fasilitas
+│  │  │  │  ├─ fasilitas-detail-view.tsx
+│  │  │  │  ├─ fasilitas-form.tsx
+│  │  │  │  ├─ fasilitas-list-view.tsx
+│  │  │  │  └─ kategori-manager-dialog.tsx
 │  │  │  ├─ kabar
 │  │  │  │  ├─ kabar-form.tsx
 │  │  │  │  └─ kabar-list-view.tsx
@@ -218,20 +344,84 @@ web-prodi
 │  │  │     └─ tupoksi-section.tsx
 │  │  ├─ landing
 │  │  │  ├─ dokumen-list.tsx
+│  │  │  ├─ fasilitas
+│  │  │  │  ├─ card.tsx
+│  │  │  │  └─ grid.tsx
 │  │  │  ├─ footer.tsx
 │  │  │  ├─ header.tsx
 │  │  │  ├─ home
+│  │  │  │  ├─ count-up.tsx
 │  │  │  │  ├─ cta.tsx
 │  │  │  │  ├─ faq.tsx
 │  │  │  │  ├─ focus-areas.tsx
 │  │  │  │  ├─ hero.tsx
 │  │  │  │  ├─ latest-news.tsx
 │  │  │  │  └─ stats.tsx
+│  │  │  ├─ informasi
+│  │  │  │  ├─ contact-form.tsx
+│  │  │  │  ├─ event
+│  │  │  │  │  ├─ card.tsx
+│  │  │  │  │  ├─ detail.tsx
+│  │  │  │  │  ├─ list-skeleton.tsx
+│  │  │  │  │  └─ list.tsx
+│  │  │  │  ├─ filter.tsx
+│  │  │  │  └─ kabar
+│  │  │  │     ├─ card.tsx
+│  │  │  │     ├─ detail.tsx
+│  │  │  │     ├─ list-skeleton.tsx
+│  │  │  │     └─ list.tsx
+│  │  │  ├─ mahasiswa
+│  │  │  │  ├─ alumni
+│  │  │  │  │  ├─ summary.tsx
+│  │  │  │  │  └─ table.tsx
+│  │  │  │  └─ prestasi
+│  │  │  │     ├─ card.tsx
+│  │  │  │     ├─ filter.tsx
+│  │  │  │     └─ list.tsx
 │  │  │  ├─ mobile-nav.tsx
 │  │  │  ├─ page-header.tsx
-│  │  │  └─ reveal.tsx
+│  │  │  ├─ pendidikan
+│  │  │  │  ├─ jadwal
+│  │  │  │  │  └─ day-schedule.tsx
+│  │  │  │  ├─ kalender
+│  │  │  │  │  └─ tanggal-penting.tsx
+│  │  │  │  ├─ kurikulum
+│  │  │  │  │  └─ semester-table.tsx
+│  │  │  │  └─ mbkm
+│  │  │  │     ├─ bentuk-kegiatan.tsx
+│  │  │  │     ├─ langkah-list.tsx
+│  │  │  │     └─ mitra-preview.tsx
+│  │  │  ├─ profil
+│  │  │  │  ├─ kerja-sama
+│  │  │  │  │  ├─ card.tsx
+│  │  │  │  │  ├─ detail-sheet.tsx
+│  │  │  │  │  ├─ filter.tsx
+│  │  │  │  │  └─ list.tsx
+│  │  │  │  ├─ organisasi
+│  │  │  │  │  ├─ org-chart-canvas.tsx
+│  │  │  │  │  ├─ org-chart.tsx
+│  │  │  │  │  └─ tupoksi.tsx
+│  │  │  │  └─ profile-prodi
+│  │  │  │     ├─ identitas.tsx
+│  │  │  │     ├─ profil-lulusan.tsx
+│  │  │  │     ├─ sambutan.tsx
+│  │  │  │     ├─ tujuan.tsx
+│  │  │  │     └─ visi-misi.tsx
+│  │  │  ├─ reveal.tsx
+│  │  │  ├─ riset
+│  │  │  │  ├─ hki-table.tsx
+│  │  │  │  └─ riset-table.tsx
+│  │  │  ├─ sdm
+│  │  │  │  ├─ dosen
+│  │  │  │  │  ├─ dosen-card.tsx
+│  │  │  │  │  └─ dosen-detail.tsx
+│  │  │  │  └─ tendik
+│  │  │  │     ├─ tendik-card.tsx
+│  │  │  │     └─ tendik-detail.tsx
+│  │  │  └─ search-page.tsx
 │  │  ├─ nav-projects.tsx
 │  │  ├─ team-switcher.tsx
+│  │  ├─ theme-toggle.tsx
 │  │  └─ ui
 │  │     ├─ alert-dialog.tsx
 │  │     ├─ avatar.tsx
@@ -263,8 +453,25 @@ web-prodi
 │  │  ├─ stats.ts
 │  │  └─ structural-roles.ts
 │  ├─ data
+│  │  ├─ alumni.ts
+│  │  ├─ dosen.ts
+│  │  ├─ event.ts
+│  │  ├─ fasilitas.ts
+│  │  ├─ hki.ts
+│  │  ├─ jadwal.ts
 │  │  ├─ kabar.ts
-│  │  └─ stats.ts
+│  │  ├─ kalender.ts
+│  │  ├─ kerja-sama.ts
+│  │  ├─ kurikulum.ts
+│  │  ├─ mbkm.ts
+│  │  ├─ organisasi.ts
+│  │  ├─ pendaftaran.ts
+│  │  ├─ penelitian.ts
+│  │  ├─ pengabdian.ts
+│  │  ├─ prestasi.ts
+│  │  ├─ profile.ts
+│  │  ├─ stats.ts
+│  │  └─ tendik.ts
 │  ├─ database
 │  │  ├─ dosen.ts
 │  │  ├─ fasilitas
@@ -280,7 +487,9 @@ web-prodi
 │  │  ├─ kerja-sama
 │  │  │  ├─ berkas.ts
 │  │  │  ├─ enums.ts
+│  │  │  ├─ index.ts
 │  │  │  ├─ kegiatan.ts
+│  │  │  ├─ kode-unduh.ts
 │  │  │  ├─ mitra.ts
 │  │  │  ├─ naskah.ts
 │  │  │  ├─ publik-builder.ts
@@ -314,6 +523,30 @@ web-prodi
 │  │  ├─ use-mobile.ts
 │  │  ├─ use-pagination.ts
 │  │  └─ use-table-filter.ts
+│  ├─ lan-types
+│  │  ├─ alumni.ts
+│  │  ├─ auth.ts
+│  │  ├─ dokumen.ts
+│  │  ├─ dosen.ts
+│  │  ├─ event.ts
+│  │  ├─ fasilitas.ts
+│  │  ├─ hki.ts
+│  │  ├─ index.ts
+│  │  ├─ jadwal.ts
+│  │  ├─ kabar.ts
+│  │  ├─ kalender.ts
+│  │  ├─ kerja-sama.ts
+│  │  ├─ kurikulum.ts
+│  │  ├─ mbkm.ts
+│  │  ├─ navigation.ts
+│  │  ├─ organisasi.ts
+│  │  ├─ pendaftaran.ts
+│  │  ├─ prestasi.ts
+│  │  ├─ profile.ts
+│  │  ├─ riset.ts
+│  │  ├─ site.ts
+│  │  ├─ stats.ts
+│  │  └─ tendik.ts
 │  ├─ lib
 │  │  ├─ activity-log.ts
 │  │  ├─ api-response.ts
@@ -325,6 +558,7 @@ web-prodi
 │  │  ├─ kerja-sama-kode.ts
 │  │  ├─ kerja-sama-status.ts
 │  │  ├─ kerja-sama-storage.ts
+│  │  ├─ nav.ts
 │  │  ├─ permissions.ts
 │  │  ├─ prisma.ts
 │  │  ├─ session.ts

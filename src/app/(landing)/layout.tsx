@@ -7,9 +7,9 @@ export default function LandingLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="theme-landing flex flex-1 flex-col">
+    <div className="theme-landing flex min-h-svh flex-col">
       <Header />
-      <main className="flex-1 pt-24">{children}</main>
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   )

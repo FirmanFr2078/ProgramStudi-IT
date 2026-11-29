@@ -139,36 +139,42 @@ html:has(.theme-landing),
   --c-black: #000000;
   --c-white: #ffffff;
   --c-plum: #0d0c12;
-  --c-plum-card: #181422;
+  --c-plum-card: #171e26;
   --c-plum-pop: #1e1a29;
   --c-plum-muted: #221d2d;
-  --c-lilac: #d6c6f7;
+  --c-lilac: #8bd3f2;
   --c-pearl: #f3ebff;
   --c-ink: #15101d;
-  --c-lime: #c6ff33;
-  --c-orange: #fb5607;
+  --c-lime: #8bd3f2;
+  --c-orange: #fb8b5c;
   --c-violet: #7d39eb;
   --c-violet-alt: #8338ec;
-  --c-mist: #ece8f4;
+  --c-mist: #e8f1f5;
 
-  --background: var(--c-plum);
-  --foreground: var(--c-mist);
-  --card: var(--c-plum-card);
-  --card-foreground: var(--c-mist);
-  --popover: var(--c-plum-pop);
-  --popover-foreground: var(--c-mist);
-  --primary: var(--c-lilac);
-  --primary-foreground: var(--c-ink);
-  --secondary: var(--c-plum-muted);
-  --secondary-foreground: var(--c-mist);
-  --muted: var(--c-plum-muted);
-  --muted-foreground: color-mix(in oklab, var(--c-mist) 60%, transparent);
-  --accent: color-mix(in oklab, var(--c-lilac) 10%, var(--background));
-  --accent-foreground: var(--c-mist);
+  --background: #090d12;
+  --foreground: #e8f1f5;
+  --card: #131a22;
+  --card-foreground: #e8f1f5;
+  --popover: #1b242d;
+  --popover-foreground: #e8f1f5;
+  --primary: #87ceeb;
+  --primary-foreground: #10202a;
+  --secondary: #202a34;
+  --secondary-foreground: #e8f1f5;
+  --muted: #1a222b;
+  --muted-foreground: #a6b7c1;
+  --accent: #243d4d;
+  --accent-foreground: #e8f1f5;
   --destructive: var(--c-orange);
-  --border: color-mix(in oklab, var(--c-lilac) 14%, transparent);
-  --input: color-mix(in oklab, var(--c-lilac) 20%, transparent);
-  --ring: var(--c-lime);
+  --border: #33434e;
+  --input: #40525e;
+  --ring: #8bd3f2;
+
+  --chart-1: var(--c-lilac);
+  --chart-2: var(--c-lime);
+  --chart-3: var(--c-orange);
+  --chart-4: var(--c-violet);
+  --chart-5: var(--c-mist);
 
   --sidebar: var(--card);
   --sidebar-foreground: var(--c-mist);
@@ -182,9 +188,9 @@ html:has(.theme-landing),
   --primary-hover: color-mix(in oklab, var(--c-lilac) 70%, var(--c-white));
   --text-accent: #c9b9ee;
 
-  --glow-fill: rgb(76, 67, 104);
-  --glow-fill-hover: rgb(106, 88, 168);
-  --glow-text: var(--c-pearl);
+  --glow-fill: #8bd3f2;
+  --glow-fill-hover: #b2e5fa;
+  --glow-text: #0f141a;
 }
 
 @layer base {
@@ -212,6 +218,10 @@ html:has(.theme-landing),
 .theme-landing {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* Glow latar hanya untuk dashboard (ungu). Landing dibiarkan rata seperti versi lama. */
+.theme-dashboard {
   background-image: radial-gradient(
     70% 45% at 50% -5%,
     color-mix(in oklab, var(--c-lilac) 9%, transparent),

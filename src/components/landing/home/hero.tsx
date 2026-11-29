@@ -102,7 +102,11 @@ function TunnelGrid() {
 
 export function Hero() {
   return (
-    <section className="scanlines relative isolate mx-auto flex min-h-[calc(100svh-6rem)] max-w-7xl flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-32 md:pb-20">
+    // Header sticky (top-3 / sm:top-4, tinggi h-14) tampil lebih rendah dari ruang
+    // layout-nya. mt-* di sini memberi jarak antara header dan bingkai hero.
+    // min-h = 100svh - header (3.5rem) - mt - sisa napas di bawah, jadi hero tetap
+    // pas satu layar. Kalau mt diubah, ubah angka min-h ikut.
+    <section className="scanlines relative isolate mx-auto mt-6 flex min-h-[calc(100svh-6rem)] max-w-7xl flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-16 sm:mt-8 sm:min-h-[calc(100svh-7rem)] sm:px-6 sm:pt-28 sm:pb-20">
       {/* latar grid lorong */}
       <TunnelGrid />
 
@@ -166,7 +170,6 @@ export function Hero() {
         />
       ))}
 
-
       {/* isi */}
       <div className="relative z-10 flex max-w-4xl flex-col items-center gap-[2.6vh] text-center">
         <Reveal>
@@ -184,7 +187,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={100} className="flex flex-col items-center gap-[1.4vh]">
-          <p className="font-mono text-xs tracking-[0.35em] text-lavender uppercase">
+          <p className="font-mono text-xs tracking-[0.2em] text-lavender uppercase">
             Program Studi
           </p>
           <h1
@@ -201,7 +204,7 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={200}>
-          <p className="border border-input px-4 py-2 font-mono text-[11px] tracking-[0.25em] uppercase sm:text-xs">
+          <p className="border border-input px-4 py-2 font-mono text-[11px] tracking-[0.15em] uppercase sm:text-xs">
             Belajar · Meneliti · <span className="text-lime">Berkarya</span>
           </p>
         </Reveal>
@@ -211,7 +214,7 @@ export function Hero() {
             href="/profil/profil-prodi"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "glow h-11 rounded-full px-6 text-sm",
+              "rounded-md px-6 text-sm",
             )}
           >
             Kenali Prodi
@@ -220,7 +223,7 @@ export function Hero() {
             href="/informasi/pendaftaran"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-11 rounded-full px-6 text-sm",
+              "rounded-md px-6 text-sm",
             )}
           >
             Info Pendaftaran

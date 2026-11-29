@@ -1,4 +1,4 @@
-import type { Kabar } from "@/types"
+import type { Kabar } from "@/lan-types"
 
 const dummy: Kabar[] = [
   {

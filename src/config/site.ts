@@ -1,4 +1,4 @@
-import type { FooterGroup, SiteNavItem } from "@/types"
+import type { SiteNavItem, SiteNavLink } from "@/lan-types"
 
 export const siteConfig = {
   name: "Prodi TI", // nama sementara, ganti kapan saja
@@ -16,6 +16,11 @@ export const siteConfig = {
   ],
 }
 
+/**
+ * Satu-satunya sumber menu situs.
+ * Header & menu seluler memakai struktur berkategori ini apa adanya.
+ * Footer memakai `footerLinks` di bawah, yang diturunkan otomatis dari sini.
+ */
 export const mainNav: SiteNavItem[] = [
   { label: "Beranda", href: "/" },
   {
@@ -79,23 +84,16 @@ export const mainNav: SiteNavItem[] = [
   },
 ]
 
-export const footerNav: FooterGroup[] = [
-  {
-    title: "Jelajahi",
-    links: [
-      { label: "Profil Prodi", href: "/profil/profil-prodi" },
-      { label: "Dosen", href: "/sdm/dosen" },
-      { label: "Kurikulum", href: "/pendidikan/kurikulum" },
-      { label: "Kabar", href: "/informasi/kabar" },
-    ],
-  },
-  {
-    title: "Akademik",
-    links: [
-      { label: "Jadwal", href: "/pendidikan/jadwal" },
-      { label: "Kalender Akademik", href: "/pendidikan/kalender" },
-      { label: "MBKM", href: "/pendidikan/mbkm" },
-      { label: "Penelitian", href: "/riset/penelitian" },
-    ],
-  },
-]
+/**
+ * Semua halaman dari mainNav diratakan (tanpa kategori) untuk footer.
+ * Urutan mengikuti header; href yang kembar hanya diambil sekali.
+ */
+export const footerLinks: SiteNavLink[] = Array.from(
+  new Map(
+    mainNav
+      .flatMap<SiteNavLink>((item) =>
+        item.children ?? (item.href ? [{ label: item.label, href: item.href }] : []),
+      )
+      .map((link) => [link.href, link] as const),
+  ).values(),
+)
