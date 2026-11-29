@@ -46,7 +46,7 @@ export async function DosenDetail({
                 {dosen.jabatanFungsional}
               </span>
             </div>
-            <h1 className="mt-2 font-heading text-2xl font-extrabold sm:text-3xl">
+            <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
               {dosen.nama}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">

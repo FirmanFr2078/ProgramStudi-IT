@@ -29,7 +29,7 @@ export async function KabarDetail({
         >
           {kabar.kategori}
         </span>
-        <h1 className="mt-3 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
           {kabar.judul}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">

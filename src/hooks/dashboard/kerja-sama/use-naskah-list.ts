@@ -16,21 +16,26 @@ export function useNaskahList(options: { mitraId?: string } = {}) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true)
-    const result = await kerjaSamaFetch<NaskahAdmin[]>(url)
-    if (result.ok) {
-      setData(result.data)
-      setErrorMessage(null)
-    } else {
-      setErrorMessage(result.message)
-    }
-    setIsLoading(false)
+  const muatInti = useCallback(() => {
+    return kerjaSamaFetch<NaskahAdmin[]>(url).then((result) => {
+      if (result.ok) {
+        setData(result.data)
+        setErrorMessage(null)
+      } else {
+        setErrorMessage(result.message)
+      }
+      setIsLoading(false)
+    })
   }, [url])
 
+  const refresh = useCallback(() => {
+    setIsLoading(true)
+    return muatInti()
+  }, [muatInti])
+
   useEffect(() => {
-    refresh()
-  }, [refresh])
+    muatInti()
+  }, [muatInti])
 
   /**
    * Menghapus naskah ikut menghapus semua kegiatan dan berkasnya. Dialog konfirmasi

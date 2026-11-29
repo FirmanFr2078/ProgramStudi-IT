@@ -16,10 +16,8 @@ function useReferensi<TItem extends { id: string }, TInput>(path: "kategori" | "
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
 
-  const refresh = useCallback(
-    async (showLoading = true) => {
-      if (showLoading) setIsLoading(true)
-      const result = await kerjaSamaFetch<TItem[]>(url)
+  const muatInti = useCallback(() => {
+    return kerjaSamaFetch<TItem[]>(url).then((result) => {
       if (result.ok) {
         setData(result.data)
         setErrorMessage(null)
@@ -27,13 +25,20 @@ function useReferensi<TItem extends { id: string }, TInput>(path: "kategori" | "
         setErrorMessage(result.message)
       }
       setIsLoading(false)
+    })
+  }, [url])
+
+  const refresh = useCallback(
+    (showLoading = true) => {
+      if (showLoading) setIsLoading(true)
+      return muatInti()
     },
-    [url],
+    [muatInti],
   )
 
   useEffect(() => {
-    refresh()
-  }, [refresh])
+    muatInti()
+  }, [muatInti])
 
   async function simpan(method: "POST" | "PATCH", target: string, input: TInput) {
     setIsSaving(true)

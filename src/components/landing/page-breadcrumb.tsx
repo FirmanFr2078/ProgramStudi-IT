@@ -13,6 +13,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { getBreadcrumbs } from "@/lib/nav"
+import { cn } from "cn"
 
 /**
  * Breadcrumb otomatis: dibaca dari alamat halaman + `mainNav`.
@@ -21,10 +22,12 @@ import { getBreadcrumbs } from "@/lib/nav"
 export function PageBreadcrumb({
   current,
   showHome = false,
+  align = "start",
   className,
 }: {
   current?: string
   showHome?: boolean
+  align?: "start" | "center"
   className?: string
 }) {
   const pathname = usePathname()
@@ -35,7 +38,9 @@ export function PageBreadcrumb({
   return (
     <Breadcrumb className={className}>
       {/* flex-nowrap: breadcrumb tidak boleh turun baris; judul panjang dipotong (truncate) */}
-      <BreadcrumbList className="flex-nowrap gap-2 text-[13px]">
+      <BreadcrumbList
+        className={cn("flex-nowrap gap-2 text-[13px]", align === "center" && "justify-center")}
+      >
         {trail.map((crumb, index) => {
           const isLast = index === trail.length - 1
           return (

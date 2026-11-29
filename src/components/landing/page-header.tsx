@@ -1,13 +1,17 @@
+import { PageBanner } from "@/components/landing/page-banner"
 import { PageBreadcrumb } from "@/components/landing/page-breadcrumb"
 import { Reveal } from "@/components/landing/reveal"
+import { typography } from "@/components/landing/typography"
+import { cn } from "cn"
 
 type LegacyCrumb = { label: string; href?: string }
 
 /**
- * Kepala halaman untuk semua halaman biasa. Tiga lapis, masing-masing menjawab satu pertanyaan:
- *   1. Breadcrumb  -> "saya di mana?"   (otomatis dari menu, tidak diisi manual)
+ * Banner kepala halaman. Semua rata tengah, tiga lapis:
+ *   1. Breadcrumb  -> "saya di mana?"   (otomatis dari menu)
  *   2. Judul       -> "halaman apa ini?"
  *   3. Deskripsi   -> "isinya tentang apa?"
+ * Latar fotonya dari `public/banner/` (lihat page-banner.tsx).
  */
 export function PageHeader({
   title,
@@ -23,20 +27,23 @@ export function PageHeader({
   breadcrumbs?: LegacyCrumb[]
 }) {
   return (
-    // pt besar = jarak lega dari header melayang (header tampil sampai ±72px dari atas).
-    <section className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
-      <PageBreadcrumb />
+    // -mt-14 = tinggi header (h-14): banner naik ke belakang header melayang, jadi foto
+    // mulai dari tepi atas layar. Kalau tinggi header diubah, ubah angka ini juga.
+    <section className="relative isolate -mt-14 overflow-hidden">
+      <PageBanner />
 
-      <Reveal className="mt-6 sm:mt-8">
-        <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-          {title}
-        </h1>
-        {description && (
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-            {description}
-          </p>
-        )}
-      </Reveal>
+      <div className="mx-auto max-w-6xl px-4 pt-32 pb-16 text-center sm:px-6 sm:pt-36 sm:pb-20">
+        <PageBreadcrumb align="center" />
+
+        <Reveal className="mt-5 sm:mt-6">
+          <h1 className={cn(typography.h1, "mx-auto max-w-3xl")}>{title}</h1>
+          {description && (
+            <p className={cn(typography.lead, "mx-auto mt-4 max-w-2xl")}>
+              {description}
+            </p>
+          )}
+        </Reveal>
+      </div>
     </section>
   )
 }

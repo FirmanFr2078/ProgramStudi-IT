@@ -50,7 +50,7 @@ export async function TendikDetail({
                 {tendik.unitKerja}
               </span>
             </div>
-            <h1 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
               {tendik.nama}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">

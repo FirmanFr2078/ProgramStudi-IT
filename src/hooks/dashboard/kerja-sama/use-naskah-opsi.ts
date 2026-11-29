@@ -13,13 +13,21 @@ import { KERJA_SAMA_API, kerjaSamaFetch } from "./api"
  */
 export function useNaskahOpsi(mitraId: string) {
   const [state, setState] = useState<{ mitraId: string; data: NaskahOpsi[] } | null>(null)
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(() => Boolean(mitraId))
+
+  // `mitraId` berganti -> tandai loading SAAT RENDER (pola resmi React untuk "adjust
+  // state saat prop berubah"), bukan lewat efek, supaya tidak ada setState sinkron
+  // di dalam effect.
+  const [mitraIdSebelumnya, setMitraIdSebelumnya] = useState(mitraId)
+  if (mitraId !== mitraIdSebelumnya) {
+    setMitraIdSebelumnya(mitraId)
+    setIsLoading(Boolean(mitraId))
+  }
 
   useEffect(() => {
     if (!mitraId) return
 
     let batal = false
-    setIsLoading(true)
     kerjaSamaFetch<NaskahOpsi[]>(`${KERJA_SAMA_API}/naskah/opsi?mitraId=${mitraId}`).then(
       (result) => {
         if (batal) return // pilihan mitra sudah berganti sebelum respons datang

@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronsUpDownIcon, LogOutIcon, UserIcon } from "lucide-react";
 
+import { AkunDialog } from "@/components/dashboard/akun/akun-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useLogout } from "@/hooks/auth/use-logout";
 import {
@@ -24,6 +26,7 @@ import type { SessionUser } from "@/types";
 export function NavUser({ user }: { user: SessionUser }) {
   const { isMobile } = useSidebar()
   const { logout, isLoading } = useLogout()
+  const [akunOpen, setAkunOpen] = useState(false)
   const initials = user.name
     .split(" ")
     .map((w) => w[0])
@@ -49,48 +52,51 @@ export function NavUser({ user }: { user: SessionUser }) {
   );
 
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <SidebarMenuButton
-                size="lg"
-                className="bg-(--shell-user) transition-colors duration-200 hover:bg-(--shell-user)/70 aria-expanded:bg-(--shell-user)/70"
-              />
-            }
-          >
-            {identity}
-            <ChevronsUpDownIcon className="ml-auto size-4 text-(--shell-muted)" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            className="dash-portal w-fit min-w-56 ring-white/10"
-            side={isMobile ? "bottom" : "right"}
-            align="end"
-            sideOffset={4}
-          >
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  {identity}
-                </div>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <UserIcon />
-                Akun
+    <>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <SidebarMenuButton
+                  size="lg"
+                  className="bg-(--shell-user) transition-colors duration-200 hover:bg-(--shell-user)/70 aria-expanded:bg-(--shell-user)/70"
+                />
+              }
+            >
+              {identity}
+              <ChevronsUpDownIcon className="ml-auto size-4 text-(--shell-muted)" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              className="dash-portal w-fit min-w-56 ring-white/10"
+              side={isMobile ? "bottom" : "right"}
+              align="end"
+              sideOffset={4}
+            >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="p-0 font-normal">
+                  <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                    {identity}
+                  </div>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => setAkunOpen(true)}>
+                  <UserIcon />
+                  Akun
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => logout()} disabled={isLoading}>
+                <LogOutIcon />
+                {isLoading ? "Keluar..." : "Keluar"}
               </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => logout()} disabled={isLoading}>
-              <LogOutIcon />
-              {isLoading ? "Keluar..." : "Keluar"}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarMenuItem>
-    </SidebarMenu>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenuItem>
+      </SidebarMenu>
+      <AkunDialog open={akunOpen} onOpenChange={setAkunOpen} />
+    </>
   );
 }

@@ -4,6 +4,7 @@ import { getProgramProfile } from "@/data/profile";
 
 import { PageHeader } from "@/components/landing/page-header";
 import { Reveal } from "@/components/landing/reveal";
+import { SectionHeading } from "@/components/landing/section-heading";
 import { Sambutan } from "@/components/landing/profil/profile-prodi/sambutan";
 import { VisiMisi } from "@/components/landing/profil/profile-prodi/visi-misi";
 import { Tujuan } from "@/components/landing/profil/profile-prodi/tujuan";
@@ -23,27 +24,15 @@ export default async function ProfilPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Profil"
-        showEyebrow={false}
         title="Profil Program Studi"
         description="Sejarah, arah pendidikan, dan profil lulusan Teknik Informatika."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Profil" },
-          { label: "Profil Prodi" },
-        ]}
       />
 
       <Sambutan data={profile.sambutan} />
 
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">
         <Reveal>
-          <span className="text-sm font-medium text-primary">
-            Sejarah
-          </span>
-          <h2 className="mt-2 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Perjalanan kami
-          </h2>
+          <SectionHeading title="Perjalanan kami" />
         </Reveal>
         <Reveal delay={100} className="mt-6 flex flex-col gap-4 border-l-2 border-border pl-5">
           {profile.sejarah.map((p, i) => (

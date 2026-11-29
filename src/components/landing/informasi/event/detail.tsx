@@ -23,7 +23,7 @@ export async function EventDetail({
         <span className="w-fit rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">
           {event.kategori}
         </span>
-        <h1 className="mt-3 font-heading text-2xl font-extrabold sm:text-3xl">
+        <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
           {event.judul}
         </h1>
 

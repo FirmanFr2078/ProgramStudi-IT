@@ -19,21 +19,28 @@ export function useKegiatanList(options: { mitraId?: string; kerjaSamaId?: strin
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true)
-    const result = await kerjaSamaFetch<KegiatanAdmin[]>(url)
-    if (result.ok) {
-      setData(result.data)
-      setErrorMessage(null)
-    } else {
-      setErrorMessage(result.message)
-    }
-    setIsLoading(false)
+  // setState ada di dalam closure .then() -> aman dipanggil langsung dari efek mount.
+  const muatInti = useCallback(() => {
+    return kerjaSamaFetch<KegiatanAdmin[]>(url).then((result) => {
+      if (result.ok) {
+        setData(result.data)
+        setErrorMessage(null)
+      } else {
+        setErrorMessage(result.message)
+      }
+      setIsLoading(false)
+    })
   }, [url])
 
+  // Dipicu dari luar efek (tombol, komponen lain) -> boleh set isLoading(true) sinkron.
+  const refresh = useCallback(() => {
+    setIsLoading(true)
+    return muatInti()
+  }, [muatInti])
+
   useEffect(() => {
-    refresh()
-  }, [refresh])
+    muatInti()
+  }, [muatInti])
 
   async function deleteKegiatan(id: string) {
     setDeletingId(id)

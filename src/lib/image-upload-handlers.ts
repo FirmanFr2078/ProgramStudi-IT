@@ -27,7 +27,7 @@ const SIGNATURE_CHECKED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"
  * storage.ts memeriksa file.type dan nama file, dua-duanya dikirim klien
  * dan bisa dipalsukan. Di sini isi file dicek langsung lewat byte awalnya.
  */
-async function hasValidImageSignature(file: File) {
+export async function hasValidImageSignature(file: File) {
   const head = new Uint8Array(await file.slice(0, 12).arrayBuffer())
   const type = file.type.toLowerCase()
 

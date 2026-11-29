@@ -69,7 +69,7 @@ export default function KontakPage() {
           <p className="text-sm font-medium text-primary">
             Kontak
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
             Hubungi Kami
           </h1>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">

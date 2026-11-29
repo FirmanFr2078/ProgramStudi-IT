@@ -49,31 +49,42 @@ export function useKodeUnduh(naskahId: string, { pollingMs = POLLING_BAWAAN_MS }
   const [kodeBaru, setKodeBaru] = useState<KodeBaruTampil | null>(null)
   const [sekarang, setSekarang] = useState(() => Date.now())
 
-  // diam = true: pengambilan latar belakang (polling) -- tanpa kedip loading dan tanpa
-  // menimpa pesan error yang sedang tampil.
-  const muat = useCallback(
-    async (diam: boolean) => {
-      if (!diam) setIsLoading(true)
-      const result = await kerjaSamaFetch<KodeUnduhAdmin[]>(
-        `${KERJA_SAMA_API}/naskah/${naskahId}/kode`,
+  // setState ada di dalam closure .then() -> aman dipanggil langsung dari efek mount.
+  // `diam` tetap mengatur apakah error/isLoading ikut diupdate (dipakai untuk polling senyap).
+  const muatInti = useCallback(
+    (diam: boolean) => {
+      return kerjaSamaFetch<KodeUnduhAdmin[]>(`${KERJA_SAMA_API}/naskah/${naskahId}/kode`).then(
+        (result) => {
+          if (result.ok) {
+            setData(result.data)
+            if (!diam) setErrorMessage(null)
+          } else if (!diam) {
+            setErrorMessage(result.message)
+          }
+          if (!diam) setIsLoading(false)
+        },
       )
-      if (result.ok) {
-        setData(result.data)
-        if (!diam) setErrorMessage(null)
-      } else if (!diam) {
-        setErrorMessage(result.message)
-      }
-      if (!diam) setIsLoading(false)
     },
     [naskahId],
+  )
+
+  // Dipicu dari luar efek (tombol refresh, polling via setInterval) -> boleh set
+  // isLoading(true) sinkron.
+  const muat = useCallback(
+    (diam: boolean) => {
+      if (!diam) setIsLoading(true)
+      return muatInti(diam)
+    },
+    [muatInti],
   )
 
   const refresh = useCallback(() => muat(false), [muat])
 
   useEffect(() => {
-    muat(false)
-  }, [muat])
+    muatInti(false)
+  }, [muatInti])
 
+  // Detak 1 detik untuk hitung mundur, hanya selama ada kode di masa unduh.
   // Status dihitung ulang di browser dari tanggal, jadi hitung mundur 10 menit berjalan
   // tanpa menanyakan server tiap detik. Server tetap yang memutuskan sah-tidaknya kode
   // saat dipakai; ini hanya tampilan.
@@ -97,7 +108,6 @@ export function useKodeUnduh(naskahId: string, { pollingMs = POLLING_BAWAAN_MS }
     (kode) => kode.status === "Aktif" || kode.status === "Dalam Masa Unduh",
   )
 
-  // Detak 1 detik untuk hitung mundur, hanya selama ada kode di masa unduh.
   useEffect(() => {
     if (!adaMasaUnduh) return
     const timer = setInterval(() => setSekarang(Date.now()), 1000)

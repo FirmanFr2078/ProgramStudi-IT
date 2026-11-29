@@ -1,9 +1,9 @@
+import { typography } from "@/components/landing/typography"
 import { cn } from "cn"
 
 /**
  * Judul section di dalam halaman. Hanya dua lapis: judul + deskripsi (opsional).
- * Sengaja tanpa label kecil di atas judul, supaya tidak menggandakan breadcrumb
- * dan semua section di semua halaman terlihat seragam.
+ * Ukurannya diambil dari typography.ts, jadi sama di semua halaman.
  */
 export function SectionHeading({
   title,
@@ -16,14 +16,8 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      <h2 className="font-heading text-2xl font-bold tracking-tight text-balance sm:text-3xl">
-        {title}
-      </h2>
-      {description && (
-        <p className="mt-3 text-base leading-relaxed text-pretty text-muted-foreground">
-          {description}
-        </p>
-      )}
+      <h2 className={typography.h2}>{title}</h2>
+      {description && <p className={cn(typography.body, "mt-3")}>{description}</p>}
     </div>
   )
 }

@@ -12,21 +12,26 @@ export function useMitraList() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
-  const refresh = useCallback(async () => {
-    setIsLoading(true)
-    const result = await kerjaSamaFetch<MitraAdmin[]>(`${KERJA_SAMA_API}/mitra`)
-    if (result.ok) {
-      setData(result.data)
-      setErrorMessage(null)
-    } else {
-      setErrorMessage(result.message)
-    }
-    setIsLoading(false)
+  const muatInti = useCallback(() => {
+    return kerjaSamaFetch<MitraAdmin[]>(`${KERJA_SAMA_API}/mitra`).then((result) => {
+      if (result.ok) {
+        setData(result.data)
+        setErrorMessage(null)
+      } else {
+        setErrorMessage(result.message)
+      }
+      setIsLoading(false)
+    })
   }, [])
 
+  const refresh = useCallback(() => {
+    setIsLoading(true)
+    return muatInti()
+  }, [muatInti])
+
   useEffect(() => {
-    refresh()
-  }, [refresh])
+    muatInti()
+  }, [muatInti])
 
   /** Mengembalikan true kalau terhapus. Mitra yang masih punya naskah ditolak server (409). */
   async function deleteMitra(id: string) {

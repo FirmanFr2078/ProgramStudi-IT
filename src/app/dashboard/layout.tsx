@@ -6,8 +6,18 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { requireAdminPage } from "@/lib/auth"
+import { getPublicUrl } from "@/lib/storage"
 import type { SessionUser } from "@/types"
 
+// foto di tbl_profiles disimpan sebagai PATH bucket "images" (lihat komentar
+// di schema.prisma), bukan URL siap pakai -- sama kayak resolveFoto() yang
+// dipakai modul lain (dosen, fasilitas, dst). Tanpa ini, foto hasil upload
+// (termasuk dari dialog Akun) tidak akan tampil di nav-user.
+function resolveFoto(path: string | null): string | undefined {
+  if (!path) return undefined
+  if (/^https?:\/\//i.test(path)) return path
+  return getPublicUrl("images", path) ?? undefined
+}
 
 export default async function DashboardLayout({
   children,
@@ -21,7 +31,7 @@ export default async function DashboardLayout({
     username: authUser.username,
     email: authUser.email,
     role: authUser.role,
-    avatar: authUser.foto ?? undefined,
+    avatar: resolveFoto(authUser.foto),
   }
 
   return (
