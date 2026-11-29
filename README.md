@@ -97,6 +97,8 @@ web-prodi
 │  └─ seed.ts
 ├─ prisma.config.ts
 ├─ public
+│  ├─ banner
+│  │  └─ default.jpg
 │  ├─ file.svg
 │  ├─ globe.svg
 │  ├─ next.svg
@@ -184,6 +186,12 @@ web-prodi
 │  │  │  │  └─ logout
 │  │  │  │     └─ route.ts
 │  │  │  └─ dashboard
+│  │  │     ├─ akun
+│  │  │     │  ├─ password
+│  │  │     │  │  └─ route.ts
+│  │  │     │  ├─ route.ts
+│  │  │     │  └─ upload
+│  │  │     │     └─ route.ts
 │  │  │     ├─ fasilitas
 │  │  │     │  ├─ alat
 │  │  │     │  │  ├─ route.ts
@@ -260,6 +268,10 @@ web-prodi
 │  │  │     │  │        └─ route.ts
 │  │  │     │  └─ unduh
 │  │  │     │     └─ route.ts
+│  │  │     ├─ pengguna
+│  │  │     │  ├─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
 │  │  │     ├─ sdm
@@ -308,6 +320,8 @@ web-prodi
 │  │  ├─ auth
 │  │  │  └─ login-form.tsx
 │  │  ├─ dashboard
+│  │  │  ├─ akun
+│  │  │  │  └─ akun-dialog.tsx
 │  │  │  ├─ app-sidebar.tsx
 │  │  │  ├─ fasilitas
 │  │  │  │  ├─ fasilitas-detail-view.tsx
@@ -379,6 +393,7 @@ web-prodi
 │  │  │  │     ├─ filter.tsx
 │  │  │  │     └─ list.tsx
 │  │  │  ├─ mobile-nav.tsx
+│  │  │  ├─ page-banner.tsx
 │  │  │  ├─ page-breadcrumb.tsx
 │  │  │  ├─ page-header.tsx
 │  │  │  ├─ pendidikan
@@ -420,7 +435,8 @@ web-prodi
 │  │  │  │     ├─ tendik-card.tsx
 │  │  │  │     └─ tendik-detail.tsx
 │  │  │  ├─ search-page.tsx
-│  │  │  └─ section-heading.tsx
+│  │  │  ├─ section-heading.tsx
+│  │  │  └─ typography.ts
 │  │  ├─ nav-projects.tsx
 │  │  ├─ team-switcher.tsx
 │  │  ├─ theme-toggle.tsx
@@ -476,6 +492,7 @@ web-prodi
 │  │  ├─ stats.ts
 │  │  └─ tendik.ts
 │  ├─ database
+│  │  ├─ akun.ts
 │  │  ├─ dosen.ts
 │  │  ├─ fasilitas
 │  │  │  ├─ alat.ts
@@ -499,6 +516,7 @@ web-prodi
 │  │  │  ├─ publik.ts
 │  │  │  ├─ referensi.ts
 │  │  │  └─ shared.ts
+│  │  ├─ pengguna.ts
 │  │  ├─ profil.ts
 │  │  └─ struktur.ts
 │  ├─ hooks
@@ -506,6 +524,9 @@ web-prodi
 │  │  │  ├─ use-login.ts
 │  │  │  └─ use-logout.ts
 │  │  ├─ dashboard
+│  │  │  ├─ akun
+│  │  │  │  ├─ use-akun-password.ts
+│  │  │  │  └─ use-akun-profil.ts
 │  │  │  ├─ fasilitas
 │  │  │  │  ├─ use-fasilitas-alat.ts
 │  │  │  │  ├─ use-fasilitas-berkas.ts
@@ -583,6 +604,7 @@ web-prodi
 │  │  └─ utils.ts
 │  ├─ proxy.ts
 │  └─ types
+│     ├─ akun.ts
 │     ├─ alumni.ts
 │     ├─ auth.ts
 │     ├─ dokumen.ts
@@ -599,6 +621,7 @@ web-prodi
 │     ├─ mbkm.ts
 │     ├─ navigation.ts
 │     ├─ pendaftaran.ts
+│     ├─ pengguna.ts
 │     ├─ prestasi.ts
 │     ├─ profil.ts
 │     ├─ riset.ts
