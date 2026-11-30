@@ -271,6 +271,8 @@ web-prodi
 │  │  │     ├─ pengguna
 │  │  │     │  ├─ route.ts
 │  │  │     │  └─ [id]
+│  │  │     │     ├─ reset-password
+│  │  │     │     │  └─ route.ts
 │  │  │     │     └─ route.ts
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
@@ -301,6 +303,8 @@ web-prodi
 │  │  │  │        └─ page.tsx
 │  │  │  ├─ layout.tsx
 │  │  │  ├─ page.tsx
+│  │  │  ├─ pengguna
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ profil
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ sdm
@@ -333,6 +337,10 @@ web-prodi
 │  │  │  │  └─ kabar-list-view.tsx
 │  │  │  ├─ nav-main.tsx
 │  │  │  ├─ nav-user.tsx
+│  │  │  ├─ pengguna
+│  │  │  │  ├─ pengguna-form-dialog.tsx
+│  │  │  │  ├─ pengguna-table.tsx
+│  │  │  │  └─ reset-password-dialog.tsx
 │  │  │  ├─ profil
 │  │  │  │  ├─ ketua-prodi-preview.tsx
 │  │  │  │  └─ profil-form.tsx
@@ -549,6 +557,9 @@ web-prodi
 │  │  │  │  ├─ use-naskah-list.ts
 │  │  │  │  ├─ use-naskah-opsi.ts
 │  │  │  │  └─ use-referensi.ts
+│  │  │  ├─ pengguna
+│  │  │  │  ├─ use-pengguna-form.ts
+│  │  │  │  └─ use-pengguna-list.ts
 │  │  │  ├─ profil
 │  │  │  │  └─ use-profil-form.ts
 │  │  │  ├─ sdm
