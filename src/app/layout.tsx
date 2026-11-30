@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import "@fontsource-variable/plus-jakarta-sans/wght.css";
-import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/gelasio/wght.css";
 import "@fontsource-variable/inter/wght.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";

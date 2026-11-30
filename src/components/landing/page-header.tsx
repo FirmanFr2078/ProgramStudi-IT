@@ -32,13 +32,14 @@ export function PageHeader({
     <section className="relative isolate -mt-14 overflow-hidden">
       <PageBanner />
 
-      <div className="mx-auto max-w-6xl px-4 pt-32 pb-16 text-center sm:px-6 sm:pt-36 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-4 pt-32 pb-20 text-center sm:px-6 sm:pt-36 sm:pb-28">
         <PageBreadcrumb align="center" />
 
-        <Reveal className="mt-5 sm:mt-6">
-          <h1 className={cn(typography.h1, "mx-auto max-w-3xl")}>{title}</h1>
+        <Reveal className="mt-6 sm:mt-8">
+          <h1 className={cn(typography.h1, "mx-auto max-w-4xl")}>{title}</h1>
           {description && (
-            <p className={cn(typography.lead, "mx-auto mt-4 max-w-2xl")}>
+            // mt kecil = jarak judul ke deskripsi rapat; max-w-5xl = deskripsi lebar
+            <p className={cn(typography.lead, "mx-auto mt-2 max-w-5xl sm:mt-3")}>
               {description}
             </p>
           )}

@@ -142,7 +142,7 @@ function ProfilPanel({ self, onSaved }: { self: AkunSelf; onSaved: (data: AkunSe
       <div className="flex items-center gap-4">
         <Avatar size="lg" className="size-16">
           {form.fotoPreview && <AvatarImage src={form.fotoPreview} alt={form.nama} />}
-          <AvatarFallback className="text-base">{initials}</AvatarFallback>
+          <AvatarFallback delay={form.fotoPreview ? 600 : 0} className="text-base">{initials}</AvatarFallback>
         </Avatar>
         <div className="flex flex-col gap-1.5">
           <input

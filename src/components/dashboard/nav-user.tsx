@@ -38,7 +38,7 @@ export function NavUser({ user }: { user: SessionUser }) {
     <>
       <Avatar>
         {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
-        <AvatarFallback className="bg-(--c-violet)/30 text-white">
+        <AvatarFallback delay={user.avatar ? 600 : 0} className="bg-(--c-violet)/30 text-white">
           {initials}
         </AvatarFallback>
       </Avatar>

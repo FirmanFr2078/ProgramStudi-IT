@@ -7,7 +7,8 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-jakarta);
+  --font-heading: var(--font-display);
+  --font-lead: "Gelasio Variable", Georgia, "Times New Roman", serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -58,8 +59,7 @@
 :root {
   --radius: 0.875rem; /* satu-satunya hal yang genuinely netral, bukan warna */
 
-  --font-jakarta: "Plus Jakarta Sans Variable", sans-serif;
-  --font-archivo: "Archivo Variable", sans-serif;
+  --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-dash-sans: "Inter Variable", sans-serif;
 }
 
@@ -432,7 +432,7 @@ html:has(.theme-dashboard),
 .theme-dashboard,
 .dash-portal {
   --font-geist-sans: var(--font-dash-sans);
-  --font-jakarta: var(--font-dash-sans);
+  --font-display: var(--font-dash-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   font-family: var(--font-dash-sans), ui-sans-serif, system-ui, sans-serif;
 }
