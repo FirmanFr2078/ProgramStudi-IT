@@ -28,22 +28,38 @@ export type AggregateTbl_jalur_pendaftaran = {
 
 export type Tbl_jalur_pendaftaranAvgAggregateOutputType = {
   id_jalur: number | null
+  urutan: number | null
 }
 
 export type Tbl_jalur_pendaftaranSumAggregateOutputType = {
   id_jalur: bigint | null
+  urutan: number | null
 }
 
 export type Tbl_jalur_pendaftaranMinAggregateOutputType = {
   id_jalur: bigint | null
   nama: string | null
   deskripsi: string | null
+  tautan_daftar: string | null
+  tampil_publik: boolean | null
+  urutan: number | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_jalur_pendaftaranMaxAggregateOutputType = {
   id_jalur: bigint | null
   nama: string | null
   deskripsi: string | null
+  tautan_daftar: string | null
+  tampil_publik: boolean | null
+  urutan: number | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_jalur_pendaftaranCountAggregateOutputType = {
@@ -51,28 +67,51 @@ export type Tbl_jalur_pendaftaranCountAggregateOutputType = {
   nama: number
   deskripsi: number
   syarat: number
+  tautan_daftar: number
+  tampil_publik: number
+  urutan: number
+  created_by_id: number
+  updated_by_id: number
+  created_at: number
+  updated_at: number
   _all: number
 }
 
 
 export type Tbl_jalur_pendaftaranAvgAggregateInputType = {
   id_jalur?: true
+  urutan?: true
 }
 
 export type Tbl_jalur_pendaftaranSumAggregateInputType = {
   id_jalur?: true
+  urutan?: true
 }
 
 export type Tbl_jalur_pendaftaranMinAggregateInputType = {
   id_jalur?: true
   nama?: true
   deskripsi?: true
+  tautan_daftar?: true
+  tampil_publik?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_jalur_pendaftaranMaxAggregateInputType = {
   id_jalur?: true
   nama?: true
   deskripsi?: true
+  tautan_daftar?: true
+  tampil_publik?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_jalur_pendaftaranCountAggregateInputType = {
@@ -80,6 +119,13 @@ export type Tbl_jalur_pendaftaranCountAggregateInputType = {
   nama?: true
   deskripsi?: true
   syarat?: true
+  tautan_daftar?: true
+  tampil_publik?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
   _all?: true
 }
 
@@ -174,6 +220,13 @@ export type Tbl_jalur_pendaftaranGroupByOutputType = {
   nama: string
   deskripsi: string
   syarat: string[]
+  tautan_daftar: string | null
+  tampil_publik: boolean
+  urutan: number
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date
+  updated_at: Date
   _count: Tbl_jalur_pendaftaranCountAggregateOutputType | null
   _avg: Tbl_jalur_pendaftaranAvgAggregateOutputType | null
   _sum: Tbl_jalur_pendaftaranSumAggregateOutputType | null
@@ -204,6 +257,15 @@ export type tbl_jalur_pendaftaranWhereInput = {
   nama?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
   deskripsi?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
   syarat?: Prisma.StringNullableListFilter<"tbl_jalur_pendaftaran">
+  tautan_daftar?: Prisma.StringNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_jalur_pendaftaran"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_jalur_pendaftaran"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_jalur_pendaftaranOrderByWithRelationInput = {
@@ -211,6 +273,15 @@ export type tbl_jalur_pendaftaranOrderByWithRelationInput = {
   nama?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrder
   syarat?: Prisma.SortOrder
+  tautan_daftar?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_jalur_pendaftaranWhereUniqueInput = Prisma.AtLeast<{
@@ -221,6 +292,15 @@ export type tbl_jalur_pendaftaranWhereUniqueInput = Prisma.AtLeast<{
   nama?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
   deskripsi?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
   syarat?: Prisma.StringNullableListFilter<"tbl_jalur_pendaftaran">
+  tautan_daftar?: Prisma.StringNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_jalur_pendaftaran"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_jalur_pendaftaran"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_jalur">
 
 export type tbl_jalur_pendaftaranOrderByWithAggregationInput = {
@@ -228,6 +308,13 @@ export type tbl_jalur_pendaftaranOrderByWithAggregationInput = {
   nama?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrder
   syarat?: Prisma.SortOrder
+  tautan_daftar?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_jalur_pendaftaranCountOrderByAggregateInput
   _avg?: Prisma.tbl_jalur_pendaftaranAvgOrderByAggregateInput
   _max?: Prisma.tbl_jalur_pendaftaranMaxOrderByAggregateInput
@@ -243,6 +330,13 @@ export type tbl_jalur_pendaftaranScalarWhereWithAggregatesInput = {
   nama?: Prisma.StringWithAggregatesFilter<"tbl_jalur_pendaftaran"> | string
   deskripsi?: Prisma.StringWithAggregatesFilter<"tbl_jalur_pendaftaran"> | string
   syarat?: Prisma.StringNullableListFilter<"tbl_jalur_pendaftaran">
+  tautan_daftar?: Prisma.StringNullableWithAggregatesFilter<"tbl_jalur_pendaftaran"> | string | null
+  tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_jalur_pendaftaran"> | boolean
+  urutan?: Prisma.IntWithAggregatesFilter<"tbl_jalur_pendaftaran"> | number
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_jalur_pendaftaran"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_jalur_pendaftaran"> | string | null
+  created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_jalur_pendaftaran"> | Date | string
+  updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_jalur_pendaftaran"> | Date | string
 }
 
 export type tbl_jalur_pendaftaranCreateInput = {
@@ -250,6 +344,13 @@ export type tbl_jalur_pendaftaranCreateInput = {
   nama: string
   deskripsi: string
   syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJalur_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJalur_updatedInput
 }
 
 export type tbl_jalur_pendaftaranUncheckedCreateInput = {
@@ -257,6 +358,13 @@ export type tbl_jalur_pendaftaranUncheckedCreateInput = {
   nama: string
   deskripsi: string
   syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_jalur_pendaftaranUpdateInput = {
@@ -264,6 +372,13 @@ export type tbl_jalur_pendaftaranUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
   syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJalur_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJalur_updatedNestedInput
 }
 
 export type tbl_jalur_pendaftaranUncheckedUpdateInput = {
@@ -271,6 +386,13 @@ export type tbl_jalur_pendaftaranUncheckedUpdateInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
   syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_jalur_pendaftaranCreateManyInput = {
@@ -278,6 +400,13 @@ export type tbl_jalur_pendaftaranCreateManyInput = {
   nama: string
   deskripsi: string
   syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_jalur_pendaftaranUpdateManyMutationInput = {
@@ -285,6 +414,11 @@ export type tbl_jalur_pendaftaranUpdateManyMutationInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
   syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_jalur_pendaftaranUncheckedUpdateManyInput = {
@@ -292,6 +426,23 @@ export type tbl_jalur_pendaftaranUncheckedUpdateManyInput = {
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
   syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_jalur_pendaftaranListRelationFilter = {
+  every?: Prisma.tbl_jalur_pendaftaranWhereInput
+  some?: Prisma.tbl_jalur_pendaftaranWhereInput
+  none?: Prisma.tbl_jalur_pendaftaranWhereInput
+}
+
+export type tbl_jalur_pendaftaranOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_jalur_pendaftaranCountOrderByAggregateInput = {
@@ -299,26 +450,133 @@ export type tbl_jalur_pendaftaranCountOrderByAggregateInput = {
   nama?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrder
   syarat?: Prisma.SortOrder
+  tautan_daftar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jalur_pendaftaranAvgOrderByAggregateInput = {
   id_jalur?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
 }
 
 export type tbl_jalur_pendaftaranMaxOrderByAggregateInput = {
   id_jalur?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrder
+  tautan_daftar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jalur_pendaftaranMinOrderByAggregateInput = {
   id_jalur?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrder
+  tautan_daftar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jalur_pendaftaranSumOrderByAggregateInput = {
   id_jalur?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+}
+
+export type tbl_jalur_pendaftaranCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+}
+
+export type tbl_jalur_pendaftaranCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+}
+
+export type tbl_jalur_pendaftaranUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+}
+
+export type tbl_jalur_pendaftaranUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+}
+
+export type tbl_jalur_pendaftaranUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  delete?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  update?: Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+}
+
+export type tbl_jalur_pendaftaranUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  delete?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  update?: Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  delete?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  update?: Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput[] | Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  delete?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  connect?: Prisma.tbl_jalur_pendaftaranWhereUniqueInput | Prisma.tbl_jalur_pendaftaranWhereUniqueInput[]
+  update?: Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_jalur_pendaftaranUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
 }
 
 export type tbl_jalur_pendaftaranCreatesyaratInput = {
@@ -330,6 +588,231 @@ export type tbl_jalur_pendaftaranUpdatesyaratInput = {
   push?: string | string[]
 }
 
+export type tbl_jalur_pendaftaranCreateWithoutCreated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJalur_updatedInput
+}
+
+export type tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jalur_pendaftaranCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_jalur_pendaftaranCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInput | Prisma.tbl_jalur_pendaftaranCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jalur_pendaftaranCreateWithoutUpdated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJalur_createdInput
+}
+
+export type tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jalur_pendaftaranCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_jalur_pendaftaranCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInput | Prisma.tbl_jalur_pendaftaranCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateWithoutCreated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_jalur_pendaftaranUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateManyMutationInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_jalur_pendaftaranScalarWhereInput = {
+  AND?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+  OR?: Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+  NOT?: Prisma.tbl_jalur_pendaftaranScalarWhereInput | Prisma.tbl_jalur_pendaftaranScalarWhereInput[]
+  id_jalur?: Prisma.BigIntFilter<"tbl_jalur_pendaftaran"> | bigint | number
+  nama?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
+  deskripsi?: Prisma.StringFilter<"tbl_jalur_pendaftaran"> | string
+  syarat?: Prisma.StringNullableListFilter<"tbl_jalur_pendaftaran">
+  tautan_daftar?: Prisma.StringNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_jalur_pendaftaran"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_jalur_pendaftaran"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jalur_pendaftaran"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jalur_pendaftaran"> | Date | string
+}
+
+export type tbl_jalur_pendaftaranUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_jalur_pendaftaranUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateWithoutUpdated_byInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_jalur_pendaftaranUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_jalur_pendaftaranScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jalur_pendaftaranUpdateManyMutationInput, Prisma.tbl_jalur_pendaftaranUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_jalur_pendaftaranCreateManyCreated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jalur_pendaftaranCreateManyUpdated_byInput = {
+  id_jalur?: bigint | number
+  nama: string
+  deskripsi: string
+  syarat?: Prisma.tbl_jalur_pendaftaranCreatesyaratInput | string[]
+  tautan_daftar?: string | null
+  tampil_publik?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jalur_pendaftaranUpdateWithoutCreated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJalur_updatedNestedInput
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateWithoutCreated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateManyWithoutCreated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jalur_pendaftaranUpdateWithoutUpdated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJalur_createdNestedInput
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateWithoutUpdated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jalur_pendaftaranUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_jalur?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  syarat?: Prisma.tbl_jalur_pendaftaranUpdatesyaratInput | string[]
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type tbl_jalur_pendaftaranSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -337,6 +820,15 @@ export type tbl_jalur_pendaftaranSelect<ExtArgs extends runtime.Types.Extensions
   nama?: boolean
   deskripsi?: boolean
   syarat?: boolean
+  tautan_daftar?: boolean
+  tampil_publik?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jalur_pendaftaran"]>
 
 export type tbl_jalur_pendaftaranSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -344,6 +836,15 @@ export type tbl_jalur_pendaftaranSelectCreateManyAndReturn<ExtArgs extends runti
   nama?: boolean
   deskripsi?: boolean
   syarat?: boolean
+  tautan_daftar?: boolean
+  tampil_publik?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jalur_pendaftaran"]>
 
 export type tbl_jalur_pendaftaranSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -351,6 +852,15 @@ export type tbl_jalur_pendaftaranSelectUpdateManyAndReturn<ExtArgs extends runti
   nama?: boolean
   deskripsi?: boolean
   syarat?: boolean
+  tautan_daftar?: boolean
+  tampil_publik?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jalur_pendaftaran"]>
 
 export type tbl_jalur_pendaftaranSelectScalar = {
@@ -358,18 +868,47 @@ export type tbl_jalur_pendaftaranSelectScalar = {
   nama?: boolean
   deskripsi?: boolean
   syarat?: boolean
+  tautan_daftar?: boolean
+  tampil_publik?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
 }
 
-export type tbl_jalur_pendaftaranOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_jalur" | "nama" | "deskripsi" | "syarat", ExtArgs["result"]["tbl_jalur_pendaftaran"]>
+export type tbl_jalur_pendaftaranOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_jalur" | "nama" | "deskripsi" | "syarat" | "tautan_daftar" | "tampil_publik" | "urutan" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_jalur_pendaftaran"]>
+export type tbl_jalur_pendaftaranInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
+}
+export type tbl_jalur_pendaftaranIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
+}
+export type tbl_jalur_pendaftaranIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_jalur_pendaftaranPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_jalur_pendaftaran"
-  objects: {}
+  objects: {
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_jalur: bigint
     nama: string
     deskripsi: string
     syarat: string[]
+    tautan_daftar: string | null
+    tampil_publik: boolean
+    urutan: number
+    created_by_id: string | null
+    updated_by_id: string | null
+    created_at: Date
+    updated_at: Date
   }, ExtArgs["result"]["tbl_jalur_pendaftaran"]>
   composites: {}
 }
@@ -764,6 +1303,8 @@ readonly fields: tbl_jalur_pendaftaranFieldRefs;
  */
 export interface Prisma__tbl_jalur_pendaftaranClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  created_by<T extends Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jalur_pendaftaran$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jalur_pendaftaran$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -797,6 +1338,13 @@ export interface tbl_jalur_pendaftaranFieldRefs {
   readonly nama: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String'>
   readonly deskripsi: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String'>
   readonly syarat: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String[]'>
+  readonly tautan_daftar: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String'>
+  readonly tampil_publik: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'Boolean'>
+  readonly urutan: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'Int'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'String'>
+  readonly created_at: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'DateTime'>
+  readonly updated_at: Prisma.FieldRef<"tbl_jalur_pendaftaran", 'DateTime'>
 }
     
 
@@ -813,6 +1361,10 @@ export type tbl_jalur_pendaftaranFindUniqueArgs<ExtArgs extends runtime.Types.Ex
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jalur_pendaftaran to fetch.
    */
@@ -832,6 +1384,10 @@ export type tbl_jalur_pendaftaranFindUniqueOrThrowArgs<ExtArgs extends runtime.T
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_jalur_pendaftaran to fetch.
    */
   where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
@@ -849,6 +1405,10 @@ export type tbl_jalur_pendaftaranFindFirstArgs<ExtArgs extends runtime.Types.Ext
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jalur_pendaftaran to fetch.
    */
@@ -898,6 +1458,10 @@ export type tbl_jalur_pendaftaranFindFirstOrThrowArgs<ExtArgs extends runtime.Ty
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_jalur_pendaftaran to fetch.
    */
   where?: Prisma.tbl_jalur_pendaftaranWhereInput
@@ -945,6 +1509,10 @@ export type tbl_jalur_pendaftaranFindManyArgs<ExtArgs extends runtime.Types.Exte
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jalur_pendaftarans to fetch.
    */
@@ -994,6 +1562,10 @@ export type tbl_jalur_pendaftaranCreateArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_jalur_pendaftaran.
    */
   data: Prisma.XOR<Prisma.tbl_jalur_pendaftaranCreateInput, Prisma.tbl_jalur_pendaftaranUncheckedCreateInput>
@@ -1027,6 +1599,10 @@ export type tbl_jalur_pendaftaranCreateManyAndReturnArgs<ExtArgs extends runtime
    */
   data: Prisma.tbl_jalur_pendaftaranCreateManyInput | Prisma.tbl_jalur_pendaftaranCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1041,6 +1617,10 @@ export type tbl_jalur_pendaftaranUpdateArgs<ExtArgs extends runtime.Types.Extens
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_jalur_pendaftaran.
    */
@@ -1093,6 +1673,10 @@ export type tbl_jalur_pendaftaranUpdateManyAndReturnArgs<ExtArgs extends runtime
    * Limit how many tbl_jalur_pendaftarans to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1107,6 +1691,10 @@ export type tbl_jalur_pendaftaranUpsertArgs<ExtArgs extends runtime.Types.Extens
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_jalur_pendaftaran to update in case it exists.
    */
@@ -1134,6 +1722,10 @@ export type tbl_jalur_pendaftaranDeleteArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
+  /**
    * Filter which tbl_jalur_pendaftaran to delete.
    */
   where: Prisma.tbl_jalur_pendaftaranWhereUniqueInput
@@ -1154,6 +1746,44 @@ export type tbl_jalur_pendaftaranDeleteManyArgs<ExtArgs extends runtime.Types.Ex
 }
 
 /**
+ * tbl_jalur_pendaftaran.created_by
+ */
+export type tbl_jalur_pendaftaran$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_jalur_pendaftaran.updated_by
+ */
+export type tbl_jalur_pendaftaran$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_jalur_pendaftaran without action
  */
 export type tbl_jalur_pendaftaranDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1165,4 +1795,8 @@ export type tbl_jalur_pendaftaranDefaultArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the tbl_jalur_pendaftaran
    */
   omit?: Prisma.tbl_jalur_pendaftaranOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jalur_pendaftaranInclude<ExtArgs> | null
 }

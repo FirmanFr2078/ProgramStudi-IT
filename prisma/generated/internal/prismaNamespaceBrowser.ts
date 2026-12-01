@@ -79,6 +79,7 @@ export const ModelName = {
   tbl_pengaturan_halaman: 'tbl_pengaturan_halaman',
   tbl_profil_prodi: 'tbl_profil_prodi',
   tbl_jalur_pendaftaran: 'tbl_jalur_pendaftaran',
+  tbl_langkah_pendaftaran: 'tbl_langkah_pendaftaran',
   tbl_struktur_posisi: 'tbl_struktur_posisi',
   tbl_struktur_tupoksi: 'tbl_struktur_tupoksi',
   tbl_ref_kategori_fasilitas: 'tbl_ref_kategori_fasilitas',
@@ -547,10 +548,27 @@ export const Tbl_jalur_pendaftaranScalarFieldEnum = {
   id_jalur: 'id_jalur',
   nama: 'nama',
   deskripsi: 'deskripsi',
-  syarat: 'syarat'
+  syarat: 'syarat',
+  tautan_daftar: 'tautan_daftar',
+  tampil_publik: 'tampil_publik',
+  urutan: 'urutan',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_jalur_pendaftaranScalarFieldEnum = (typeof Tbl_jalur_pendaftaranScalarFieldEnum)[keyof typeof Tbl_jalur_pendaftaranScalarFieldEnum]
+
+
+export const Tbl_langkah_pendaftaranScalarFieldEnum = {
+  id_langkah: 'id_langkah',
+  judul: 'judul',
+  deskripsi: 'deskripsi',
+  urutan: 'urutan'
+} as const
+
+export type Tbl_langkah_pendaftaranScalarFieldEnum = (typeof Tbl_langkah_pendaftaranScalarFieldEnum)[keyof typeof Tbl_langkah_pendaftaranScalarFieldEnum]
 
 
 export const Tbl_struktur_posisiScalarFieldEnum = {

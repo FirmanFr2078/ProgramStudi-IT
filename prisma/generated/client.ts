@@ -182,6 +182,11 @@ export type tbl_profil_prodi = Prisma.tbl_profil_prodiModel
  */
 export type tbl_jalur_pendaftaran = Prisma.tbl_jalur_pendaftaranModel
 /**
+ * Model tbl_langkah_pendaftaran
+ * 
+ */
+export type tbl_langkah_pendaftaran = Prisma.tbl_langkah_pendaftaranModel
+/**
  * Model tbl_struktur_posisi
  * 
  */

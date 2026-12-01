@@ -425,6 +425,7 @@ export const ModelName = {
   tbl_pengaturan_halaman: 'tbl_pengaturan_halaman',
   tbl_profil_prodi: 'tbl_profil_prodi',
   tbl_jalur_pendaftaran: 'tbl_jalur_pendaftaran',
+  tbl_langkah_pendaftaran: 'tbl_langkah_pendaftaran',
   tbl_struktur_posisi: 'tbl_struktur_posisi',
   tbl_struktur_tupoksi: 'tbl_struktur_tupoksi',
   tbl_ref_kategori_fasilitas: 'tbl_ref_kategori_fasilitas',
@@ -446,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_event" | "tbl_event_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
+    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_event" | "tbl_event_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_langkah_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2522,6 +2523,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    tbl_langkah_pendaftaran: {
+      payload: Prisma.$tbl_langkah_pendaftaranPayload<ExtArgs>
+      fields: Prisma.tbl_langkah_pendaftaranFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.tbl_langkah_pendaftaranFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.tbl_langkah_pendaftaranFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        findFirst: {
+          args: Prisma.tbl_langkah_pendaftaranFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.tbl_langkah_pendaftaranFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        findMany: {
+          args: Prisma.tbl_langkah_pendaftaranFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>[]
+        }
+        create: {
+          args: Prisma.tbl_langkah_pendaftaranCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        createMany: {
+          args: Prisma.tbl_langkah_pendaftaranCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.tbl_langkah_pendaftaranCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>[]
+        }
+        delete: {
+          args: Prisma.tbl_langkah_pendaftaranDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        update: {
+          args: Prisma.tbl_langkah_pendaftaranUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        deleteMany: {
+          args: Prisma.tbl_langkah_pendaftaranDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.tbl_langkah_pendaftaranUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.tbl_langkah_pendaftaranUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>[]
+        }
+        upsert: {
+          args: Prisma.tbl_langkah_pendaftaranUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_langkah_pendaftaranPayload>
+        }
+        aggregate: {
+          args: Prisma.Tbl_langkah_pendaftaranAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_langkah_pendaftaran>
+        }
+        groupBy: {
+          args: Prisma.tbl_langkah_pendaftaranGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_langkah_pendaftaranGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.tbl_langkah_pendaftaranCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_langkah_pendaftaranCountAggregateOutputType> | number
+        }
+      }
+    }
     tbl_struktur_posisi: {
       payload: Prisma.$tbl_struktur_posisiPayload<ExtArgs>
       fields: Prisma.tbl_struktur_posisiFieldRefs
@@ -3449,10 +3524,27 @@ export const Tbl_jalur_pendaftaranScalarFieldEnum = {
   id_jalur: 'id_jalur',
   nama: 'nama',
   deskripsi: 'deskripsi',
-  syarat: 'syarat'
+  syarat: 'syarat',
+  tautan_daftar: 'tautan_daftar',
+  tampil_publik: 'tampil_publik',
+  urutan: 'urutan',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_jalur_pendaftaranScalarFieldEnum = (typeof Tbl_jalur_pendaftaranScalarFieldEnum)[keyof typeof Tbl_jalur_pendaftaranScalarFieldEnum]
+
+
+export const Tbl_langkah_pendaftaranScalarFieldEnum = {
+  id_langkah: 'id_langkah',
+  judul: 'judul',
+  deskripsi: 'deskripsi',
+  urutan: 'urutan'
+} as const
+
+export type Tbl_langkah_pendaftaranScalarFieldEnum = (typeof Tbl_langkah_pendaftaranScalarFieldEnum)[keyof typeof Tbl_langkah_pendaftaranScalarFieldEnum]
 
 
 export const Tbl_struktur_posisiScalarFieldEnum = {
@@ -4241,6 +4333,7 @@ export type GlobalOmitConfig = {
   tbl_pengaturan_halaman?: Prisma.tbl_pengaturan_halamanOmit
   tbl_profil_prodi?: Prisma.tbl_profil_prodiOmit
   tbl_jalur_pendaftaran?: Prisma.tbl_jalur_pendaftaranOmit
+  tbl_langkah_pendaftaran?: Prisma.tbl_langkah_pendaftaranOmit
   tbl_struktur_posisi?: Prisma.tbl_struktur_posisiOmit
   tbl_struktur_tupoksi?: Prisma.tbl_struktur_tupoksiOmit
   tbl_ref_kategori_fasilitas?: Prisma.tbl_ref_kategori_fasilitasOmit
