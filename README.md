@@ -301,6 +301,14 @@ web-prodi
 │  │  │  │  └─ [id]
 │  │  │  │     └─ edit
 │  │  │  │        └─ page.tsx
+│  │  │  ├─ kerja-sama
+│  │  │  │  └─ mitra
+│  │  │  │     ├─ page.tsx
+│  │  │  │     ├─ tambah
+│  │  │  │     │  └─ page.tsx
+│  │  │  │     └─ [id]
+│  │  │  │        └─ edit
+│  │  │  │           └─ page.tsx
 │  │  │  ├─ layout.tsx
 │  │  │  ├─ page.tsx
 │  │  │  ├─ pengguna
@@ -335,6 +343,11 @@ web-prodi
 │  │  │  ├─ kabar
 │  │  │  │  ├─ kabar-form.tsx
 │  │  │  │  └─ kabar-list-view.tsx
+│  │  │  ├─ kerja-sama
+│  │  │  │  └─ mitra
+│  │  │  │     ├─ mitra-card.tsx
+│  │  │  │     ├─ mitra-form.tsx
+│  │  │  │     └─ mitra-list-view.tsx
 │  │  │  ├─ nav-main.tsx
 │  │  │  ├─ nav-user.tsx
 │  │  │  ├─ pengguna
@@ -429,6 +442,7 @@ web-prodi
 │  │  │  │     ├─ identitas.tsx
 │  │  │  │     ├─ profil-lulusan.tsx
 │  │  │  │     ├─ sambutan.tsx
+│  │  │  │     ├─ sejarah.tsx
 │  │  │  │     ├─ tujuan.tsx
 │  │  │  │     └─ visi-misi.tsx
 │  │  │  ├─ reveal.tsx
