@@ -16,32 +16,30 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useEventList } from "@/hooks/dashboard/event/use-event-list"
+import { useAgendaList } from "@/hooks/dashboard/agenda/use-agenda-list"
 
-import { EventCard } from "./event-card"
+import { AgendaCard } from "./agenda-card"
 
-export function EventListView() {
-  const { data, isLoading, errorMessage, deletingId, deleteEvent } = useEventList()
+export function AgendaListView() {
+  const { data, isLoading, errorMessage, deletingId, deleteAgenda } = useAgendaList()
   const [confirmingId, setConfirmingId] = useState<string | null>(null)
 
   async function handleConfirmDelete() {
     if (!confirmingId) return
     const id = confirmingId
     setConfirmingId(null)
-    await deleteEvent(id)
+    await deleteAgenda(id)
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold">Acara</h1>
-          <p className="text-sm text-muted-foreground">Kelola seminar, workshop, lomba, dan acara lain prodi.</p>
+          <h1 className="text-xl font-semibold">Agenda</h1>
+          <p className="text-sm text-muted-foreground">Kelola seminar, workshop, lomba, dan agenda lain prodi.</p>
         </div>
-        <Button asChild>
-          <Link href="/dashboard/event/tambah">
-            <Plus className="size-4" /> Tambah Event
-          </Link>
+        <Button render={<Link href="/dashboard/agenda/tambah" />}>
+          <Plus className="size-4" /> Tambah Agenda
         </Button>
       </div>
 
@@ -59,15 +57,15 @@ export function EventListView() {
         </div>
       ) : data.length === 0 ? (
         <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-          Belum ada event. Klik &quot;Tambah Event&quot; untuk membuat yang pertama.
+          Belum ada agenda. Klik &quot;Tambah Agenda&quot; untuk membuat yang pertama.
         </div>
       ) : (
         <div className="space-y-3">
-          {data.map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              isDeleting={deletingId === event.id}
+          {data.map((agenda) => (
+            <AgendaCard
+              key={agenda.id}
+              agenda={agenda}
+              isDeleting={deletingId === agenda.id}
               onRequestDelete={setConfirmingId}
             />
           ))}
@@ -77,9 +75,9 @@ export function EventListView() {
       <AlertDialog open={confirmingId !== null} onOpenChange={(open) => !open && setConfirmingId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Hapus event ini?</AlertDialogTitle>
+            <AlertDialogTitle>Hapus agenda ini?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak bisa dibatalkan. Rundown acara dan banner yang terkait juga ikut terhapus.
+              Tindakan ini tidak bisa dibatalkan. Rundown dan banner yang terkait juga ikut terhapus.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

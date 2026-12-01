@@ -409,11 +409,11 @@ export type EnumKategoriKabarWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumKategoriKabarFilter<$PrismaModel>
 }
 
-export type EnumKategoriEventFilter<$PrismaModel = never> = {
-  equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
-  in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  notIn?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel> | $Enums.KategoriEvent
+export type EnumKategoriAgendaFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriAgenda | Prisma.EnumKategoriAgendaFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel> | $Enums.KategoriAgenda
 }
 
 export type EnumStatusKegiatanFilter<$PrismaModel = never> = {
@@ -423,14 +423,14 @@ export type EnumStatusKegiatanFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
 }
 
-export type EnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
-  in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  notIn?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumKategoriEventWithAggregatesFilter<$PrismaModel> | $Enums.KategoriEvent
+export type EnumKategoriAgendaWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriAgenda | Prisma.EnumKategoriAgendaFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriAgendaWithAggregatesFilter<$PrismaModel> | $Enums.KategoriAgenda
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel>
 }
 
 export type EnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {
@@ -1214,11 +1214,11 @@ export type NestedEnumKategoriKabarWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumKategoriKabarFilter<$PrismaModel>
 }
 
-export type NestedEnumKategoriEventFilter<$PrismaModel = never> = {
-  equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
-  in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  notIn?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel> | $Enums.KategoriEvent
+export type NestedEnumKategoriAgendaFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriAgenda | Prisma.EnumKategoriAgendaFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel> | $Enums.KategoriAgenda
 }
 
 export type NestedEnumStatusKegiatanFilter<$PrismaModel = never> = {
@@ -1228,14 +1228,14 @@ export type NestedEnumStatusKegiatanFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
 }
 
-export type NestedEnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
-  in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  notIn?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumKategoriEventWithAggregatesFilter<$PrismaModel> | $Enums.KategoriEvent
+export type NestedEnumKategoriAgendaWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriAgenda | Prisma.EnumKategoriAgendaFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriAgenda[] | Prisma.ListEnumKategoriAgendaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriAgendaWithAggregatesFilter<$PrismaModel> | $Enums.KategoriAgenda
   _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKategoriAgendaFilter<$PrismaModel>
 }
 
 export type NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {

@@ -3,18 +3,15 @@
 import { useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 
-import type { EventAdmin, EventInput, EventJadwalInput, KategoriEvent, StatusEvent } from "@/types"
+import type { AgendaAdmin, AgendaInput, AgendaJadwalInput, KategoriAgenda, StatusAgenda } from "@/types"
 
-// Baris jadwal di form butuh key stabil buat React (add/remove/reorder) yang
-// TIDAK dikirim ke server -- server selalu replace total rundown tiap submit
-// (lihat src/database/event.ts), jadi field `id` dari EventJadwalInput tidak dipakai di sini.
-export type EventJadwalFormRow = Omit<EventJadwalInput, "id"> & { localKey: string }
+export type AgendaJadwalFormRow = Omit<AgendaJadwalInput, "id"> & { localKey: string }
 
-export type EventFormValues = Omit<EventInput, "jadwal"> & { jadwal: EventJadwalFormRow[] }
+export type AgendaFormValues = Omit<AgendaInput, "jadwal"> & { jadwal: AgendaJadwalFormRow[] }
 
-type EventFormResponse = {
+type AgendaFormResponse = {
   success: boolean
-  data?: EventAdmin
+  data?: AgendaAdmin
   message?: string
   errors?: Record<string, string[] | undefined>
 }
@@ -40,7 +37,7 @@ export function slugify(value: string) {
     .slice(0, 150)
 }
 
-function makeJadwalRow(): EventJadwalFormRow {
+function makeJadwalRow(): AgendaJadwalFormRow {
   return {
     localKey: crypto.randomUUID(),
     tanggal: null,
@@ -53,13 +50,13 @@ function makeJadwalRow(): EventJadwalFormRow {
   }
 }
 
-const EMPTY_VALUES: EventFormValues = {
+const EMPTY_VALUES: AgendaFormValues = {
   slug: "",
   judul: "",
   ringkasan: "",
   konten: [""],
-  kategori: "Seminar" as KategoriEvent,
-  status: "Direncanakan" as StatusEvent,
+  kategori: "Seminar" as KategoriAgenda,
+  status: "Direncanakan" as StatusAgenda,
   tanggalMulai: todayIso(),
   tanggalSelesai: null,
   lokasi: "",
@@ -71,11 +68,11 @@ const EMPTY_VALUES: EventFormValues = {
   jadwal: [],
 }
 
-export function useEventForm(initial?: EventAdmin) {
+export function useAgendaForm(initial?: AgendaAdmin) {
   const router = useRouter()
   const isEditing = Boolean(initial)
 
-  const [values, setValues] = useState<EventFormValues>(
+  const [values, setValues] = useState<AgendaFormValues>(
     initial
       ? {
           slug: initial.slug,
@@ -97,17 +94,14 @@ export function useEventForm(initial?: EventAdmin) {
       : EMPTY_VALUES,
   )
   const [coverPreview, setCoverPreview] = useState<string | null>(initial?.gambar ?? null)
-  // Sama kayak kabar: slug dianggap final saat edit, ubah judul tidak diam-diam ganti slug/URL publik.
   const [slugManuallyEdited, setSlugManuallyEdited] = useState(isEditing)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[] | undefined>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  // Hanya 1 file pending mungkin: banner ("cover"). Tidak ada gambar di konten
-  // (konten event cuma paragraf teks biasa), beda dari kabar yang punya blok gambar.
   const pendingUploadRef = useRef<File | null>(null)
 
-  function setField<K extends keyof EventFormValues>(key: K, value: EventFormValues[K]) {
+  function setField<K extends keyof AgendaFormValues>(key: K, value: AgendaFormValues[K]) {
     if (key === "slug") setSlugManuallyEdited(true)
     setValues((prev) => {
       const next = { ...prev, [key]: value }
@@ -127,10 +121,7 @@ export function useEventForm(initial?: EventAdmin) {
     if (coverPreview?.startsWith("blob:")) URL.revokeObjectURL(coverPreview)
     pendingUploadRef.current = file
     setCoverPreview(URL.createObjectURL(file))
-    // values.gambar SENGAJA tidak diisi di sini -- baru keisi path asli pas submit sukses
   }
-
-  // ---------- konten (paragraf) ----------
 
   function setParagraf(index: number, text: string) {
     setValues((prev) => ({ ...prev, konten: prev.konten.map((p, i) => (i === index ? text : p)) }))
@@ -144,13 +135,11 @@ export function useEventForm(initial?: EventAdmin) {
     setValues((prev) => ({ ...prev, konten: prev.konten.filter((_, i) => i !== index) }))
   }
 
-  // ---------- jadwal (rundown) ----------
-
   function addJadwal() {
     setValues((prev) => ({ ...prev, jadwal: [...prev.jadwal, makeJadwalRow()] }))
   }
 
-  function updateJadwal(localKey: string, patch: Partial<EventJadwalFormRow>) {
+  function updateJadwal(localKey: string, patch: Partial<AgendaJadwalFormRow>) {
     setValues((prev) => ({
       ...prev,
       jadwal: prev.jadwal.map((row) => (row.localKey === localKey ? { ...row, ...patch } : row)),
@@ -172,12 +161,10 @@ export function useEventForm(initial?: EventAdmin) {
     })
   }
 
-  // ---------- upload banner (2 tahap, sama pola dgn kabar/mitra) ----------
-
   async function uploadPendingFile(file: File): Promise<{ path: string; url: string }> {
     const body = new FormData()
     body.set("file", file)
-    const response = await fetch("/api/dashboard/event/upload", {
+    const response = await fetch("/api/dashboard/agenda/upload", {
       method: "POST",
       credentials: "include",
       body,
@@ -191,14 +178,14 @@ export function useEventForm(initial?: EventAdmin) {
 
   async function deleteUploadedFile(path: string) {
     try {
-      await fetch("/api/dashboard/event/upload", {
+      await fetch("/api/dashboard/agenda/upload", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         body: JSON.stringify({ path }),
       })
     } catch {
-      // best-effort rollback -- gagal hapus gak perlu nge-block alur user
+      // best-effort rollback
     }
   }
 
@@ -210,14 +197,11 @@ export function useEventForm(initial?: EventAdmin) {
     let uploadedCover: { path: string; url: string } | null = null
 
     try {
-      // 1) Upload banner dulu kalau ada file baru dipilih
       if (pendingUploadRef.current) {
         uploadedCover = await uploadPendingFile(pendingUploadRef.current)
       }
 
-      // 2) Susun payload final -- urutan jadwal diisi otomatis dari posisi array,
-      // localKey dibuang (bukan bagian dari EventInput yang dikirim ke server)
-      const finalValues: EventInput = {
+      const finalValues: AgendaInput = {
         ...values,
         gambar: uploadedCover?.path ?? values.gambar,
         konten: values.konten.map((p) => p.trim()).filter(Boolean),
@@ -232,8 +216,7 @@ export function useEventForm(initial?: EventAdmin) {
         })),
       }
 
-      // 3) Baru simpan row Event ke database
-      const url = isEditing ? `/api/dashboard/event/${initial?.id}` : "/api/dashboard/event"
+      const url = isEditing ? `/api/dashboard/agenda/${initial?.id}` : "/api/dashboard/agenda"
       const method = isEditing ? "PATCH" : "POST"
       const response = await fetch(url, {
         method,
@@ -241,17 +224,17 @@ export function useEventForm(initial?: EventAdmin) {
         credentials: "include",
         body: JSON.stringify(finalValues),
       })
-      const result = (await response.json()) as EventFormResponse
+      const result = (await response.json()) as AgendaFormResponse
 
       if (!response.ok || !result.success) {
         if (uploadedCover) await deleteUploadedFile(uploadedCover.path)
         if (result.errors) setFieldErrors(result.errors)
-        setErrorMessage(result.message ?? "Gagal menyimpan event.")
+        setErrorMessage(result.message ?? "Gagal menyimpan agenda.")
         return
       }
 
       pendingUploadRef.current = null
-      router.push("/dashboard/event")
+      router.push("/dashboard/agenda")
       router.refresh()
     } catch (error) {
       if (uploadedCover) await deleteUploadedFile(uploadedCover.path)

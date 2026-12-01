@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-import type { EventAdmin } from "@/types"
+import type { AgendaAdmin } from "@/types"
 
-type EventListResponse = {
+type AgendaListResponse = {
   success: boolean
-  data?: EventAdmin[]
+  data?: AgendaAdmin[]
   message?: string
 }
 
@@ -15,8 +15,8 @@ type DeleteResponse = {
   message?: string
 }
 
-export function useEventList() {
-  const [data, setData] = useState<EventAdmin[]>([])
+export function useAgendaList() {
+  const [data, setData] = useState<AgendaAdmin[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
@@ -26,16 +26,16 @@ export function useEventList() {
     setErrorMessage(null)
 
     try {
-      const response = await fetch("/api/dashboard/event", { credentials: "include" })
-      const result = (await response.json()) as EventListResponse
+      const response = await fetch("/api/dashboard/agenda", { credentials: "include" })
+      const result = (await response.json()) as AgendaListResponse
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message ?? "Gagal memuat daftar event.")
+        throw new Error(result.message ?? "Gagal memuat daftar agenda.")
       }
 
       setData(result.data ?? [])
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat event.")
+      setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat agenda.")
     } finally {
       setIsLoading(false)
     }
@@ -44,12 +44,12 @@ export function useEventList() {
   useEffect(() => {
     let ignore = false
 
-    fetch("/api/dashboard/event", { credentials: "include" })
-      .then((response) => response.json() as Promise<EventListResponse>)
+    fetch("/api/dashboard/agenda", { credentials: "include" })
+      .then((response) => response.json() as Promise<AgendaListResponse>)
       .then((result) => {
         if (ignore) return
         if (!result.success) {
-          setErrorMessage(result.message ?? "Gagal memuat daftar event.")
+          setErrorMessage(result.message ?? "Gagal memuat daftar agenda.")
         } else {
           setData(result.data ?? [])
         }
@@ -57,7 +57,7 @@ export function useEventList() {
       })
       .catch((error) => {
         if (ignore) return
-        setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat event.")
+        setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat agenda.")
         setIsLoading(false)
       })
 
@@ -66,19 +66,19 @@ export function useEventList() {
     }
   }, [])
 
-  async function deleteEvent(id: string) {
+  async function deleteAgenda(id: string) {
     setDeletingId(id)
     setErrorMessage(null)
 
     try {
-      const response = await fetch(`/api/dashboard/event/${id}`, {
+      const response = await fetch(`/api/dashboard/agenda/${id}`, {
         method: "DELETE",
         credentials: "include",
       })
       const result = (await response.json()) as DeleteResponse
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message ?? "Gagal menghapus event.")
+        throw new Error(result.message ?? "Gagal menghapus agenda.")
       }
 
       setData((prev) => prev.filter((item) => item.id !== id))
@@ -89,5 +89,5 @@ export function useEventList() {
     }
   }
 
-  return { data, isLoading, errorMessage, deletingId, deleteEvent, refresh: fetchList }
+  return { data, isLoading, errorMessage, deletingId, deleteAgenda, refresh: fetchList }
 }

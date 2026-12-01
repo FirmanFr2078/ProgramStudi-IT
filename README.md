@@ -22,12 +22,12 @@ web-prodi
 │  │  │  └─ prismaNamespaceBrowser.ts
 │  │  ├─ models
 │  │  │  ├─ tbl_activity_log.ts
+│  │  │  ├─ tbl_agenda.ts
+│  │  │  ├─ tbl_agenda_jadwal.ts
 │  │  │  ├─ tbl_alumni.ts
 │  │  │  ├─ tbl_bentuk_kegiatan.ts
 │  │  │  ├─ tbl_dokumen.ts
 │  │  │  ├─ tbl_dosen.ts
-│  │  │  ├─ tbl_event.ts
-│  │  │  ├─ tbl_event_jadwal.ts
 │  │  │  ├─ tbl_fasilitas.ts
 │  │  │  ├─ tbl_fasilitas_alat.ts
 │  │  │  ├─ tbl_fasilitas_berkas.ts
@@ -97,6 +97,12 @@ web-prodi
 │  │  ├─ 20261201083157_tbl_event
 │  │  │  └─ migration.sql
 │  │  ├─ 20261201101627_tambah_jalur_pendaftaran
+│  │  │  └─ migration.sql
+│  │  ├─ 20261201113725_rename_event_ke_agenda
+│  │  │  └─ migration.sql
+│  │  ├─ 20261201115304_migrasi_agenda
+│  │  │  └─ migration.sql
+│  │  ├─ 20261201121455_struktur_agenda_baru
 │  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
@@ -192,17 +198,17 @@ web-prodi
 │  │  │  │  └─ logout
 │  │  │  │     └─ route.ts
 │  │  │  └─ dashboard
+│  │  │     ├─ agenda
+│  │  │     │  ├─ route.ts
+│  │  │     │  ├─ upload
+│  │  │     │  │  └─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
 │  │  │     ├─ akun
 │  │  │     │  ├─ password
 │  │  │     │  │  └─ route.ts
 │  │  │     │  ├─ route.ts
 │  │  │     │  └─ upload
-│  │  │     │     └─ route.ts
-│  │  │     ├─ event
-│  │  │     │  ├─ route.ts
-│  │  │     │  ├─ upload
-│  │  │     │  │  └─ route.ts
-│  │  │     │  └─ [id]
 │  │  │     │     └─ route.ts
 │  │  │     ├─ fasilitas
 │  │  │     │  ├─ alat
@@ -298,7 +304,7 @@ web-prodi
 │  │  │     └─ struktur
 │  │  │        └─ route.ts
 │  │  ├─ dashboard
-│  │  │  ├─ event
+│  │  │  ├─ agenda
 │  │  │  │  ├─ page.tsx
 │  │  │  │  ├─ tambah
 │  │  │  │  │  └─ page.tsx
@@ -321,6 +327,13 @@ web-prodi
 │  │  │  │     └─ edit
 │  │  │  │        └─ page.tsx
 │  │  │  ├─ kerja-sama
+│  │  │  │  ├─ kegiatan
+│  │  │  │  │  ├─ page.tsx
+│  │  │  │  │  ├─ tambah
+│  │  │  │  │  │  └─ page.tsx
+│  │  │  │  │  └─ [id]
+│  │  │  │  │     └─ edit
+│  │  │  │  │        └─ page.tsx
 │  │  │  │  ├─ mitra
 │  │  │  │  │  ├─ page.tsx
 │  │  │  │  │  ├─ tambah
@@ -358,13 +371,13 @@ web-prodi
 │  │  ├─ auth
 │  │  │  └─ login-form.tsx
 │  │  ├─ dashboard
+│  │  │  ├─ agenda
+│  │  │  │  ├─ agenda-card.tsx
+│  │  │  │  ├─ agenda-form.tsx
+│  │  │  │  └─ agenda-list-view.tsx
 │  │  │  ├─ akun
 │  │  │  │  └─ akun-dialog.tsx
 │  │  │  ├─ app-sidebar.tsx
-│  │  │  ├─ event
-│  │  │  │  ├─ event-card.tsx
-│  │  │  │  ├─ event-form.tsx
-│  │  │  │  └─ event-list-view.tsx
 │  │  │  ├─ fasilitas
 │  │  │  │  ├─ fasilitas-detail-view.tsx
 │  │  │  │  ├─ fasilitas-form.tsx
@@ -374,6 +387,10 @@ web-prodi
 │  │  │  │  ├─ kabar-form.tsx
 │  │  │  │  └─ kabar-list-view.tsx
 │  │  │  ├─ kerja-sama
+│  │  │  │  ├─ kegiatan
+│  │  │  │  │  ├─ kegiatan-card.tsx
+│  │  │  │  │  ├─ kegiatan-form.tsx
+│  │  │  │  │  └─ kegiatan-list-view.tsx
 │  │  │  │  ├─ mitra
 │  │  │  │  │  ├─ mitra-card.tsx
 │  │  │  │  │  ├─ mitra-form.tsx
@@ -551,9 +568,9 @@ web-prodi
 │  │  ├─ stats.ts
 │  │  └─ tendik.ts
 │  ├─ database
+│  │  ├─ agenda.ts
 │  │  ├─ akun.ts
 │  │  ├─ dosen.ts
-│  │  ├─ event.ts
 │  │  ├─ fasilitas
 │  │  │  ├─ alat.ts
 │  │  │  ├─ berkas.ts
@@ -585,12 +602,12 @@ web-prodi
 │  │  │  ├─ use-login.ts
 │  │  │  └─ use-logout.ts
 │  │  ├─ dashboard
+│  │  │  ├─ agenda
+│  │  │  │  ├─ use-agenda-form.ts
+│  │  │  │  └─ use-agenda-list.ts
 │  │  │  ├─ akun
 │  │  │  │  ├─ use-akun-password.ts
 │  │  │  │  └─ use-akun-profil.ts
-│  │  │  ├─ event
-│  │  │  │  ├─ use-event-form.ts
-│  │  │  │  └─ use-event-list.ts
 │  │  │  ├─ fasilitas
 │  │  │  │  ├─ use-fasilitas-alat.ts
 │  │  │  │  ├─ use-fasilitas-berkas.ts
@@ -671,12 +688,12 @@ web-prodi
 │  │  └─ utils.ts
 │  ├─ proxy.ts
 │  └─ types
+│     ├─ agenda.ts
 │     ├─ akun.ts
 │     ├─ alumni.ts
 │     ├─ auth.ts
 │     ├─ dokumen.ts
 │     ├─ dosen.ts
-│     ├─ event.ts
 │     ├─ fasilitas.ts
 │     ├─ hki.ts
 │     ├─ index.ts

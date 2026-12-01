@@ -14,15 +14,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { getInitials } from "@/lib/initials"
-import type { EventAdmin, StatusEvent } from "@/types"
+import type { AgendaAdmin, StatusAgenda } from "@/types"
 
-type EventCardProps = {
-  event: EventAdmin
+type AgendaCardProps = {
+  agenda: AgendaAdmin
   isDeleting: boolean
   onRequestDelete: (id: string) => void
 }
 
-const STATUS_BADGE: Record<StatusEvent, { label: string; variant: "secondary" | "default" | "destructive" | "outline" }> = {
+const STATUS_BADGE: Record<StatusAgenda, { label: string; variant: "secondary" | "default" | "destructive" | "outline" }> = {
   Direncanakan: { label: "Direncanakan", variant: "outline" },
   Berjalan: { label: "Berjalan", variant: "default" },
   Selesai: { label: "Selesai", variant: "secondary" },
@@ -56,45 +56,42 @@ function formatRelatif(iso: string) {
   return `${Math.round(diffBulan / 12)} tahun lalu`
 }
 
-export function EventCard({ event, isDeleting, onRequestDelete }: EventCardProps) {
-  const statusBadge = STATUS_BADGE[event.status]
-  // "Diubah oleh" cuma tampil kalau memang pernah ada perubahan setelah dibuat.
-  const pernahDiedit = event.updatedAt !== event.createdAt && event.updatedBy
+export function AgendaCard({ agenda, isDeleting, onRequestDelete }: AgendaCardProps) {
+  const statusBadge = STATUS_BADGE[agenda.status]
+  const pernahDiedit = agenda.updatedAt !== agenda.createdAt && agenda.updatedBy
 
   return (
     <Card className="flex-row overflow-hidden p-0">
-      {/* Kolom kiri: siapa buat & siapa ubah */}
       <div className="flex w-36 shrink-0 flex-col justify-center gap-3 border-r bg-muted/30 px-3 py-4">
-        {event.createdBy && (
+        {agenda.createdBy && (
           <div className="flex items-center gap-2">
             <Avatar className="size-7 shrink-0">
-              <AvatarFallback className="text-[10px]">{getInitials(event.createdBy.nama)}</AvatarFallback>
+              <AvatarFallback className="text-[10px]">{getInitials(agenda.createdBy.nama)}</AvatarFallback>
             </Avatar>
             <div className="min-w-0 text-xs leading-tight">
-              <p className="truncate font-medium">{event.createdBy.nama}</p>
-              <p className="text-muted-foreground">Dibuat · {formatRelatif(event.createdAt)}</p>
+              <p className="truncate font-medium">{agenda.createdBy.nama}</p>
+              <p className="text-muted-foreground">Dibuat · {formatRelatif(agenda.createdAt)}</p>
             </div>
           </div>
         )}
-        {pernahDiedit && event.updatedBy && (
+        {pernahDiedit && agenda.updatedBy && (
           <div className="flex items-center gap-2">
             <Avatar className="size-7 shrink-0">
-              <AvatarFallback className="text-[10px]">{getInitials(event.updatedBy.nama)}</AvatarFallback>
+              <AvatarFallback className="text-[10px]">{getInitials(agenda.updatedBy.nama)}</AvatarFallback>
             </Avatar>
             <div className="min-w-0 text-xs leading-tight">
-              <p className="truncate font-medium">{event.updatedBy.nama}</p>
-              <p className="text-muted-foreground">Diubah · {formatRelatif(event.updatedAt)}</p>
+              <p className="truncate font-medium">{agenda.updatedBy.nama}</p>
+              <p className="text-muted-foreground">Diubah · {formatRelatif(agenda.updatedAt)}</p>
             </div>
           </div>
         )}
       </div>
 
-      {/* Kolom kanan: isi event */}
       <CardContent className="flex min-w-0 flex-1 gap-3 py-3 pr-3">
         <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-muted">
-          {event.gambar && (
+          {agenda.gambar && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={event.gambar} alt={event.judul} className="h-full w-full object-cover" />
+            <img src={agenda.gambar} alt={agenda.judul} className="h-full w-full object-cover" />
           )}
         </div>
 
@@ -102,30 +99,26 @@ export function EventCard({ event, isDeleting, onRequestDelete }: EventCardProps
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="outline">{event.kategori}</Badge>
+                <Badge variant="outline">{agenda.kategori}</Badge>
                 <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
-                {!event.tampilPublik && <Badge variant="secondary">Draft</Badge>}
-                {event.unggulan && <Badge variant="default">Unggulan</Badge>}
+                {!agenda.tampilPublik && <Badge variant="secondary">Draft</Badge>}
+                {agenda.unggulan && <Badge variant="default">Unggulan</Badge>}
               </div>
-              <p className="truncate font-medium leading-snug">{event.judul}</p>
+              <p className="truncate font-medium leading-snug">{agenda.judul}</p>
             </div>
 
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="size-8 shrink-0">
-                  <MoreVertical className="size-4" />
-                </Button>
+              <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-8 shrink-0" />}>
+                <MoreVertical className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link href={`/dashboard/event/${event.id}/edit`}>
-                    <Pencil className="size-4" /> Edit
-                  </Link>
+                <DropdownMenuItem render={<Link href={`/dashboard/agenda/${agenda.id}/edit`} />}>
+                  <Pencil className="size-4" /> Edit
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   variant="destructive"
                   disabled={isDeleting}
-                  onClick={() => onRequestDelete(event.id)}
+                  onClick={() => onRequestDelete(agenda.id)}
                 >
                   <Trash2 className="size-4" /> Hapus
                 </DropdownMenuItem>
@@ -133,21 +126,21 @@ export function EventCard({ event, isDeleting, onRequestDelete }: EventCardProps
             </DropdownMenu>
           </div>
 
-          <p className="line-clamp-2 text-sm text-muted-foreground">{event.ringkasan}</p>
+          <p className="line-clamp-2 text-sm text-muted-foreground">{agenda.ringkasan}</p>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <CalendarDays className="size-3.5" />
-              {formatRentangTanggal(event.tanggalMulai, event.tanggalSelesai)}
+              {formatRentangTanggal(agenda.tanggalMulai, agenda.tanggalSelesai)}
             </span>
             <span className="flex items-center gap-1 truncate">
               <MapPin className="size-3.5" />
-              {event.lokasi}
+              {agenda.lokasi}
             </span>
-            {event.jadwal.length > 0 && (
+            {agenda.jadwal.length > 0 && (
               <span className="flex items-center gap-1">
                 <ListTodo className="size-3.5" />
-                {event.jadwal.length} sesi
+                {agenda.jadwal.length} sesi
               </span>
             )}
           </div>

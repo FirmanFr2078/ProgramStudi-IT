@@ -1,25 +1,25 @@
 import { requirePermission } from "@/lib/auth"
 import { apiResponse, handleApiError } from "@/lib/api-response"
 import { parseBigIntId } from "@/lib/ids"
-import { deleteEvent, getEventByIdAdmin, updateEvent } from "@/database/event"
-import { eventInputSchema } from "@/types"
+import { deleteAgenda, getAgendaByIdAdmin, updateAgenda } from "@/database/agenda"
+import { agendaInputSchema } from "@/types"
 
-const ROUTE = "/api/dashboard/event/[id]"
+const ROUTE = "/api/dashboard/agenda/[id]"
 
 type RouteContext = { params: Promise<{ id: string }> }
 
 export async function GET(_request: Request, { params }: RouteContext) {
   try {
-    await requirePermission("event:manage")
+    await requirePermission("agenda:manage")
     const { id } = await params
-    const eventId = parseBigIntId(id)
+    const agendaId = parseBigIntId(id)
 
-    const event = await getEventByIdAdmin(eventId)
-    if (!event) {
-      return apiResponse({ success: false, message: "Event tidak ditemukan." }, 404)
+    const agenda = await getAgendaByIdAdmin(agendaId)
+    if (!agenda) {
+      return apiResponse({ success: false, message: "Agenda tidak ditemukan." }, 404)
     }
 
-    return apiResponse({ success: true, data: event })
+    return apiResponse({ success: true, data: agenda })
   } catch (error) {
     return handleApiError(error, `${ROUTE} [GET]`)
   }
@@ -27,9 +27,9 @@ export async function GET(_request: Request, { params }: RouteContext) {
 
 export async function PATCH(request: Request, { params }: RouteContext) {
   try {
-    const user = await requirePermission("event:manage")
+    const user = await requirePermission("agenda:manage")
     const { id } = await params
-    const eventId = parseBigIntId(id)
+    const agendaId = parseBigIntId(id)
 
     let body: unknown
     try {
@@ -38,13 +38,13 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       return apiResponse({ success: false, message: "Format request tidak valid." }, 400)
     }
 
-    const parsed = eventInputSchema.safeParse(body)
+    const parsed = agendaInputSchema.safeParse(body)
     if (!parsed.success) {
       return apiResponse({ success: false, errors: parsed.error.flatten().fieldErrors }, 400)
     }
 
-    const event = await updateEvent(eventId, parsed.data, user)
-    return apiResponse({ success: true, data: event })
+    const agenda = await updateAgenda(agendaId, parsed.data, user)
+    return apiResponse({ success: true, data: agenda })
   } catch (error) {
     return handleApiError(error, `${ROUTE} [PATCH]`)
   }
@@ -52,11 +52,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 
 export async function DELETE(_request: Request, { params }: RouteContext) {
   try {
-    const user = await requirePermission("event:manage")
+    const user = await requirePermission("agenda:manage")
     const { id } = await params
-    const eventId = parseBigIntId(id)
+    const agendaId = parseBigIntId(id)
 
-    await deleteEvent(eventId, user)
+    await deleteAgenda(agendaId, user)
     return apiResponse({ success: true })
   } catch (error) {
     return handleApiError(error, `${ROUTE} [DELETE]`)

@@ -15,15 +15,15 @@ import {
 // KONSTANTA & LABEL
 // ============================================================
 
-export const KATEGORI_EVENT = ["Seminar", "Workshop", "Lomba", "Kuliah Umum", "Lainnya"] as const
-export type KategoriEvent = (typeof KATEGORI_EVENT)[number]
+export const KATEGORI_AGENDA = ["Seminar", "Workshop", "Lomba", "Kuliah Umum", "Lainnya"] as const
+export type KategoriAgenda = (typeof KATEGORI_AGENDA)[number]
 
-/** Status event pakai ulang enum StatusKegiatan (lihat kerja-sama.ts) -- jangan duplikasi. */
-export const STATUS_EVENT = STATUS_KEGIATAN
-export type StatusEvent = StatusKegiatan
+/** Status agenda pakai ulang enum StatusKegiatan (lihat kerja-sama.ts) -- jangan duplikasi. */
+export const STATUS_AGENDA = STATUS_KEGIATAN
+export type StatusAgenda = StatusKegiatan
 
-/** Folder di bucket "images" untuk banner event. */
-export const EVENT_GAMBAR_FOLDER = "event"
+/** Folder di bucket "images" untuk banner agenda. */
+export const AGENDA_GAMBAR_FOLDER = "agenda"
 
 const urutanSchema = z
   .number({ message: "Urutan harus berupa angka" })
@@ -42,11 +42,10 @@ const jamSchema = (label: string) =>
     .trim()
     .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, `${label} harus format JJ:MM (contoh 09:00)`)
 
-export const eventJadwalInputSchema = z
+export const agendaJadwalInputSchema = z
   .object({
-    // ada = baris lama (dipakai saat update utk cocokkan baris di DB), kosong = baris baru
     id: z.string().optional(),
-    tanggal: optionalIsoDateSchema("Tanggal sesi"), // null = ikut tanggalMulai event (acara 1 hari)
+    tanggal: optionalIsoDateSchema("Tanggal sesi"),
     jamMulai: jamSchema("Jam mulai"),
     jamSelesai: jamSchema("Jam selesai")
       .nullable()
@@ -65,15 +64,15 @@ export const eventJadwalInputSchema = z
     message: "Jam selesai harus setelah jam mulai.",
     path: ["jamSelesai"],
   })
-export type EventJadwalInput = z.infer<typeof eventJadwalInputSchema>
+export type AgendaJadwalInput = z.infer<typeof agendaJadwalInputSchema>
 
 // ============================================================
-// VALIDASI INPUT -- EVENT
+// VALIDASI INPUT -- AGENDA
 // ============================================================
 
-const GAMBAR_PATH_PATTERN = new RegExp(`^${EVENT_GAMBAR_FOLDER}/[A-Za-z0-9._-]+$`)
+const GAMBAR_PATH_PATTERN = new RegExp(`^${AGENDA_GAMBAR_FOLDER}/[A-Za-z0-9._-]+$`)
 
-export const eventInputSchema = z
+export const agendaInputSchema = z
   .object({
     slug: slugSchema,
     judul: z.string().trim().min(1, "Judul wajib diisi").max(200, "Judul maksimal 200 karakter"),
@@ -83,8 +82,8 @@ export const eventInputSchema = z
       .min(1, "Ringkasan wajib diisi")
       .max(300, "Ringkasan maksimal 300 karakter"),
     konten: paragraphListSchema("Konten", 30, 3000).default([]),
-    kategori: z.enum(KATEGORI_EVENT, { message: "Kategori tidak valid" }),
-    status: z.enum(STATUS_EVENT, { message: "Status tidak valid" }).default("Direncanakan"),
+    kategori: z.enum(KATEGORI_AGENDA, { message: "Kategori tidak valid" }),
+    status: z.enum(STATUS_AGENDA, { message: "Status tidak valid" }).default("Direncanakan"),
     tanggalMulai: isoDateSchema("Tanggal mulai"),
     tanggalSelesai: optionalIsoDateSchema("Tanggal selesai"),
     lokasi: z.string().trim().min(1, "Lokasi wajib diisi").max(200, "Lokasi maksimal 200 karakter"),
@@ -96,21 +95,21 @@ export const eventInputSchema = z
     tampilPublik: z.boolean().default(false),
     unggulan: z.boolean().default(false),
     urutan: urutanSchema,
-    jadwal: z.array(eventJadwalInputSchema).max(50, "Jadwal maksimal 50 sesi").default([]),
+    jadwal: z.array(agendaJadwalInputSchema).max(50, "Jadwal maksimal 50 sesi").default([]),
   })
   .refine((value) => value.tanggalSelesai === null || value.tanggalSelesai >= value.tanggalMulai, {
     message: "Tanggal selesai tidak boleh sebelum tanggal mulai.",
     path: ["tanggalSelesai"],
   })
-export type EventInput = z.infer<typeof eventInputSchema>
+export type AgendaInput = z.infer<typeof agendaInputSchema>
 
 // ============================================================
 // VIEW ADMIN
 // ============================================================
 
-export type EventAttribution = { id: string; nama: string } | null
+export type AgendaAttribution = { id: string; nama: string } | null
 
-export type EventJadwalAdmin = {
+export type AgendaJadwalAdmin = {
   id: string
   tanggal: string | null
   jamMulai: string
@@ -121,38 +120,35 @@ export type EventJadwalAdmin = {
   urutan: number
 }
 
-export type EventAdmin = {
+export type AgendaAdmin = {
   id: string
   slug: string
   judul: string
   ringkasan: string
   konten: string[]
-  kategori: KategoriEvent
-  status: StatusEvent
+  kategori: KategoriAgenda
+  status: StatusAgenda
   tanggalMulai: string
   tanggalSelesai: string | null
   lokasi: string
   tautanDaftar: string | null
-  gambar: string | null // public URL siap pakai utk preview
-  gambarPath: string | null // path asli di database, utk disimpan kembali
+  gambar: string | null
+  gambarPath: string | null
   tampilPublik: boolean
   unggulan: boolean
   urutan: number
-  jadwal: EventJadwalAdmin[]
+  jadwal: AgendaJadwalAdmin[]
   createdAt: string
   updatedAt: string
-  createdBy: EventAttribution
-  updatedBy: EventAttribution
+  createdBy: AgendaAttribution
+  updatedBy: AgendaAttribution
 }
 
 // ============================================================
 // VIEW PUBLIK (landing)
-// Menggantikan tipe `Event` lama (yang punya field `waktu` string bebas) --
-// src/data/event.ts dan komponen landing/informasi/event/* akan disesuaikan
-// ke bentuk ini pada tahap UI, bukan pada tahap ini.
 // ============================================================
 
-export type EventJadwalPublik = {
+export type AgendaJadwalPublik = {
   tanggal: string | null
   jamMulai: string
   jamSelesai: string | null
@@ -161,18 +157,18 @@ export type EventJadwalPublik = {
   deskripsi: string | null
 }
 
-export type EventPublik = {
+export type AgendaPublik = {
   slug: string
   judul: string
   ringkasan: string
   konten: string[]
-  kategori: KategoriEvent
-  status: StatusEvent
+  kategori: KategoriAgenda
+  status: StatusAgenda
   tanggalMulai: string
   tanggalSelesai: string | null
   lokasi: string
   tautanDaftar: string | null
   gambar: string | null
   unggulan: boolean
-  jadwal: EventJadwalPublik[]
+  jadwal: AgendaJadwalPublik[]
 }

@@ -3,7 +3,6 @@ export const ROLES = ["admin"] as const
 
 export const PERMISSIONS = [
   "berita:manage",
-  "event:manage",
   "sdm:manage",
   "pendidikan:manage",
   "kerja-sama:manage",
@@ -14,5 +13,6 @@ export const PERMISSIONS = [
   "pengaturan:manage",
   "profil:manage",
   "pendaftaran:manage",
+  "agenda:manage",
   "struktur:manage", // tambahan
 ] as const

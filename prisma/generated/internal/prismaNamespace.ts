@@ -400,8 +400,8 @@ export const ModelName = {
   tbl_profiles: 'tbl_profiles',
   tbl_activity_log: 'tbl_activity_log',
   tbl_kabar: 'tbl_kabar',
-  tbl_event: 'tbl_event',
-  tbl_event_jadwal: 'tbl_event_jadwal',
+  tbl_agenda: 'tbl_agenda',
+  tbl_agenda_jadwal: 'tbl_agenda_jadwal',
   tbl_dosen: 'tbl_dosen',
   tbl_tendik: 'tbl_tendik',
   tbl_alumni: 'tbl_alumni',
@@ -447,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_event" | "tbl_event_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_langkah_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
+    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_agenda" | "tbl_agenda_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_langkah_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -673,151 +673,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    tbl_event: {
-      payload: Prisma.$tbl_eventPayload<ExtArgs>
-      fields: Prisma.tbl_eventFieldRefs
+    tbl_agenda: {
+      payload: Prisma.$tbl_agendaPayload<ExtArgs>
+      fields: Prisma.tbl_agendaFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.tbl_eventFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload> | null
+          args: Prisma.tbl_agendaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.tbl_eventFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         findFirst: {
-          args: Prisma.tbl_eventFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload> | null
+          args: Prisma.tbl_agendaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.tbl_eventFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         findMany: {
-          args: Prisma.tbl_eventFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>[]
+          args: Prisma.tbl_agendaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>[]
         }
         create: {
-          args: Prisma.tbl_eventCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         createMany: {
-          args: Prisma.tbl_eventCreateManyArgs<ExtArgs>
+          args: Prisma.tbl_agendaCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.tbl_eventCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>[]
+          args: Prisma.tbl_agendaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>[]
         }
         delete: {
-          args: Prisma.tbl_eventDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         update: {
-          args: Prisma.tbl_eventUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         deleteMany: {
-          args: Prisma.tbl_eventDeleteManyArgs<ExtArgs>
+          args: Prisma.tbl_agendaDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.tbl_eventUpdateManyArgs<ExtArgs>
+          args: Prisma.tbl_agendaUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.tbl_eventUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>[]
+          args: Prisma.tbl_agendaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>[]
         }
         upsert: {
-          args: Prisma.tbl_eventUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_eventPayload>
+          args: Prisma.tbl_agendaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agendaPayload>
         }
         aggregate: {
-          args: Prisma.Tbl_eventAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_event>
+          args: Prisma.Tbl_agendaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_agenda>
         }
         groupBy: {
-          args: Prisma.tbl_eventGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tbl_eventGroupByOutputType>[]
+          args: Prisma.tbl_agendaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_agendaGroupByOutputType>[]
         }
         count: {
-          args: Prisma.tbl_eventCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tbl_eventCountAggregateOutputType> | number
+          args: Prisma.tbl_agendaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_agendaCountAggregateOutputType> | number
         }
       }
     }
-    tbl_event_jadwal: {
-      payload: Prisma.$tbl_event_jadwalPayload<ExtArgs>
-      fields: Prisma.tbl_event_jadwalFieldRefs
+    tbl_agenda_jadwal: {
+      payload: Prisma.$tbl_agenda_jadwalPayload<ExtArgs>
+      fields: Prisma.tbl_agenda_jadwalFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.tbl_event_jadwalFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload> | null
+          args: Prisma.tbl_agenda_jadwalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.tbl_event_jadwalFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         findFirst: {
-          args: Prisma.tbl_event_jadwalFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload> | null
+          args: Prisma.tbl_agenda_jadwalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.tbl_event_jadwalFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         findMany: {
-          args: Prisma.tbl_event_jadwalFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+          args: Prisma.tbl_agenda_jadwalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>[]
         }
         create: {
-          args: Prisma.tbl_event_jadwalCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         createMany: {
-          args: Prisma.tbl_event_jadwalCreateManyArgs<ExtArgs>
+          args: Prisma.tbl_agenda_jadwalCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.tbl_event_jadwalCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+          args: Prisma.tbl_agenda_jadwalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>[]
         }
         delete: {
-          args: Prisma.tbl_event_jadwalDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         update: {
-          args: Prisma.tbl_event_jadwalUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         deleteMany: {
-          args: Prisma.tbl_event_jadwalDeleteManyArgs<ExtArgs>
+          args: Prisma.tbl_agenda_jadwalDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.tbl_event_jadwalUpdateManyArgs<ExtArgs>
+          args: Prisma.tbl_agenda_jadwalUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.tbl_event_jadwalUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+          args: Prisma.tbl_agenda_jadwalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>[]
         }
         upsert: {
-          args: Prisma.tbl_event_jadwalUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+          args: Prisma.tbl_agenda_jadwalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_agenda_jadwalPayload>
         }
         aggregate: {
-          args: Prisma.Tbl_event_jadwalAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_event_jadwal>
+          args: Prisma.Tbl_agenda_jadwalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_agenda_jadwal>
         }
         groupBy: {
-          args: Prisma.tbl_event_jadwalGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tbl_event_jadwalGroupByOutputType>[]
+          args: Prisma.tbl_agenda_jadwalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_agenda_jadwalGroupByOutputType>[]
         }
         count: {
-          args: Prisma.tbl_event_jadwalCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Tbl_event_jadwalCountAggregateOutputType> | number
+          args: Prisma.tbl_agenda_jadwalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_agenda_jadwalCountAggregateOutputType> | number
         }
       }
     }
@@ -3133,8 +3133,8 @@ export const Tbl_kabarScalarFieldEnum = {
 export type Tbl_kabarScalarFieldEnum = (typeof Tbl_kabarScalarFieldEnum)[keyof typeof Tbl_kabarScalarFieldEnum]
 
 
-export const Tbl_eventScalarFieldEnum = {
-  id_event: 'id_event',
+export const Tbl_agendaScalarFieldEnum = {
+  id_agenda: 'id_agenda',
   slug: 'slug',
   judul: 'judul',
   ringkasan: 'ringkasan',
@@ -3155,12 +3155,12 @@ export const Tbl_eventScalarFieldEnum = {
   updated_at: 'updated_at'
 } as const
 
-export type Tbl_eventScalarFieldEnum = (typeof Tbl_eventScalarFieldEnum)[keyof typeof Tbl_eventScalarFieldEnum]
+export type Tbl_agendaScalarFieldEnum = (typeof Tbl_agendaScalarFieldEnum)[keyof typeof Tbl_agendaScalarFieldEnum]
 
 
-export const Tbl_event_jadwalScalarFieldEnum = {
+export const Tbl_agenda_jadwalScalarFieldEnum = {
   id_jadwal: 'id_jadwal',
-  event_id: 'event_id',
+  agenda_id: 'agenda_id',
   tanggal: 'tanggal',
   jam_mulai: 'jam_mulai',
   jam_selesai: 'jam_selesai',
@@ -3170,7 +3170,7 @@ export const Tbl_event_jadwalScalarFieldEnum = {
   urutan: 'urutan'
 } as const
 
-export type Tbl_event_jadwalScalarFieldEnum = (typeof Tbl_event_jadwalScalarFieldEnum)[keyof typeof Tbl_event_jadwalScalarFieldEnum]
+export type Tbl_agenda_jadwalScalarFieldEnum = (typeof Tbl_agenda_jadwalScalarFieldEnum)[keyof typeof Tbl_agenda_jadwalScalarFieldEnum]
 
 
 export const Tbl_dosenScalarFieldEnum = {
@@ -3820,16 +3820,16 @@ export type ListEnumKategoriKabarFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'KategoriEvent'
+ * Reference to a field of type 'KategoriAgenda'
  */
-export type EnumKategoriEventFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriEvent'>
+export type EnumKategoriAgendaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriAgenda'>
     
 
 
 /**
- * Reference to a field of type 'KategoriEvent[]'
+ * Reference to a field of type 'KategoriAgenda[]'
  */
-export type ListEnumKategoriEventFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriEvent[]'>
+export type ListEnumKategoriAgendaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriAgenda[]'>
     
 
 
@@ -4308,8 +4308,8 @@ export type GlobalOmitConfig = {
   tbl_profiles?: Prisma.tbl_profilesOmit
   tbl_activity_log?: Prisma.tbl_activity_logOmit
   tbl_kabar?: Prisma.tbl_kabarOmit
-  tbl_event?: Prisma.tbl_eventOmit
-  tbl_event_jadwal?: Prisma.tbl_event_jadwalOmit
+  tbl_agenda?: Prisma.tbl_agendaOmit
+  tbl_agenda_jadwal?: Prisma.tbl_agenda_jadwalOmit
   tbl_dosen?: Prisma.tbl_dosenOmit
   tbl_tendik?: Prisma.tbl_tendikOmit
   tbl_alumni?: Prisma.tbl_alumniOmit

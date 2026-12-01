@@ -16,15 +16,15 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import { useEventForm } from "@/hooks/dashboard/event/use-event-form"
-import { KATEGORI_EVENT, STATUS_EVENT, type EventAdmin } from "@/types"
+import { useAgendaForm } from "@/hooks/dashboard/agenda/use-agenda-form"
+import { KATEGORI_AGENDA, STATUS_AGENDA, type AgendaAdmin } from "@/types"
 
 function FieldError({ messages }: { messages?: string[] }) {
   if (!messages?.length) return null
   return <p className="text-xs text-destructive">{messages[0]}</p>
 }
 
-export function EventForm({ initial }: { initial?: EventAdmin }) {
+export function AgendaForm({ initial }: { initial?: AgendaAdmin }) {
   const {
     values,
     setField,
@@ -43,7 +43,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
     errorMessage,
     submit,
     isEditing,
-  } = useEventForm(initial)
+  } = useAgendaForm(initial)
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -58,18 +58,12 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </div>
       )}
 
-      {/* ---------- Informasi utama ---------- */}
       <Card>
         <CardContent className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="judul">Judul</Label>
-              <Input
-                id="judul"
-                value={values.judul}
-                onChange={(e) => setField("judul", e.target.value)}
-                required
-              />
+              <Input id="judul" value={values.judul} onChange={(e) => setField("judul", e.target.value)} required />
               <FieldError messages={fieldErrors.judul} />
             </div>
 
@@ -77,11 +71,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
               <div className="flex items-center justify-between">
                 <Label htmlFor="slug">Slug (URL)</Label>
                 {isEditing && (
-                  <button
-                    type="button"
-                    onClick={resetSlugFromTitle}
-                    className="text-xs text-muted-foreground underline"
-                  >
+                  <button type="button" onClick={resetSlugFromTitle} className="text-xs text-muted-foreground underline">
                     reset dari judul
                   </button>
                 )}
@@ -97,7 +87,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
                   <SelectValue placeholder="Pilih kategori" />
                 </SelectTrigger>
                 <SelectContent>
-                  {KATEGORI_EVENT.map((k) => (
+                  {KATEGORI_AGENDA.map((k) => (
                     <SelectItem key={k} value={k}>
                       {k}
                     </SelectItem>
@@ -114,7 +104,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
                   <SelectValue placeholder="Pilih status" />
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUS_EVENT.map((s) => (
+                  {STATUS_AGENDA.map((s) => (
                     <SelectItem key={s} value={s}>
                       {s}
                     </SelectItem>
@@ -149,12 +139,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
 
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="lokasi">Lokasi</Label>
-              <Input
-                id="lokasi"
-                value={values.lokasi}
-                onChange={(e) => setField("lokasi", e.target.value)}
-                required
-              />
+              <Input id="lokasi" value={values.lokasi} onChange={(e) => setField("lokasi", e.target.value)} required />
               <FieldError messages={fieldErrors.lokasi} />
             </div>
 
@@ -185,7 +170,6 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </CardContent>
       </Card>
 
-      {/* ---------- Banner ---------- */}
       <Card>
         <CardContent className="space-y-3">
           <Label>Banner</Label>
@@ -205,7 +189,6 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </CardContent>
       </Card>
 
-      {/* ---------- Konten (paragraf) ---------- */}
       <Card>
         <CardContent className="space-y-3">
           <Label>Konten</Label>
@@ -219,13 +202,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
                 className="flex-1"
               />
               {values.konten.length > 1 && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="shrink-0"
-                  onClick={() => removeParagraf(index)}
-                >
+                <Button type="button" variant="ghost" size="icon" className="shrink-0" onClick={() => removeParagraf(index)}>
                   <Trash2 className="size-4" />
                 </Button>
               )}
@@ -238,10 +215,9 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </CardContent>
       </Card>
 
-      {/* ---------- Jadwal (rundown) ---------- */}
       <Card>
         <CardContent className="space-y-3">
-          <Label>Rundown acara</Label>
+          <Label>Rundown agenda</Label>
           <FieldError messages={fieldErrors.jadwal} />
 
           {values.jadwal.map((row, index) => (
@@ -269,13 +245,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
                   >
                     <ArrowDown className="size-3.5" />
                   </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-7"
-                    onClick={() => removeJadwal(row.localKey)}
-                  >
+                  <Button type="button" variant="ghost" size="icon" className="size-7" onClick={() => removeJadwal(row.localKey)}>
                     <Trash2 className="size-3.5" />
                   </Button>
                 </div>
@@ -316,11 +286,7 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
                 </div>
                 <div className="space-y-1.5 sm:col-span-4">
                   <Label className="text-xs">Judul sesi</Label>
-                  <Input
-                    value={row.judul}
-                    onChange={(e) => updateJadwal(row.localKey, { judul: e.target.value })}
-                    required
-                  />
+                  <Input value={row.judul} onChange={(e) => updateJadwal(row.localKey, { judul: e.target.value })} required />
                 </div>
                 <div className="space-y-1.5 sm:col-span-4">
                   <Label className="text-xs">Deskripsi (opsional)</Label>
@@ -340,7 +306,6 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </CardContent>
       </Card>
 
-      {/* ---------- Pengaturan ---------- */}
       <Card>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-2">
@@ -379,13 +344,12 @@ export function EventForm({ initial }: { initial?: EventAdmin }) {
         </CardContent>
       </Card>
 
-      {/* ---------- Aksi ---------- */}
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" asChild>
-          <Link href="/dashboard/event">Batal</Link>
+        <Button type="button" variant="outline" render={<Link href="/dashboard/agenda" />}>
+          Batal
         </Button>
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Menyimpan..." : isEditing ? "Simpan perubahan" : "Buat event"}
+          {isSubmitting ? "Menyimpan..." : isEditing ? "Simpan perubahan" : "Buat agenda"}
         </Button>
       </div>
     </form>

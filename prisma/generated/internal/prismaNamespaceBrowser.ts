@@ -54,8 +54,8 @@ export const ModelName = {
   tbl_profiles: 'tbl_profiles',
   tbl_activity_log: 'tbl_activity_log',
   tbl_kabar: 'tbl_kabar',
-  tbl_event: 'tbl_event',
-  tbl_event_jadwal: 'tbl_event_jadwal',
+  tbl_agenda: 'tbl_agenda',
+  tbl_agenda_jadwal: 'tbl_agenda_jadwal',
   tbl_dosen: 'tbl_dosen',
   tbl_tendik: 'tbl_tendik',
   tbl_alumni: 'tbl_alumni',
@@ -157,8 +157,8 @@ export const Tbl_kabarScalarFieldEnum = {
 export type Tbl_kabarScalarFieldEnum = (typeof Tbl_kabarScalarFieldEnum)[keyof typeof Tbl_kabarScalarFieldEnum]
 
 
-export const Tbl_eventScalarFieldEnum = {
-  id_event: 'id_event',
+export const Tbl_agendaScalarFieldEnum = {
+  id_agenda: 'id_agenda',
   slug: 'slug',
   judul: 'judul',
   ringkasan: 'ringkasan',
@@ -179,12 +179,12 @@ export const Tbl_eventScalarFieldEnum = {
   updated_at: 'updated_at'
 } as const
 
-export type Tbl_eventScalarFieldEnum = (typeof Tbl_eventScalarFieldEnum)[keyof typeof Tbl_eventScalarFieldEnum]
+export type Tbl_agendaScalarFieldEnum = (typeof Tbl_agendaScalarFieldEnum)[keyof typeof Tbl_agendaScalarFieldEnum]
 
 
-export const Tbl_event_jadwalScalarFieldEnum = {
+export const Tbl_agenda_jadwalScalarFieldEnum = {
   id_jadwal: 'id_jadwal',
-  event_id: 'event_id',
+  agenda_id: 'agenda_id',
   tanggal: 'tanggal',
   jam_mulai: 'jam_mulai',
   jam_selesai: 'jam_selesai',
@@ -194,7 +194,7 @@ export const Tbl_event_jadwalScalarFieldEnum = {
   urutan: 'urutan'
 } as const
 
-export type Tbl_event_jadwalScalarFieldEnum = (typeof Tbl_event_jadwalScalarFieldEnum)[keyof typeof Tbl_event_jadwalScalarFieldEnum]
+export type Tbl_agenda_jadwalScalarFieldEnum = (typeof Tbl_agenda_jadwalScalarFieldEnum)[keyof typeof Tbl_agenda_jadwalScalarFieldEnum]
 
 
 export const Tbl_dosenScalarFieldEnum = {

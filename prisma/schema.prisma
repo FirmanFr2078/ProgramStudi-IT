@@ -48,8 +48,8 @@ model tbl_profiles {
   dosen_updated     tbl_dosen[]                 @relation("DosenUpdatedBy")
   fasilitas_created tbl_fasilitas[]             @relation("FasilitasCreatedBy")
   fasilitas_updated tbl_fasilitas[]             @relation("FasilitasUpdatedBy")
-  event_created     tbl_event[]                 @relation("EventCreatedBy")
-  event_updated     tbl_event[]                 @relation("EventUpdatedBy")
+  agenda_created    tbl_agenda[]                @relation("AgendaCreatedBy")
+  agenda_updated    tbl_agenda[]                @relation("AgendaUpdatedBy")
   jalur_created     tbl_jalur_pendaftaran[]     @relation("JalurCreatedBy")
   jalur_updated     tbl_jalur_pendaftaran[]     @relation("JalurUpdatedBy")
 
@@ -122,7 +122,7 @@ model tbl_kabar {
   updated_at DateTime @updatedAt @db.Timestamptz(6)
 }
 
-enum KategoriEvent {
+enum KategoriAgenda {
   Seminar
   Workshop
   Lomba
@@ -130,52 +130,51 @@ enum KategoriEvent {
   Lainnya
 }
 
-model tbl_event {
-  id_event BigInt @id @default(autoincrement())
+model tbl_agenda {
+  id_agenda BigInt @id @default(autoincrement())
 
-  slug            String         @unique @db.VarChar(150)
-  judul           String         @db.VarChar(200)
-  ringkasan       String         @db.VarChar(300)
+  slug            String        @unique @db.VarChar(150)
+  judul           String        @db.VarChar(200)
+  ringkasan       String        @db.VarChar(300)
   konten          String[]
-  kategori        KategoriEvent
-  status          StatusKegiatan @default(Direncanakan) // pakai enum yg sudah ada -> bisa override manual "Dibatalkan"
-  tanggal_mulai   DateTime       @db.Date
-  tanggal_selesai DateTime?      @db.Date
-  lokasi          String         @db.VarChar(200)
-  tautan_daftar   String?        @db.VarChar(255)
-  gambar          String?        @db.VarChar(255) // banner
+  kategori        KategoriAgenda
+  status          StatusKegiatan @default(Direncanakan)
+  tanggal_mulai   DateTime      @db.Date
+  tanggal_selesai DateTime?     @db.Date
+  lokasi          String        @db.VarChar(200)
+  tautan_daftar   String?       @db.VarChar(255)
+  gambar          String?       @db.VarChar(255)
 
-  tampil_publik Boolean @default(false) // draft sampai admin menyalakan
-  unggulan      Boolean @default(false) // ditonjolkan di landing (hero/banner besar)
+  tampil_publik Boolean @default(false)
+  unggulan      Boolean @default(false)
   urutan        Int     @default(0)
 
-  jadwal tbl_event_jadwal[] // rundown/sesi -- GANTI field `waktu` string lama
+  jadwal tbl_agenda_jadwal[]
 
   created_by_id String?       @db.Uuid
-  created_by    tbl_profiles? @relation("EventCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  created_by    tbl_profiles? @relation("AgendaCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
   updated_by_id String?       @db.Uuid
-  updated_by    tbl_profiles? @relation("EventUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by    tbl_profiles? @relation("AgendaUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
   created_at    DateTime      @default(now()) @db.Timestamptz(6)
   updated_at    DateTime      @updatedAt @db.Timestamptz(6)
 
   @@index([tanggal_mulai])
 }
 
-// ---------- JADWAL (rundown per sesi; fleksibel utk acara 1 hari atau multi-hari) ----------
-model tbl_event_jadwal {
-  id_jadwal BigInt    @id @default(autoincrement())
-  event_id  BigInt
-  event     tbl_event @relation(fields: [event_id], references: [id_event], onDelete: Cascade)
+model tbl_agenda_jadwal {
+  id_jadwal BigInt     @id @default(autoincrement())
+  agenda_id BigInt
+  agenda    tbl_agenda @relation(fields: [agenda_id], references: [id_agenda], onDelete: Cascade)
 
-  tanggal     DateTime? @db.Date // null = ikut tanggal_mulai event (acara 1 hari)
-  jam_mulai   String    @db.VarChar(5) // "09:00"
+  tanggal     DateTime? @db.Date
+  jam_mulai   String    @db.VarChar(5)
   jam_selesai String?   @db.VarChar(5)
-  judul       String    @db.VarChar(150) // "Pembukaan", "Keynote: ..."
+  judul       String    @db.VarChar(150)
   pembicara   String?   @db.VarChar(150)
   deskripsi   String?
   urutan      Int       @default(0)
 
-  @@index([event_id])
+  @@index([agenda_id])
 }
 
 // ============================================================

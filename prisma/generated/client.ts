@@ -57,15 +57,15 @@ export type tbl_activity_log = Prisma.tbl_activity_logModel
  */
 export type tbl_kabar = Prisma.tbl_kabarModel
 /**
- * Model tbl_event
+ * Model tbl_agenda
  * 
  */
-export type tbl_event = Prisma.tbl_eventModel
+export type tbl_agenda = Prisma.tbl_agendaModel
 /**
- * Model tbl_event_jadwal
+ * Model tbl_agenda_jadwal
  * 
  */
-export type tbl_event_jadwal = Prisma.tbl_event_jadwalModel
+export type tbl_agenda_jadwal = Prisma.tbl_agenda_jadwalModel
 /**
  * Model tbl_dosen
  * 

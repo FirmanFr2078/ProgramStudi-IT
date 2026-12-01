@@ -38,7 +38,7 @@ export const KategoriKabar = {
 export type KategoriKabar = (typeof KategoriKabar)[keyof typeof KategoriKabar]
 
 
-export const KategoriEvent = {
+export const KategoriAgenda = {
   Seminar: 'Seminar',
   Workshop: 'Workshop',
   Lomba: 'Lomba',
@@ -46,7 +46,7 @@ export const KategoriEvent = {
   Lainnya: 'Lainnya'
 } as const
 
-export type KategoriEvent = (typeof KategoriEvent)[keyof typeof KategoriEvent]
+export type KategoriAgenda = (typeof KategoriAgenda)[keyof typeof KategoriAgenda]
 
 
 export const JabatanFungsional = {
