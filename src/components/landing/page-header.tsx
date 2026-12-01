@@ -7,11 +7,9 @@ import { cn } from "cn"
 type LegacyCrumb = { label: string; href?: string }
 
 /**
- * Banner kepala halaman. Semua rata tengah, tiga lapis:
- *   1. Breadcrumb  -> "saya di mana?"   (otomatis dari menu)
- *   2. Judul       -> "halaman apa ini?"
- *   3. Deskripsi   -> "isinya tentang apa?"
- * Latar fotonya dari `public/banner/` (lihat page-banner.tsx).
+ * Banner kepala halaman. Semua rata tengah (kecuali breadcrumb, rata kiri),
+ * muncul bertahap: breadcrumb dulu, judul+deskripsi menyusul ~120ms kemudian.
+ * Latar foto + glow-nya dari `public/banner/` (lihat page-banner.tsx).
  */
 export function PageHeader({
   title,
@@ -27,18 +25,17 @@ export function PageHeader({
   breadcrumbs?: LegacyCrumb[]
 }) {
   return (
-    // -mt-14 = tinggi header (h-14): banner naik ke belakang header melayang, jadi foto
-    // mulai dari tepi atas layar. Kalau tinggi header diubah, ubah angka ini juga.
     <section className="relative isolate -mt-14 overflow-hidden">
       <PageBanner />
 
       <div className="mx-auto max-w-6xl px-4 pt-32 pb-20 text-center sm:px-6 sm:pt-36 sm:pb-28">
-        <PageBreadcrumb align="center" />
+        <Reveal className="flex justify-start" distance={10}>
+          <PageBreadcrumb />
+        </Reveal>
 
-        <Reveal className="mt-6 sm:mt-8">
+        <Reveal className="mt-6 sm:mt-8" delay={120}>
           <h1 className={cn(typography.h1, "mx-auto max-w-4xl")}>{title}</h1>
           {description && (
-            // mt kecil = jarak judul ke deskripsi rapat; max-w-5xl = deskripsi lebar
             <p className={cn(typography.lead, "mx-auto mt-2 max-w-5xl sm:mt-3")}>
               {description}
             </p>

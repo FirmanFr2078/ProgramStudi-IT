@@ -6,10 +6,13 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  distance = 24,
 }: {
   children: React.ReactNode
   className?: string
   delay?: number
+  /** Jarak geser awal dalam piksel sebelum elemen "jatuh" ke posisi akhir. */
+  distance?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
@@ -41,10 +44,13 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+      style={{
+        transitionDelay: shown ? `${delay}ms` : "0ms",
+        transform: shown ? "translateY(0)" : `translateY(${distance}px)`,
+      }}
       className={cn(
         "transition-all duration-700 ease-out",
-        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+        shown ? "opacity-100" : "opacity-0",
         className
       )}
     >

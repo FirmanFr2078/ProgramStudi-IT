@@ -3,9 +3,8 @@ import type { Metadata } from "next";
 import { getProgramProfile } from "@/data/profile";
 
 import { PageHeader } from "@/components/landing/page-header";
-import { Reveal } from "@/components/landing/reveal";
-import { SectionHeading } from "@/components/landing/section-heading";
 import { Sambutan } from "@/components/landing/profil/profile-prodi/sambutan";
+import { Sejarah } from "@/components/landing/profil/profile-prodi/sejarah";
 import { VisiMisi } from "@/components/landing/profil/profile-prodi/visi-misi";
 import { Tujuan } from "@/components/landing/profil/profile-prodi/tujuan";
 import { ProfilLulusan } from "@/components/landing/profil/profile-prodi/profil-lulusan";
@@ -29,22 +28,7 @@ export default async function ProfilPage() {
       />
 
       <Sambutan data={profile.sambutan} />
-
-      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-16">
-        <Reveal>
-          <SectionHeading title="Perjalanan kami" />
-        </Reveal>
-        <Reveal delay={100} className="mt-6 flex flex-col gap-4 border-l-2 border-border pl-5">
-          {profile.sejarah.map((p, i) => (
-            <p
-              key={i}
-              className="text-sm leading-relaxed text-muted-foreground sm:text-base"
-            >
-              {p}
-            </p>
-          ))}
-        </Reveal>
-      </section>
+      <Sejarah items={profile.sejarah} />
 
       <VisiMisi data={profile.visiMisi} />
       <Tujuan items={profile.tujuan} />

@@ -3,6 +3,7 @@ export type IdentitasItem = { label: string; value: string }
 export type Sambutan = {
   nama: string
   jabatan: string
+  foto: string | null
   isi: string[] // paragraf-paragraf
 }
 

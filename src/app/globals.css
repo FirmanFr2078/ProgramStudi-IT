@@ -331,6 +331,16 @@ html:has(.theme-landing),
   animation: loadbar 3.2s steps(8) infinite;
 }
 
+/* Ikon bergoyang halus — dipakai ikon besar di Sejarah profil prodi */
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.sway {
+  animation: sway var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+  transform-origin: 50% 100%;
+}
+
 /* Latar grid dan garis pindai */
 .bg-grid {
   background-image:
@@ -365,6 +375,7 @@ html:has(.theme-landing),
   .glitch::before,
   .glitch::after,
   .float,
+  .sway,
   .blink,
   .loadbar {
     animation: none;
