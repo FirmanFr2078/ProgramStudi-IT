@@ -1,6 +1,6 @@
 import "server-only"
 
-import type { Prisma } from "@generated/client"
+import type { KategoriEvent as PrismaKategoriEvent, Prisma } from "@generated/client"
 
 import { logEntityMutation, stampCreatedBy, stampUpdatedBy, type Actor } from "@/lib/authorship"
 import { prisma } from "@/lib/prisma"
@@ -12,6 +12,7 @@ import {
   type EventInput,
   type EventJadwalAdmin,
   type EventJadwalInput,
+  type KategoriEvent,
 } from "@/types"
 
 const ENTITY = "tbl_event"
@@ -44,6 +45,29 @@ async function removeEventImageIfOwned(path: string | null | undefined) {
   } catch (error) {
     console.error("[EVENT_IMAGE_CLEANUP]", error)
   }
+}
+
+// ============================================================
+// KATEGORI
+// @map di schema cuma ngatur nilai di DB -- tipe TS Prisma tetap pakai
+// nama enum tanpa spasi ("KuliahUmum"), sedangkan tipe domain/UI pakai
+// label berspasi ("Kuliah Umum"). Konversi dua arah di sini.
+// ============================================================
+
+const KATEGORI_TO_DB: Record<KategoriEvent, PrismaKategoriEvent> = {
+  Seminar: "Seminar",
+  Workshop: "Workshop",
+  Lomba: "Lomba",
+  "Kuliah Umum": "KuliahUmum",
+  Lainnya: "Lainnya",
+}
+
+const KATEGORI_FROM_DB: Record<PrismaKategoriEvent, KategoriEvent> = {
+  Seminar: "Seminar",
+  Workshop: "Workshop",
+  Lomba: "Lomba",
+  KuliahUmum: "Kuliah Umum",
+  Lainnya: "Lainnya",
 }
 
 // ============================================================
@@ -83,7 +107,7 @@ function toEventAdmin(row: EventRow): EventAdmin {
     judul: row.judul,
     ringkasan: row.ringkasan,
     konten: row.konten,
-    kategori: row.kategori,
+    kategori: KATEGORI_FROM_DB[row.kategori],
     status: row.status,
     tanggalMulai: toIsoDate(row.tanggal_mulai),
     tanggalSelesai: row.tanggal_selesai ? toIsoDate(row.tanggal_selesai) : null,
@@ -112,7 +136,7 @@ function toEventRowData(input: EventInput) {
     judul: input.judul,
     ringkasan: input.ringkasan,
     konten: input.konten,
-    kategori: input.kategori,
+    kategori: KATEGORI_TO_DB[input.kategori],
     status: input.status,
     tanggal_mulai: toDbDate(input.tanggalMulai),
     tanggal_selesai: toDbDateOrNull(input.tanggalSelesai),
