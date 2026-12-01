@@ -28,10 +28,12 @@ export type AggregateTbl_event = {
 
 export type Tbl_eventAvgAggregateOutputType = {
   id_event: number | null
+  urutan: number | null
 }
 
 export type Tbl_eventSumAggregateOutputType = {
   id_event: bigint | null
+  urutan: number | null
 }
 
 export type Tbl_eventMinAggregateOutputType = {
@@ -40,12 +42,17 @@ export type Tbl_eventMinAggregateOutputType = {
   judul: string | null
   ringkasan: string | null
   kategori: $Enums.KategoriEvent | null
+  status: $Enums.StatusKegiatan | null
   tanggal_mulai: Date | null
   tanggal_selesai: Date | null
-  waktu: string | null
   lokasi: string | null
   tautan_daftar: string | null
   gambar: string | null
+  tampil_publik: boolean | null
+  unggulan: boolean | null
+  urutan: number | null
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -56,12 +63,17 @@ export type Tbl_eventMaxAggregateOutputType = {
   judul: string | null
   ringkasan: string | null
   kategori: $Enums.KategoriEvent | null
+  status: $Enums.StatusKegiatan | null
   tanggal_mulai: Date | null
   tanggal_selesai: Date | null
-  waktu: string | null
   lokasi: string | null
   tautan_daftar: string | null
   gambar: string | null
+  tampil_publik: boolean | null
+  unggulan: boolean | null
+  urutan: number | null
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -73,12 +85,17 @@ export type Tbl_eventCountAggregateOutputType = {
   ringkasan: number
   konten: number
   kategori: number
+  status: number
   tanggal_mulai: number
   tanggal_selesai: number
-  waktu: number
   lokasi: number
   tautan_daftar: number
   gambar: number
+  tampil_publik: number
+  unggulan: number
+  urutan: number
+  created_by_id: number
+  updated_by_id: number
   created_at: number
   updated_at: number
   _all: number
@@ -87,10 +104,12 @@ export type Tbl_eventCountAggregateOutputType = {
 
 export type Tbl_eventAvgAggregateInputType = {
   id_event?: true
+  urutan?: true
 }
 
 export type Tbl_eventSumAggregateInputType = {
   id_event?: true
+  urutan?: true
 }
 
 export type Tbl_eventMinAggregateInputType = {
@@ -99,12 +118,17 @@ export type Tbl_eventMinAggregateInputType = {
   judul?: true
   ringkasan?: true
   kategori?: true
+  status?: true
   tanggal_mulai?: true
   tanggal_selesai?: true
-  waktu?: true
   lokasi?: true
   tautan_daftar?: true
   gambar?: true
+  tampil_publik?: true
+  unggulan?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -115,12 +139,17 @@ export type Tbl_eventMaxAggregateInputType = {
   judul?: true
   ringkasan?: true
   kategori?: true
+  status?: true
   tanggal_mulai?: true
   tanggal_selesai?: true
-  waktu?: true
   lokasi?: true
   tautan_daftar?: true
   gambar?: true
+  tampil_publik?: true
+  unggulan?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -132,12 +161,17 @@ export type Tbl_eventCountAggregateInputType = {
   ringkasan?: true
   konten?: true
   kategori?: true
+  status?: true
   tanggal_mulai?: true
   tanggal_selesai?: true
-  waktu?: true
   lokasi?: true
   tautan_daftar?: true
   gambar?: true
+  tampil_publik?: true
+  unggulan?: true
+  urutan?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -236,12 +270,17 @@ export type Tbl_eventGroupByOutputType = {
   ringkasan: string
   konten: string[]
   kategori: $Enums.KategoriEvent
+  status: $Enums.StatusKegiatan
   tanggal_mulai: Date
   tanggal_selesai: Date | null
-  waktu: string | null
   lokasi: string
   tautan_daftar: string | null
   gambar: string | null
+  tampil_publik: boolean
+  unggulan: boolean
+  urutan: number
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date
   updated_at: Date
   _count: Tbl_eventCountAggregateOutputType | null
@@ -276,14 +315,22 @@ export type tbl_eventWhereInput = {
   ringkasan?: Prisma.StringFilter<"tbl_event"> | string
   konten?: Prisma.StringNullableListFilter<"tbl_event">
   kategori?: Prisma.EnumKategoriEventFilter<"tbl_event"> | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFilter<"tbl_event"> | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
   tanggal_selesai?: Prisma.DateTimeNullableFilter<"tbl_event"> | Date | string | null
-  waktu?: Prisma.StringNullableFilter<"tbl_event"> | string | null
   lokasi?: Prisma.StringFilter<"tbl_event"> | string
   tautan_daftar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
   gambar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_event"> | boolean
+  unggulan?: Prisma.BoolFilter<"tbl_event"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_event"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
+  jadwal?: Prisma.Tbl_event_jadwalListRelationFilter
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_eventOrderByWithRelationInput = {
@@ -293,14 +340,22 @@ export type tbl_eventOrderByWithRelationInput = {
   ringkasan?: Prisma.SortOrder
   konten?: Prisma.SortOrder
   kategori?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   tanggal_mulai?: Prisma.SortOrder
   tanggal_selesai?: Prisma.SortOrderInput | Prisma.SortOrder
-  waktu?: Prisma.SortOrderInput | Prisma.SortOrder
   lokasi?: Prisma.SortOrder
   tautan_daftar?: Prisma.SortOrderInput | Prisma.SortOrder
   gambar?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  unggulan?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  jadwal?: Prisma.tbl_event_jadwalOrderByRelationAggregateInput
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_eventWhereUniqueInput = Prisma.AtLeast<{
@@ -313,14 +368,22 @@ export type tbl_eventWhereUniqueInput = Prisma.AtLeast<{
   ringkasan?: Prisma.StringFilter<"tbl_event"> | string
   konten?: Prisma.StringNullableListFilter<"tbl_event">
   kategori?: Prisma.EnumKategoriEventFilter<"tbl_event"> | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFilter<"tbl_event"> | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
   tanggal_selesai?: Prisma.DateTimeNullableFilter<"tbl_event"> | Date | string | null
-  waktu?: Prisma.StringNullableFilter<"tbl_event"> | string | null
   lokasi?: Prisma.StringFilter<"tbl_event"> | string
   tautan_daftar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
   gambar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_event"> | boolean
+  unggulan?: Prisma.BoolFilter<"tbl_event"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_event"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
+  jadwal?: Prisma.Tbl_event_jadwalListRelationFilter
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_event" | "slug">
 
 export type tbl_eventOrderByWithAggregationInput = {
@@ -330,12 +393,17 @@ export type tbl_eventOrderByWithAggregationInput = {
   ringkasan?: Prisma.SortOrder
   konten?: Prisma.SortOrder
   kategori?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   tanggal_mulai?: Prisma.SortOrder
   tanggal_selesai?: Prisma.SortOrderInput | Prisma.SortOrder
-  waktu?: Prisma.SortOrderInput | Prisma.SortOrder
   lokasi?: Prisma.SortOrder
   tautan_daftar?: Prisma.SortOrderInput | Prisma.SortOrder
   gambar?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  unggulan?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_eventCountOrderByAggregateInput
@@ -355,12 +423,17 @@ export type tbl_eventScalarWhereWithAggregatesInput = {
   ringkasan?: Prisma.StringWithAggregatesFilter<"tbl_event"> | string
   konten?: Prisma.StringNullableListFilter<"tbl_event">
   kategori?: Prisma.EnumKategoriEventWithAggregatesFilter<"tbl_event"> | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanWithAggregatesFilter<"tbl_event"> | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeWithAggregatesFilter<"tbl_event"> | Date | string
   tanggal_selesai?: Prisma.DateTimeNullableWithAggregatesFilter<"tbl_event"> | Date | string | null
-  waktu?: Prisma.StringNullableWithAggregatesFilter<"tbl_event"> | string | null
   lokasi?: Prisma.StringWithAggregatesFilter<"tbl_event"> | string
   tautan_daftar?: Prisma.StringNullableWithAggregatesFilter<"tbl_event"> | string | null
   gambar?: Prisma.StringNullableWithAggregatesFilter<"tbl_event"> | string | null
+  tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_event"> | boolean
+  unggulan?: Prisma.BoolWithAggregatesFilter<"tbl_event"> | boolean
+  urutan?: Prisma.IntWithAggregatesFilter<"tbl_event"> | number
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_event"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_event"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_event"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_event"> | Date | string
 }
@@ -372,14 +445,20 @@ export type tbl_eventCreateInput = {
   ringkasan: string
   konten?: Prisma.tbl_eventCreatekontenInput | string[]
   kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
   tanggal_mulai: Date | string
   tanggal_selesai?: Date | string | null
-  waktu?: string | null
   lokasi: string
   tautan_daftar?: string | null
   gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
   created_at?: Date | string
   updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalCreateNestedManyWithoutEventInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_updatedInput
 }
 
 export type tbl_eventUncheckedCreateInput = {
@@ -389,14 +468,20 @@ export type tbl_eventUncheckedCreateInput = {
   ringkasan: string
   konten?: Prisma.tbl_eventCreatekontenInput | string[]
   kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
   tanggal_mulai: Date | string
   tanggal_selesai?: Date | string | null
-  waktu?: string | null
   lokasi: string
   tautan_daftar?: string | null
   gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type tbl_eventUpdateInput = {
@@ -406,14 +491,20 @@ export type tbl_eventUpdateInput = {
   ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
   konten?: Prisma.tbl_eventUpdatekontenInput | string[]
   kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  waktu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lokasi?: Prisma.StringFieldUpdateOperationsInput | string
   tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUpdateManyWithoutEventNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_updatedNestedInput
 }
 
 export type tbl_eventUncheckedUpdateInput = {
@@ -423,14 +514,20 @@ export type tbl_eventUncheckedUpdateInput = {
   ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
   konten?: Prisma.tbl_eventUpdatekontenInput | string[]
   kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  waktu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lokasi?: Prisma.StringFieldUpdateOperationsInput | string
   tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedUpdateManyWithoutEventNestedInput
 }
 
 export type tbl_eventCreateManyInput = {
@@ -440,12 +537,17 @@ export type tbl_eventCreateManyInput = {
   ringkasan: string
   konten?: Prisma.tbl_eventCreatekontenInput | string[]
   kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
   tanggal_mulai: Date | string
   tanggal_selesai?: Date | string | null
-  waktu?: string | null
   lokasi: string
   tautan_daftar?: string | null
   gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -457,12 +559,15 @@ export type tbl_eventUpdateManyMutationInput = {
   ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
   konten?: Prisma.tbl_eventUpdatekontenInput | string[]
   kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  waktu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lokasi?: Prisma.StringFieldUpdateOperationsInput | string
   tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -474,14 +579,29 @@ export type tbl_eventUncheckedUpdateManyInput = {
   ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
   konten?: Prisma.tbl_eventUpdatekontenInput | string[]
   kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
   tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  waktu?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lokasi?: Prisma.StringFieldUpdateOperationsInput | string
   tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_eventListRelationFilter = {
+  every?: Prisma.tbl_eventWhereInput
+  some?: Prisma.tbl_eventWhereInput
+  none?: Prisma.tbl_eventWhereInput
+}
+
+export type tbl_eventOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -499,18 +619,24 @@ export type tbl_eventCountOrderByAggregateInput = {
   ringkasan?: Prisma.SortOrder
   konten?: Prisma.SortOrder
   kategori?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   tanggal_mulai?: Prisma.SortOrder
   tanggal_selesai?: Prisma.SortOrder
-  waktu?: Prisma.SortOrder
   lokasi?: Prisma.SortOrder
   tautan_daftar?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  unggulan?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type tbl_eventAvgOrderByAggregateInput = {
   id_event?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
 }
 
 export type tbl_eventMaxOrderByAggregateInput = {
@@ -519,12 +645,17 @@ export type tbl_eventMaxOrderByAggregateInput = {
   judul?: Prisma.SortOrder
   ringkasan?: Prisma.SortOrder
   kategori?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   tanggal_mulai?: Prisma.SortOrder
   tanggal_selesai?: Prisma.SortOrder
-  waktu?: Prisma.SortOrder
   lokasi?: Prisma.SortOrder
   tautan_daftar?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  unggulan?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -535,18 +666,113 @@ export type tbl_eventMinOrderByAggregateInput = {
   judul?: Prisma.SortOrder
   ringkasan?: Prisma.SortOrder
   kategori?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   tanggal_mulai?: Prisma.SortOrder
   tanggal_selesai?: Prisma.SortOrder
-  waktu?: Prisma.SortOrder
   lokasi?: Prisma.SortOrder
   tautan_daftar?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  unggulan?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type tbl_eventSumOrderByAggregateInput = {
   id_event?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
+}
+
+export type Tbl_eventScalarRelationFilter = {
+  is?: Prisma.tbl_eventWhereInput
+  isNot?: Prisma.tbl_eventWhereInput
+}
+
+export type tbl_eventCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_eventCreateWithoutCreated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput | Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+}
+
+export type tbl_eventCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_eventCreateWithoutUpdated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+}
+
+export type tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_eventCreateWithoutCreated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput | Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+}
+
+export type tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_eventCreateWithoutUpdated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+}
+
+export type tbl_eventUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_eventCreateWithoutCreated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput | Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_eventUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_eventUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  disconnect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  delete?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  update?: Prisma.tbl_eventUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_eventUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_eventUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_eventUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
+}
+
+export type tbl_eventUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_eventCreateWithoutUpdated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_eventUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_eventUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  disconnect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  delete?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  update?: Prisma.tbl_eventUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_eventUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_eventUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_eventUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
+}
+
+export type tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_eventCreateWithoutCreated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput | Prisma.tbl_eventCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_eventUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_eventUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  disconnect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  delete?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  update?: Prisma.tbl_eventUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_eventUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_eventUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_eventUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
+}
+
+export type tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_eventCreateWithoutUpdated_byInput[] | Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_eventCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_eventUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_eventUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_eventCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  disconnect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  delete?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  connect?: Prisma.tbl_eventWhereUniqueInput | Prisma.tbl_eventWhereUniqueInput[]
+  update?: Prisma.tbl_eventUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_eventUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_eventUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_eventUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
 }
 
 export type tbl_eventCreatekontenInput = {
@@ -562,6 +788,494 @@ export type EnumKategoriEventFieldUpdateOperationsInput = {
   set?: $Enums.KategoriEvent
 }
 
+export type EnumStatusKegiatanFieldUpdateOperationsInput = {
+  set?: $Enums.StatusKegiatan
+}
+
+export type tbl_eventCreateNestedOneWithoutJadwalInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutJadwalInput, Prisma.tbl_eventUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutJadwalInput
+  connect?: Prisma.tbl_eventWhereUniqueInput
+}
+
+export type tbl_eventUpdateOneRequiredWithoutJadwalNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_eventCreateWithoutJadwalInput, Prisma.tbl_eventUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_eventCreateOrConnectWithoutJadwalInput
+  upsert?: Prisma.tbl_eventUpsertWithoutJadwalInput
+  connect?: Prisma.tbl_eventWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_eventUpdateToOneWithWhereWithoutJadwalInput, Prisma.tbl_eventUpdateWithoutJadwalInput>, Prisma.tbl_eventUncheckedUpdateWithoutJadwalInput>
+}
+
+export type tbl_eventCreateWithoutCreated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalCreateNestedManyWithoutEventInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_updatedInput
+}
+
+export type tbl_eventUncheckedCreateWithoutCreated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedCreateNestedManyWithoutEventInput
+}
+
+export type tbl_eventCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_eventCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_eventCreateManyCreated_byInput | Prisma.tbl_eventCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_eventCreateWithoutUpdated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalCreateNestedManyWithoutEventInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_createdInput
+}
+
+export type tbl_eventUncheckedCreateWithoutUpdated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedCreateNestedManyWithoutEventInput
+}
+
+export type tbl_eventCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_eventCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_eventCreateManyUpdated_byInput | Prisma.tbl_eventCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_eventUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_eventUpdateWithoutCreated_byInput, Prisma.tbl_eventUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutCreated_byInput, Prisma.tbl_eventUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_eventUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_eventUpdateWithoutCreated_byInput, Prisma.tbl_eventUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_eventUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_eventScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_eventUpdateManyMutationInput, Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_eventScalarWhereInput = {
+  AND?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
+  OR?: Prisma.tbl_eventScalarWhereInput[]
+  NOT?: Prisma.tbl_eventScalarWhereInput | Prisma.tbl_eventScalarWhereInput[]
+  id_event?: Prisma.BigIntFilter<"tbl_event"> | bigint | number
+  slug?: Prisma.StringFilter<"tbl_event"> | string
+  judul?: Prisma.StringFilter<"tbl_event"> | string
+  ringkasan?: Prisma.StringFilter<"tbl_event"> | string
+  konten?: Prisma.StringNullableListFilter<"tbl_event">
+  kategori?: Prisma.EnumKategoriEventFilter<"tbl_event"> | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFilter<"tbl_event"> | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
+  tanggal_selesai?: Prisma.DateTimeNullableFilter<"tbl_event"> | Date | string | null
+  lokasi?: Prisma.StringFilter<"tbl_event"> | string
+  tautan_daftar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
+  gambar?: Prisma.StringNullableFilter<"tbl_event"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_event"> | boolean
+  unggulan?: Prisma.BoolFilter<"tbl_event"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_event"> | number
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_event"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_event"> | Date | string
+}
+
+export type tbl_eventUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_eventUpdateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_eventUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_eventUpdateWithoutUpdated_byInput, Prisma.tbl_eventUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_eventUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_eventScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_eventUpdateManyMutationInput, Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_eventCreateWithoutJadwalInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutEvent_updatedInput
+}
+
+export type tbl_eventUncheckedCreateWithoutJadwalInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_eventCreateOrConnectWithoutJadwalInput = {
+  where: Prisma.tbl_eventWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutJadwalInput, Prisma.tbl_eventUncheckedCreateWithoutJadwalInput>
+}
+
+export type tbl_eventUpsertWithoutJadwalInput = {
+  update: Prisma.XOR<Prisma.tbl_eventUpdateWithoutJadwalInput, Prisma.tbl_eventUncheckedUpdateWithoutJadwalInput>
+  create: Prisma.XOR<Prisma.tbl_eventCreateWithoutJadwalInput, Prisma.tbl_eventUncheckedCreateWithoutJadwalInput>
+  where?: Prisma.tbl_eventWhereInput
+}
+
+export type tbl_eventUpdateToOneWithWhereWithoutJadwalInput = {
+  where?: Prisma.tbl_eventWhereInput
+  data: Prisma.XOR<Prisma.tbl_eventUpdateWithoutJadwalInput, Prisma.tbl_eventUncheckedUpdateWithoutJadwalInput>
+}
+
+export type tbl_eventUpdateWithoutJadwalInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_updatedNestedInput
+}
+
+export type tbl_eventUncheckedUpdateWithoutJadwalInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_eventCreateManyCreated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_eventCreateManyUpdated_byInput = {
+  id_event?: bigint | number
+  slug: string
+  judul: string
+  ringkasan: string
+  konten?: Prisma.tbl_eventCreatekontenInput | string[]
+  kategori: $Enums.KategoriEvent
+  status?: $Enums.StatusKegiatan
+  tanggal_mulai: Date | string
+  tanggal_selesai?: Date | string | null
+  lokasi: string
+  tautan_daftar?: string | null
+  gambar?: string | null
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: number
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_eventUpdateWithoutCreated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUpdateManyWithoutEventNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_updatedNestedInput
+}
+
+export type tbl_eventUncheckedUpdateWithoutCreated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type tbl_eventUncheckedUpdateManyWithoutCreated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_eventUpdateWithoutUpdated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUpdateManyWithoutEventNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutEvent_createdNestedInput
+}
+
+export type tbl_eventUncheckedUpdateWithoutUpdated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_event_jadwalUncheckedUpdateManyWithoutEventNestedInput
+}
+
+export type tbl_eventUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_event?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  ringkasan?: Prisma.StringFieldUpdateOperationsInput | string
+  konten?: Prisma.tbl_eventUpdatekontenInput | string[]
+  kategori?: Prisma.EnumKategoriEventFieldUpdateOperationsInput | $Enums.KategoriEvent
+  status?: Prisma.EnumStatusKegiatanFieldUpdateOperationsInput | $Enums.StatusKegiatan
+  tanggal_mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  tautan_daftar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  unggulan?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type Tbl_eventCountOutputType
+ */
+
+export type Tbl_eventCountOutputType = {
+  jadwal: number
+}
+
+export type Tbl_eventCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jadwal?: boolean | Tbl_eventCountOutputTypeCountJadwalArgs
+}
+
+/**
+ * Tbl_eventCountOutputType without action
+ */
+export type Tbl_eventCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tbl_eventCountOutputType
+   */
+  select?: Prisma.Tbl_eventCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Tbl_eventCountOutputType without action
+ */
+export type Tbl_eventCountOutputTypeCountJadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tbl_event_jadwalWhereInput
+}
 
 
 export type tbl_eventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -571,14 +1285,23 @@ export type tbl_eventSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   ringkasan?: boolean
   konten?: boolean
   kategori?: boolean
+  status?: boolean
   tanggal_mulai?: boolean
   tanggal_selesai?: boolean
-  waktu?: boolean
   lokasi?: boolean
   tautan_daftar?: boolean
   gambar?: boolean
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  jadwal?: boolean | Prisma.tbl_event$jadwalArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
+  _count?: boolean | Prisma.Tbl_eventCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_event"]>
 
 export type tbl_eventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -588,14 +1311,21 @@ export type tbl_eventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   ringkasan?: boolean
   konten?: boolean
   kategori?: boolean
+  status?: boolean
   tanggal_mulai?: boolean
   tanggal_selesai?: boolean
-  waktu?: boolean
   lokasi?: boolean
   tautan_daftar?: boolean
   gambar?: boolean
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_event"]>
 
 export type tbl_eventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -605,14 +1335,21 @@ export type tbl_eventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   ringkasan?: boolean
   konten?: boolean
   kategori?: boolean
+  status?: boolean
   tanggal_mulai?: boolean
   tanggal_selesai?: boolean
-  waktu?: boolean
   lokasi?: boolean
   tautan_daftar?: boolean
   gambar?: boolean
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_event"]>
 
 export type tbl_eventSelectScalar = {
@@ -622,21 +1359,44 @@ export type tbl_eventSelectScalar = {
   ringkasan?: boolean
   konten?: boolean
   kategori?: boolean
+  status?: boolean
   tanggal_mulai?: boolean
   tanggal_selesai?: boolean
-  waktu?: boolean
   lokasi?: boolean
   tautan_daftar?: boolean
   gambar?: boolean
+  tampil_publik?: boolean
+  unggulan?: boolean
+  urutan?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type tbl_eventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_event" | "slug" | "judul" | "ringkasan" | "konten" | "kategori" | "tanggal_mulai" | "tanggal_selesai" | "waktu" | "lokasi" | "tautan_daftar" | "gambar" | "created_at" | "updated_at", ExtArgs["result"]["tbl_event"]>
+export type tbl_eventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_event" | "slug" | "judul" | "ringkasan" | "konten" | "kategori" | "status" | "tanggal_mulai" | "tanggal_selesai" | "lokasi" | "tautan_daftar" | "gambar" | "tampil_publik" | "unggulan" | "urutan" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_event"]>
+export type tbl_eventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jadwal?: boolean | Prisma.tbl_event$jadwalArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
+  _count?: boolean | Prisma.Tbl_eventCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type tbl_eventIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
+}
+export type tbl_eventIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_event$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_event$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_eventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_event"
-  objects: {}
+  objects: {
+    jadwal: Prisma.$tbl_event_jadwalPayload<ExtArgs>[]
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_event: bigint
     slug: string
@@ -644,12 +1404,17 @@ export type $tbl_eventPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     ringkasan: string
     konten: string[]
     kategori: $Enums.KategoriEvent
+    status: $Enums.StatusKegiatan
     tanggal_mulai: Date
     tanggal_selesai: Date | null
-    waktu: string | null
     lokasi: string
     tautan_daftar: string | null
     gambar: string | null
+    tampil_publik: boolean
+    unggulan: boolean
+    urutan: number
+    created_by_id: string | null
+    updated_by_id: string | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["tbl_event"]>
@@ -1046,6 +1811,9 @@ readonly fields: tbl_eventFieldRefs;
  */
 export interface Prisma__tbl_eventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  jadwal<T extends Prisma.tbl_event$jadwalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_event$jadwalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_event_jadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  created_by<T extends Prisma.tbl_event$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_event$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_event$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_event$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1081,12 +1849,17 @@ export interface tbl_eventFieldRefs {
   readonly ringkasan: Prisma.FieldRef<"tbl_event", 'String'>
   readonly konten: Prisma.FieldRef<"tbl_event", 'String[]'>
   readonly kategori: Prisma.FieldRef<"tbl_event", 'KategoriEvent'>
+  readonly status: Prisma.FieldRef<"tbl_event", 'StatusKegiatan'>
   readonly tanggal_mulai: Prisma.FieldRef<"tbl_event", 'DateTime'>
   readonly tanggal_selesai: Prisma.FieldRef<"tbl_event", 'DateTime'>
-  readonly waktu: Prisma.FieldRef<"tbl_event", 'String'>
   readonly lokasi: Prisma.FieldRef<"tbl_event", 'String'>
   readonly tautan_daftar: Prisma.FieldRef<"tbl_event", 'String'>
   readonly gambar: Prisma.FieldRef<"tbl_event", 'String'>
+  readonly tampil_publik: Prisma.FieldRef<"tbl_event", 'Boolean'>
+  readonly unggulan: Prisma.FieldRef<"tbl_event", 'Boolean'>
+  readonly urutan: Prisma.FieldRef<"tbl_event", 'Int'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_event", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_event", 'String'>
   readonly created_at: Prisma.FieldRef<"tbl_event", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"tbl_event", 'DateTime'>
 }
@@ -1106,6 +1879,10 @@ export type tbl_eventFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_event to fetch.
    */
   where: Prisma.tbl_eventWhereUniqueInput
@@ -1124,6 +1901,10 @@ export type tbl_eventFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_event to fetch.
    */
   where: Prisma.tbl_eventWhereUniqueInput
@@ -1141,6 +1922,10 @@ export type tbl_eventFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the tbl_event
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
   /**
    * Filter, which tbl_event to fetch.
    */
@@ -1190,6 +1975,10 @@ export type tbl_eventFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_event to fetch.
    */
   where?: Prisma.tbl_eventWhereInput
@@ -1237,6 +2026,10 @@ export type tbl_eventFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_event
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
   /**
    * Filter, which tbl_events to fetch.
    */
@@ -1286,6 +2079,10 @@ export type tbl_eventCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_event.
    */
   data: Prisma.XOR<Prisma.tbl_eventCreateInput, Prisma.tbl_eventUncheckedCreateInput>
@@ -1319,6 +2116,10 @@ export type tbl_eventCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.tbl_eventCreateManyInput | Prisma.tbl_eventCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1333,6 +2134,10 @@ export type tbl_eventUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the tbl_event
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_event.
    */
@@ -1385,6 +2190,10 @@ export type tbl_eventUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many tbl_events to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1399,6 +2208,10 @@ export type tbl_eventUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the tbl_event
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_event to update in case it exists.
    */
@@ -1426,6 +2239,10 @@ export type tbl_eventDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  /**
    * Filter which tbl_event to delete.
    */
   where: Prisma.tbl_eventWhereUniqueInput
@@ -1446,6 +2263,68 @@ export type tbl_eventDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * tbl_event.jadwal
+ */
+export type tbl_event$jadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_event_jadwal
+   */
+  select?: Prisma.tbl_event_jadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_event_jadwal
+   */
+  omit?: Prisma.tbl_event_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_event_jadwalInclude<ExtArgs> | null
+  where?: Prisma.tbl_event_jadwalWhereInput
+  orderBy?: Prisma.tbl_event_jadwalOrderByWithRelationInput | Prisma.tbl_event_jadwalOrderByWithRelationInput[]
+  cursor?: Prisma.tbl_event_jadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tbl_event_jadwalScalarFieldEnum | Prisma.Tbl_event_jadwalScalarFieldEnum[]
+}
+
+/**
+ * tbl_event.created_by
+ */
+export type tbl_event$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_event.updated_by
+ */
+export type tbl_event$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_event without action
  */
 export type tbl_eventDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1457,4 +2336,8 @@ export type tbl_eventDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_event
    */
   omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
 }

@@ -48,6 +48,8 @@ model tbl_profiles {
   dosen_updated     tbl_dosen[]                 @relation("DosenUpdatedBy")
   fasilitas_created tbl_fasilitas[]             @relation("FasilitasCreatedBy")
   fasilitas_updated tbl_fasilitas[]             @relation("FasilitasUpdatedBy")
+  event_created     tbl_event[]                 @relation("EventCreatedBy")
+  event_updated     tbl_event[]                 @relation("EventUpdatedBy")
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
   updated_at DateTime @updatedAt @db.Timestamptz(6)
@@ -129,20 +131,49 @@ enum KategoriEvent {
 model tbl_event {
   id_event BigInt @id @default(autoincrement())
 
-  slug            String        @unique @db.VarChar(150)
-  judul           String        @db.VarChar(200)
-  ringkasan       String        @db.VarChar(300)
+  slug            String         @unique @db.VarChar(150)
+  judul           String         @db.VarChar(200)
+  ringkasan       String         @db.VarChar(300)
   konten          String[]
   kategori        KategoriEvent
-  tanggal_mulai   DateTime      @db.Date
-  tanggal_selesai DateTime?     @db.Date // kosong = acara cuma 1 hari
-  waktu           String?       @db.VarChar(50) // mis. "09:00 - 12:00 WIB"
-  lokasi          String        @db.VarChar(200)
-  tautan_daftar   String?       @db.VarChar(255)
-  gambar          String?       @db.VarChar(255)
+  status          StatusKegiatan @default(Direncanakan) // pakai enum yg sudah ada -> bisa override manual "Dibatalkan"
+  tanggal_mulai   DateTime       @db.Date
+  tanggal_selesai DateTime?      @db.Date
+  lokasi          String         @db.VarChar(200)
+  tautan_daftar   String?        @db.VarChar(255)
+  gambar          String?        @db.VarChar(255) // banner
 
-  created_at DateTime @default(now()) @db.Timestamptz(6)
-  updated_at DateTime @updatedAt @db.Timestamptz(6)
+  tampil_publik Boolean @default(false) // draft sampai admin menyalakan
+  unggulan      Boolean @default(false) // ditonjolkan di landing (hero/banner besar)
+  urutan        Int     @default(0)
+
+  jadwal tbl_event_jadwal[] // rundown/sesi -- GANTI field `waktu` string lama
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("EventCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("EventUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@index([tanggal_mulai])
+}
+
+// ---------- JADWAL (rundown per sesi; fleksibel utk acara 1 hari atau multi-hari) ----------
+model tbl_event_jadwal {
+  id_jadwal BigInt    @id @default(autoincrement())
+  event_id  BigInt
+  event     tbl_event @relation(fields: [event_id], references: [id_event], onDelete: Cascade)
+
+  tanggal     DateTime? @db.Date // null = ikut tanggal_mulai event (acara 1 hari)
+  jam_mulai   String    @db.VarChar(5) // "09:00"
+  jam_selesai String?   @db.VarChar(5)
+  judul       String    @db.VarChar(150) // "Pembukaan", "Keynote: ..."
+  pembicara   String?   @db.VarChar(150)
+  deskripsi   String?
+  urutan      Int       @default(0)
+
+  @@index([event_id])
 }
 
 // ============================================================
@@ -743,7 +774,6 @@ model tbl_struktur_tupoksi {
   @@index([posisi_id])
 }
 
-
 // ============================================================
 // FASILITAS
 // ============================================================
@@ -775,19 +805,19 @@ enum JenisBerkasFasilitas {
 
 // ---------- REFERENSI KATEGORI (diedit admin; slug dipakai route landing /fasilitas/[slug]) ----------
 model tbl_ref_kategori_fasilitas {
-  id_kategori BigInt  @id @default(autoincrement())
-  slug        String  @unique @db.VarChar(100)
-  nama        String  @unique @db.VarChar(100)
-  urutan      Int     @default(0)
-  aktif       Boolean @default(true)
+  id_kategori BigInt          @id @default(autoincrement())
+  slug        String          @unique @db.VarChar(100)
+  nama        String          @unique @db.VarChar(100)
+  urutan      Int             @default(0)
+  aktif       Boolean         @default(true)
   fasilitas   tbl_fasilitas[]
 }
 
 // ---------- FASILITAS (prasarana: gedung, ruang, area) ----------
 model tbl_fasilitas {
-  id_fasilitas BigInt @id @default(autoincrement())
-  slug         String @unique @db.VarChar(150)
-  nama         String @db.VarChar(200)
+  id_fasilitas BigInt                     @id @default(autoincrement())
+  slug         String                     @unique @db.VarChar(150)
+  nama         String                     @db.VarChar(200)
   kategori_id  BigInt
   kategori     tbl_ref_kategori_fasilitas @relation(fields: [kategori_id], references: [id_kategori], onDelete: Restrict)
 
@@ -795,17 +825,17 @@ model tbl_fasilitas {
   gedung_id BigInt?
   gedung    tbl_fasilitas?  @relation("FasilitasGedung", fields: [gedung_id], references: [id_fasilitas], onDelete: SetNull)
   ruangan   tbl_fasilitas[] @relation("FasilitasGedung")
-  lantai    String? @db.VarChar(20)
+  lantai    String?         @db.VarChar(20)
 
   deskripsi String[]
-  foto      String? @db.VarChar(255) // path bucket images, folder fasilitas/
+  foto      String?  @db.VarChar(255) // path bucket images, folder fasilitas/
 
-  luas_m2     Decimal? @db.Decimal(8, 2)
-  kapasitas   Int?
-  kepemilikan KepemilikanAset @default(MilikSendiri)
-  kondisi     KondisiAset     @default(Baik)
-  status      StatusFasilitas @default(Aktif)
-  aksesibel_difabel         Boolean @default(false)
+  luas_m2                   Decimal?        @db.Decimal(8, 2)
+  kapasitas                 Int?
+  kepemilikan               KepemilikanAset @default(MilikSendiri)
+  kondisi                   KondisiAset     @default(Baik)
+  status                    StatusFasilitas @default(Aktif)
+  aksesibel_difabel         Boolean         @default(false)
   penggunaan_jam_per_minggu Int?
 
   tampil_publik Boolean @default(false)
@@ -819,8 +849,8 @@ model tbl_fasilitas {
   created_by    tbl_profiles? @relation("FasilitasCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
   updated_by_id String?       @db.Uuid
   updated_by    tbl_profiles? @relation("FasilitasUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
-  created_at DateTime @default(now()) @db.Timestamptz(6)
-  updated_at DateTime @updatedAt @db.Timestamptz(6)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
 
   @@index([kategori_id])
   @@index([gedung_id])
@@ -828,17 +858,17 @@ model tbl_fasilitas {
 
 // ---------- ALAT (sarana/peralatan per ruang — Tabel Sarana LKPS) ----------
 model tbl_fasilitas_alat {
-  id_alat      BigInt @id @default(autoincrement())
+  id_alat      BigInt        @id @default(autoincrement())
   fasilitas_id BigInt
   fasilitas    tbl_fasilitas @relation(fields: [fasilitas_id], references: [id_fasilitas], onDelete: Cascade)
 
-  nama            String @db.VarChar(150)
-  jumlah_unit     Int    @default(1)
+  nama            String          @db.VarChar(150)
+  jumlah_unit     Int             @default(1)
   tahun_perolehan Int?
   kepemilikan     KepemilikanAset @default(MilikSendiri)
   kondisi         KondisiAset     @default(Baik)
   spesifikasi     String?
-  tampil_publik   Boolean @default(true)
+  tampil_publik   Boolean         @default(true)
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
   updated_at DateTime @updatedAt @db.Timestamptz(6)
@@ -848,16 +878,16 @@ model tbl_fasilitas_alat {
 
 // ---------- BERKAS (galeri foto + dokumen pendukung) ----------
 model tbl_fasilitas_berkas {
-  id_berkas    BigInt @id @default(autoincrement())
+  id_berkas    BigInt        @id @default(autoincrement())
   fasilitas_id BigInt
   fasilitas    tbl_fasilitas @relation(fields: [fasilitas_id], references: [id_fasilitas], onDelete: Cascade)
 
   jenis  JenisBerkasFasilitas
-  label  String @db.VarChar(150)
-  path   String @db.VarChar(255)
-  mime   String? @db.VarChar(100)
+  label  String               @db.VarChar(150)
+  path   String               @db.VarChar(255)
+  mime   String?              @db.VarChar(100)
   ukuran Int?
-  urutan Int    @default(0)
+  urutan Int                  @default(0)
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
 

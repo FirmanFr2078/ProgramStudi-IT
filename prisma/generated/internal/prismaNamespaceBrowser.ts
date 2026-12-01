@@ -55,6 +55,7 @@ export const ModelName = {
   tbl_activity_log: 'tbl_activity_log',
   tbl_kabar: 'tbl_kabar',
   tbl_event: 'tbl_event',
+  tbl_event_jadwal: 'tbl_event_jadwal',
   tbl_dosen: 'tbl_dosen',
   tbl_tendik: 'tbl_tendik',
   tbl_alumni: 'tbl_alumni',
@@ -162,17 +163,37 @@ export const Tbl_eventScalarFieldEnum = {
   ringkasan: 'ringkasan',
   konten: 'konten',
   kategori: 'kategori',
+  status: 'status',
   tanggal_mulai: 'tanggal_mulai',
   tanggal_selesai: 'tanggal_selesai',
-  waktu: 'waktu',
   lokasi: 'lokasi',
   tautan_daftar: 'tautan_daftar',
   gambar: 'gambar',
+  tampil_publik: 'tampil_publik',
+  unggulan: 'unggulan',
+  urutan: 'urutan',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type Tbl_eventScalarFieldEnum = (typeof Tbl_eventScalarFieldEnum)[keyof typeof Tbl_eventScalarFieldEnum]
+
+
+export const Tbl_event_jadwalScalarFieldEnum = {
+  id_jadwal: 'id_jadwal',
+  event_id: 'event_id',
+  tanggal: 'tanggal',
+  jam_mulai: 'jam_mulai',
+  jam_selesai: 'jam_selesai',
+  judul: 'judul',
+  pembicara: 'pembicara',
+  deskripsi: 'deskripsi',
+  urutan: 'urutan'
+} as const
+
+export type Tbl_event_jadwalScalarFieldEnum = (typeof Tbl_event_jadwalScalarFieldEnum)[keyof typeof Tbl_event_jadwalScalarFieldEnum]
 
 
 export const Tbl_dosenScalarFieldEnum = {

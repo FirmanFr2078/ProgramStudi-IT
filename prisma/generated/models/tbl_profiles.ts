@@ -287,6 +287,8 @@ export type tbl_profilesWhereInput = {
   dosen_updated?: Prisma.Tbl_dosenListRelationFilter
   fasilitas_created?: Prisma.Tbl_fasilitasListRelationFilter
   fasilitas_updated?: Prisma.Tbl_fasilitasListRelationFilter
+  event_created?: Prisma.Tbl_eventListRelationFilter
+  event_updated?: Prisma.Tbl_eventListRelationFilter
 }
 
 export type tbl_profilesOrderByWithRelationInput = {
@@ -317,6 +319,8 @@ export type tbl_profilesOrderByWithRelationInput = {
   dosen_updated?: Prisma.tbl_dosenOrderByRelationAggregateInput
   fasilitas_created?: Prisma.tbl_fasilitasOrderByRelationAggregateInput
   fasilitas_updated?: Prisma.tbl_fasilitasOrderByRelationAggregateInput
+  event_created?: Prisma.tbl_eventOrderByRelationAggregateInput
+  event_updated?: Prisma.tbl_eventOrderByRelationAggregateInput
 }
 
 export type tbl_profilesWhereUniqueInput = Prisma.AtLeast<{
@@ -350,6 +354,8 @@ export type tbl_profilesWhereUniqueInput = Prisma.AtLeast<{
   dosen_updated?: Prisma.Tbl_dosenListRelationFilter
   fasilitas_created?: Prisma.Tbl_fasilitasListRelationFilter
   fasilitas_updated?: Prisma.Tbl_fasilitasListRelationFilter
+  event_created?: Prisma.Tbl_eventListRelationFilter
+  event_updated?: Prisma.Tbl_eventListRelationFilter
 }, "id_profile" | "username" | "email">
 
 export type tbl_profilesOrderByWithAggregationInput = {
@@ -418,6 +424,8 @@ export type tbl_profilesCreateInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateInput = {
@@ -448,6 +456,8 @@ export type tbl_profilesUncheckedCreateInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUpdateInput = {
@@ -478,6 +488,8 @@ export type tbl_profilesUpdateInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateInput = {
@@ -508,6 +520,8 @@ export type tbl_profilesUncheckedUpdateInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateManyInput = {
@@ -691,6 +705,38 @@ export type tbl_profilesUpdateOneWithoutKabar_updatedNestedInput = {
   delete?: Prisma.tbl_profilesWhereInput | boolean
   connect?: Prisma.tbl_profilesWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_profilesUpdateToOneWithWhereWithoutKabar_updatedInput, Prisma.tbl_profilesUpdateWithoutKabar_updatedInput>, Prisma.tbl_profilesUncheckedUpdateWithoutKabar_updatedInput>
+}
+
+export type tbl_profilesCreateNestedOneWithoutEvent_createdInput = {
+  create?: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_createdInput>
+  connectOrCreate?: Prisma.tbl_profilesCreateOrConnectWithoutEvent_createdInput
+  connect?: Prisma.tbl_profilesWhereUniqueInput
+}
+
+export type tbl_profilesCreateNestedOneWithoutEvent_updatedInput = {
+  create?: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_updatedInput>
+  connectOrCreate?: Prisma.tbl_profilesCreateOrConnectWithoutEvent_updatedInput
+  connect?: Prisma.tbl_profilesWhereUniqueInput
+}
+
+export type tbl_profilesUpdateOneWithoutEvent_createdNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_createdInput>
+  connectOrCreate?: Prisma.tbl_profilesCreateOrConnectWithoutEvent_createdInput
+  upsert?: Prisma.tbl_profilesUpsertWithoutEvent_createdInput
+  disconnect?: Prisma.tbl_profilesWhereInput | boolean
+  delete?: Prisma.tbl_profilesWhereInput | boolean
+  connect?: Prisma.tbl_profilesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_profilesUpdateToOneWithWhereWithoutEvent_createdInput, Prisma.tbl_profilesUpdateWithoutEvent_createdInput>, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_createdInput>
+}
+
+export type tbl_profilesUpdateOneWithoutEvent_updatedNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_updatedInput>
+  connectOrCreate?: Prisma.tbl_profilesCreateOrConnectWithoutEvent_updatedInput
+  upsert?: Prisma.tbl_profilesUpsertWithoutEvent_updatedInput
+  disconnect?: Prisma.tbl_profilesWhereInput | boolean
+  delete?: Prisma.tbl_profilesWhereInput | boolean
+  connect?: Prisma.tbl_profilesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_profilesUpdateToOneWithWhereWithoutEvent_updatedInput, Prisma.tbl_profilesUpdateWithoutEvent_updatedInput>, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_updatedInput>
 }
 
 export type tbl_profilesCreateNestedOneWithoutDosen_createdInput = {
@@ -912,6 +958,8 @@ export type tbl_profilesCreateWithoutActivity_logsInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutActivity_logsInput = {
@@ -941,6 +989,8 @@ export type tbl_profilesUncheckedCreateWithoutActivity_logsInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutActivity_logsInput = {
@@ -986,6 +1036,8 @@ export type tbl_profilesUpdateWithoutActivity_logsInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutActivity_logsInput = {
@@ -1015,6 +1067,8 @@ export type tbl_profilesUncheckedUpdateWithoutActivity_logsInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutKabar_createdInput = {
@@ -1044,6 +1098,8 @@ export type tbl_profilesCreateWithoutKabar_createdInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKabar_createdInput = {
@@ -1073,6 +1129,8 @@ export type tbl_profilesUncheckedCreateWithoutKabar_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKabar_createdInput = {
@@ -1107,6 +1165,8 @@ export type tbl_profilesCreateWithoutKabar_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKabar_updatedInput = {
@@ -1136,6 +1196,8 @@ export type tbl_profilesUncheckedCreateWithoutKabar_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKabar_updatedInput = {
@@ -1181,6 +1243,8 @@ export type tbl_profilesUpdateWithoutKabar_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKabar_createdInput = {
@@ -1210,6 +1274,8 @@ export type tbl_profilesUncheckedUpdateWithoutKabar_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutKabar_updatedInput = {
@@ -1250,6 +1316,8 @@ export type tbl_profilesUpdateWithoutKabar_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKabar_updatedInput = {
@@ -1279,6 +1347,288 @@ export type tbl_profilesUncheckedUpdateWithoutKabar_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
+}
+
+export type tbl_profilesCreateWithoutEvent_createdInput = {
+  id_profile?: string
+  username: string
+  password: string
+  email: string
+  nama: string
+  foto?: string | null
+  role?: $Enums.Role
+  is_active?: boolean
+  session_version?: number
+  last_login_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  activity_logs?: Prisma.tbl_activity_logCreateNestedManyWithoutActorInput
+  mitra_created?: Prisma.tbl_mitraCreateNestedManyWithoutCreated_byInput
+  mitra_updated?: Prisma.tbl_mitraCreateNestedManyWithoutUpdated_byInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhCreateNestedManyWithoutDibuat_olehInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhCreateNestedManyWithoutDicabut_olehInput
+  naskah_created?: Prisma.tbl_kerja_samaCreateNestedManyWithoutCreated_byInput
+  naskah_updated?: Prisma.tbl_kerja_samaCreateNestedManyWithoutUpdated_byInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanCreateNestedManyWithoutCreated_byInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanCreateNestedManyWithoutUpdated_byInput
+  kabar_created?: Prisma.tbl_kabarCreateNestedManyWithoutCreated_byInput
+  kabar_updated?: Prisma.tbl_kabarCreateNestedManyWithoutUpdated_byInput
+  dosen_created?: Prisma.tbl_dosenCreateNestedManyWithoutCreated_byInput
+  dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
+  fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
+  fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
+}
+
+export type tbl_profilesUncheckedCreateWithoutEvent_createdInput = {
+  id_profile?: string
+  username: string
+  password: string
+  email: string
+  nama: string
+  foto?: string | null
+  role?: $Enums.Role
+  is_active?: boolean
+  session_version?: number
+  last_login_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  activity_logs?: Prisma.tbl_activity_logUncheckedCreateNestedManyWithoutActorInput
+  mitra_created?: Prisma.tbl_mitraUncheckedCreateNestedManyWithoutCreated_byInput
+  mitra_updated?: Prisma.tbl_mitraUncheckedCreateNestedManyWithoutUpdated_byInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUncheckedCreateNestedManyWithoutDibuat_olehInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUncheckedCreateNestedManyWithoutDicabut_olehInput
+  naskah_created?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutCreated_byInput
+  naskah_updated?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutUpdated_byInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUncheckedCreateNestedManyWithoutCreated_byInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUncheckedCreateNestedManyWithoutUpdated_byInput
+  kabar_created?: Prisma.tbl_kabarUncheckedCreateNestedManyWithoutCreated_byInput
+  kabar_updated?: Prisma.tbl_kabarUncheckedCreateNestedManyWithoutUpdated_byInput
+  dosen_created?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutCreated_byInput
+  dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
+  fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
+}
+
+export type tbl_profilesCreateOrConnectWithoutEvent_createdInput = {
+  where: Prisma.tbl_profilesWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_createdInput>
+}
+
+export type tbl_profilesCreateWithoutEvent_updatedInput = {
+  id_profile?: string
+  username: string
+  password: string
+  email: string
+  nama: string
+  foto?: string | null
+  role?: $Enums.Role
+  is_active?: boolean
+  session_version?: number
+  last_login_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  activity_logs?: Prisma.tbl_activity_logCreateNestedManyWithoutActorInput
+  mitra_created?: Prisma.tbl_mitraCreateNestedManyWithoutCreated_byInput
+  mitra_updated?: Prisma.tbl_mitraCreateNestedManyWithoutUpdated_byInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhCreateNestedManyWithoutDibuat_olehInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhCreateNestedManyWithoutDicabut_olehInput
+  naskah_created?: Prisma.tbl_kerja_samaCreateNestedManyWithoutCreated_byInput
+  naskah_updated?: Prisma.tbl_kerja_samaCreateNestedManyWithoutUpdated_byInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanCreateNestedManyWithoutCreated_byInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanCreateNestedManyWithoutUpdated_byInput
+  kabar_created?: Prisma.tbl_kabarCreateNestedManyWithoutCreated_byInput
+  kabar_updated?: Prisma.tbl_kabarCreateNestedManyWithoutUpdated_byInput
+  dosen_created?: Prisma.tbl_dosenCreateNestedManyWithoutCreated_byInput
+  dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
+  fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
+  fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+}
+
+export type tbl_profilesUncheckedCreateWithoutEvent_updatedInput = {
+  id_profile?: string
+  username: string
+  password: string
+  email: string
+  nama: string
+  foto?: string | null
+  role?: $Enums.Role
+  is_active?: boolean
+  session_version?: number
+  last_login_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  activity_logs?: Prisma.tbl_activity_logUncheckedCreateNestedManyWithoutActorInput
+  mitra_created?: Prisma.tbl_mitraUncheckedCreateNestedManyWithoutCreated_byInput
+  mitra_updated?: Prisma.tbl_mitraUncheckedCreateNestedManyWithoutUpdated_byInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUncheckedCreateNestedManyWithoutDibuat_olehInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUncheckedCreateNestedManyWithoutDicabut_olehInput
+  naskah_created?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutCreated_byInput
+  naskah_updated?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutUpdated_byInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUncheckedCreateNestedManyWithoutCreated_byInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUncheckedCreateNestedManyWithoutUpdated_byInput
+  kabar_created?: Prisma.tbl_kabarUncheckedCreateNestedManyWithoutCreated_byInput
+  kabar_updated?: Prisma.tbl_kabarUncheckedCreateNestedManyWithoutUpdated_byInput
+  dosen_created?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutCreated_byInput
+  dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
+  fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+}
+
+export type tbl_profilesCreateOrConnectWithoutEvent_updatedInput = {
+  where: Prisma.tbl_profilesWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_updatedInput>
+}
+
+export type tbl_profilesUpsertWithoutEvent_createdInput = {
+  update: Prisma.XOR<Prisma.tbl_profilesUpdateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_createdInput>
+  create: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_createdInput>
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+export type tbl_profilesUpdateToOneWithWhereWithoutEvent_createdInput = {
+  where?: Prisma.tbl_profilesWhereInput
+  data: Prisma.XOR<Prisma.tbl_profilesUpdateWithoutEvent_createdInput, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_createdInput>
+}
+
+export type tbl_profilesUpdateWithoutEvent_createdInput = {
+  id_profile?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  session_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activity_logs?: Prisma.tbl_activity_logUpdateManyWithoutActorNestedInput
+  mitra_created?: Prisma.tbl_mitraUpdateManyWithoutCreated_byNestedInput
+  mitra_updated?: Prisma.tbl_mitraUpdateManyWithoutUpdated_byNestedInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUpdateManyWithoutDibuat_olehNestedInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUpdateManyWithoutDicabut_olehNestedInput
+  naskah_created?: Prisma.tbl_kerja_samaUpdateManyWithoutCreated_byNestedInput
+  naskah_updated?: Prisma.tbl_kerja_samaUpdateManyWithoutUpdated_byNestedInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUpdateManyWithoutCreated_byNestedInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUpdateManyWithoutUpdated_byNestedInput
+  kabar_created?: Prisma.tbl_kabarUpdateManyWithoutCreated_byNestedInput
+  kabar_updated?: Prisma.tbl_kabarUpdateManyWithoutUpdated_byNestedInput
+  dosen_created?: Prisma.tbl_dosenUpdateManyWithoutCreated_byNestedInput
+  dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
+  fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
+}
+
+export type tbl_profilesUncheckedUpdateWithoutEvent_createdInput = {
+  id_profile?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  session_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activity_logs?: Prisma.tbl_activity_logUncheckedUpdateManyWithoutActorNestedInput
+  mitra_created?: Prisma.tbl_mitraUncheckedUpdateManyWithoutCreated_byNestedInput
+  mitra_updated?: Prisma.tbl_mitraUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUncheckedUpdateManyWithoutDibuat_olehNestedInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUncheckedUpdateManyWithoutDicabut_olehNestedInput
+  naskah_created?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutCreated_byNestedInput
+  naskah_updated?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUncheckedUpdateManyWithoutCreated_byNestedInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kabar_created?: Prisma.tbl_kabarUncheckedUpdateManyWithoutCreated_byNestedInput
+  kabar_updated?: Prisma.tbl_kabarUncheckedUpdateManyWithoutUpdated_byNestedInput
+  dosen_created?: Prisma.tbl_dosenUncheckedUpdateManyWithoutCreated_byNestedInput
+  dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
+  fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
+}
+
+export type tbl_profilesUpsertWithoutEvent_updatedInput = {
+  update: Prisma.XOR<Prisma.tbl_profilesUpdateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_updatedInput>
+  create: Prisma.XOR<Prisma.tbl_profilesCreateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedCreateWithoutEvent_updatedInput>
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+export type tbl_profilesUpdateToOneWithWhereWithoutEvent_updatedInput = {
+  where?: Prisma.tbl_profilesWhereInput
+  data: Prisma.XOR<Prisma.tbl_profilesUpdateWithoutEvent_updatedInput, Prisma.tbl_profilesUncheckedUpdateWithoutEvent_updatedInput>
+}
+
+export type tbl_profilesUpdateWithoutEvent_updatedInput = {
+  id_profile?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  session_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activity_logs?: Prisma.tbl_activity_logUpdateManyWithoutActorNestedInput
+  mitra_created?: Prisma.tbl_mitraUpdateManyWithoutCreated_byNestedInput
+  mitra_updated?: Prisma.tbl_mitraUpdateManyWithoutUpdated_byNestedInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUpdateManyWithoutDibuat_olehNestedInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUpdateManyWithoutDicabut_olehNestedInput
+  naskah_created?: Prisma.tbl_kerja_samaUpdateManyWithoutCreated_byNestedInput
+  naskah_updated?: Prisma.tbl_kerja_samaUpdateManyWithoutUpdated_byNestedInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUpdateManyWithoutCreated_byNestedInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUpdateManyWithoutUpdated_byNestedInput
+  kabar_created?: Prisma.tbl_kabarUpdateManyWithoutCreated_byNestedInput
+  kabar_updated?: Prisma.tbl_kabarUpdateManyWithoutUpdated_byNestedInput
+  dosen_created?: Prisma.tbl_dosenUpdateManyWithoutCreated_byNestedInput
+  dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
+  fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+}
+
+export type tbl_profilesUncheckedUpdateWithoutEvent_updatedInput = {
+  id_profile?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  session_version?: Prisma.IntFieldUpdateOperationsInput | number
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activity_logs?: Prisma.tbl_activity_logUncheckedUpdateManyWithoutActorNestedInput
+  mitra_created?: Prisma.tbl_mitraUncheckedUpdateManyWithoutCreated_byNestedInput
+  mitra_updated?: Prisma.tbl_mitraUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kode_dibuat?: Prisma.tbl_kerja_sama_kode_unduhUncheckedUpdateManyWithoutDibuat_olehNestedInput
+  kode_dicabut?: Prisma.tbl_kerja_sama_kode_unduhUncheckedUpdateManyWithoutDicabut_olehNestedInput
+  naskah_created?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutCreated_byNestedInput
+  naskah_updated?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kegiatan_created?: Prisma.tbl_kerja_sama_kegiatanUncheckedUpdateManyWithoutCreated_byNestedInput
+  kegiatan_updated?: Prisma.tbl_kerja_sama_kegiatanUncheckedUpdateManyWithoutUpdated_byNestedInput
+  kabar_created?: Prisma.tbl_kabarUncheckedUpdateManyWithoutCreated_byNestedInput
+  kabar_updated?: Prisma.tbl_kabarUncheckedUpdateManyWithoutUpdated_byNestedInput
+  dosen_created?: Prisma.tbl_dosenUncheckedUpdateManyWithoutCreated_byNestedInput
+  dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
+  fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
+  fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutDosen_createdInput = {
@@ -1308,6 +1658,8 @@ export type tbl_profilesCreateWithoutDosen_createdInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutDosen_createdInput = {
@@ -1337,6 +1689,8 @@ export type tbl_profilesUncheckedCreateWithoutDosen_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutDosen_createdInput = {
@@ -1371,6 +1725,8 @@ export type tbl_profilesCreateWithoutDosen_updatedInput = {
   dosen_created?: Prisma.tbl_dosenCreateNestedManyWithoutCreated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutDosen_updatedInput = {
@@ -1400,6 +1756,8 @@ export type tbl_profilesUncheckedCreateWithoutDosen_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutDosen_updatedInput = {
@@ -1445,6 +1803,8 @@ export type tbl_profilesUpdateWithoutDosen_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutDosen_createdInput = {
@@ -1474,6 +1834,8 @@ export type tbl_profilesUncheckedUpdateWithoutDosen_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutDosen_updatedInput = {
@@ -1514,6 +1876,8 @@ export type tbl_profilesUpdateWithoutDosen_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUpdateManyWithoutCreated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutDosen_updatedInput = {
@@ -1543,6 +1907,8 @@ export type tbl_profilesUncheckedUpdateWithoutDosen_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutMitra_createdInput = {
@@ -1572,6 +1938,8 @@ export type tbl_profilesCreateWithoutMitra_createdInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutMitra_createdInput = {
@@ -1601,6 +1969,8 @@ export type tbl_profilesUncheckedCreateWithoutMitra_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutMitra_createdInput = {
@@ -1635,6 +2005,8 @@ export type tbl_profilesCreateWithoutMitra_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutMitra_updatedInput = {
@@ -1664,6 +2036,8 @@ export type tbl_profilesUncheckedCreateWithoutMitra_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutMitra_updatedInput = {
@@ -1709,6 +2083,8 @@ export type tbl_profilesUpdateWithoutMitra_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutMitra_createdInput = {
@@ -1738,6 +2114,8 @@ export type tbl_profilesUncheckedUpdateWithoutMitra_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutMitra_updatedInput = {
@@ -1778,6 +2156,8 @@ export type tbl_profilesUpdateWithoutMitra_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutMitra_updatedInput = {
@@ -1807,6 +2187,8 @@ export type tbl_profilesUncheckedUpdateWithoutMitra_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutNaskah_createdInput = {
@@ -1836,6 +2218,8 @@ export type tbl_profilesCreateWithoutNaskah_createdInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutNaskah_createdInput = {
@@ -1865,6 +2249,8 @@ export type tbl_profilesUncheckedCreateWithoutNaskah_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutNaskah_createdInput = {
@@ -1899,6 +2285,8 @@ export type tbl_profilesCreateWithoutNaskah_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutNaskah_updatedInput = {
@@ -1928,6 +2316,8 @@ export type tbl_profilesUncheckedCreateWithoutNaskah_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutNaskah_updatedInput = {
@@ -1973,6 +2363,8 @@ export type tbl_profilesUpdateWithoutNaskah_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutNaskah_createdInput = {
@@ -2002,6 +2394,8 @@ export type tbl_profilesUncheckedUpdateWithoutNaskah_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutNaskah_updatedInput = {
@@ -2042,6 +2436,8 @@ export type tbl_profilesUpdateWithoutNaskah_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutNaskah_updatedInput = {
@@ -2071,6 +2467,8 @@ export type tbl_profilesUncheckedUpdateWithoutNaskah_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutKegiatan_createdInput = {
@@ -2100,6 +2498,8 @@ export type tbl_profilesCreateWithoutKegiatan_createdInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKegiatan_createdInput = {
@@ -2129,6 +2529,8 @@ export type tbl_profilesUncheckedCreateWithoutKegiatan_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKegiatan_createdInput = {
@@ -2163,6 +2565,8 @@ export type tbl_profilesCreateWithoutKegiatan_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKegiatan_updatedInput = {
@@ -2192,6 +2596,8 @@ export type tbl_profilesUncheckedCreateWithoutKegiatan_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKegiatan_updatedInput = {
@@ -2237,6 +2643,8 @@ export type tbl_profilesUpdateWithoutKegiatan_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKegiatan_createdInput = {
@@ -2266,6 +2674,8 @@ export type tbl_profilesUncheckedUpdateWithoutKegiatan_createdInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutKegiatan_updatedInput = {
@@ -2306,6 +2716,8 @@ export type tbl_profilesUpdateWithoutKegiatan_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKegiatan_updatedInput = {
@@ -2335,6 +2747,8 @@ export type tbl_profilesUncheckedUpdateWithoutKegiatan_updatedInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutKode_dibuatInput = {
@@ -2364,6 +2778,8 @@ export type tbl_profilesCreateWithoutKode_dibuatInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKode_dibuatInput = {
@@ -2393,6 +2809,8 @@ export type tbl_profilesUncheckedCreateWithoutKode_dibuatInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKode_dibuatInput = {
@@ -2427,6 +2845,8 @@ export type tbl_profilesCreateWithoutKode_dicabutInput = {
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutKode_dicabutInput = {
@@ -2456,6 +2876,8 @@ export type tbl_profilesUncheckedCreateWithoutKode_dicabutInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutKode_dicabutInput = {
@@ -2501,6 +2923,8 @@ export type tbl_profilesUpdateWithoutKode_dibuatInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKode_dibuatInput = {
@@ -2530,6 +2954,8 @@ export type tbl_profilesUncheckedUpdateWithoutKode_dibuatInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutKode_dicabutInput = {
@@ -2570,6 +2996,8 @@ export type tbl_profilesUpdateWithoutKode_dicabutInput = {
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutKode_dicabutInput = {
@@ -2599,6 +3027,8 @@ export type tbl_profilesUncheckedUpdateWithoutKode_dicabutInput = {
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesCreateWithoutFasilitas_createdInput = {
@@ -2628,6 +3058,8 @@ export type tbl_profilesCreateWithoutFasilitas_createdInput = {
   dosen_created?: Prisma.tbl_dosenCreateNestedManyWithoutCreated_byInput
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutFasilitas_createdInput = {
@@ -2657,6 +3089,8 @@ export type tbl_profilesUncheckedCreateWithoutFasilitas_createdInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutCreated_byInput
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutUpdated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutFasilitas_createdInput = {
@@ -2691,6 +3125,8 @@ export type tbl_profilesCreateWithoutFasilitas_updatedInput = {
   dosen_created?: Prisma.tbl_dosenCreateNestedManyWithoutCreated_byInput
   dosen_updated?: Prisma.tbl_dosenCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasCreateNestedManyWithoutCreated_byInput
+  event_created?: Prisma.tbl_eventCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesUncheckedCreateWithoutFasilitas_updatedInput = {
@@ -2720,6 +3156,8 @@ export type tbl_profilesUncheckedCreateWithoutFasilitas_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutCreated_byInput
   dosen_updated?: Prisma.tbl_dosenUncheckedCreateNestedManyWithoutUpdated_byInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedCreateNestedManyWithoutCreated_byInput
+  event_created?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutCreated_byInput
+  event_updated?: Prisma.tbl_eventUncheckedCreateNestedManyWithoutUpdated_byInput
 }
 
 export type tbl_profilesCreateOrConnectWithoutFasilitas_updatedInput = {
@@ -2765,6 +3203,8 @@ export type tbl_profilesUpdateWithoutFasilitas_createdInput = {
   dosen_created?: Prisma.tbl_dosenUpdateManyWithoutCreated_byNestedInput
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutFasilitas_createdInput = {
@@ -2794,6 +3234,8 @@ export type tbl_profilesUncheckedUpdateWithoutFasilitas_createdInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedUpdateManyWithoutCreated_byNestedInput
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_updated?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutUpdated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUpsertWithoutFasilitas_updatedInput = {
@@ -2834,6 +3276,8 @@ export type tbl_profilesUpdateWithoutFasilitas_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUpdateManyWithoutCreated_byNestedInput
   dosen_updated?: Prisma.tbl_dosenUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUpdateManyWithoutCreated_byNestedInput
+  event_created?: Prisma.tbl_eventUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUpdateManyWithoutUpdated_byNestedInput
 }
 
 export type tbl_profilesUncheckedUpdateWithoutFasilitas_updatedInput = {
@@ -2863,6 +3307,8 @@ export type tbl_profilesUncheckedUpdateWithoutFasilitas_updatedInput = {
   dosen_created?: Prisma.tbl_dosenUncheckedUpdateManyWithoutCreated_byNestedInput
   dosen_updated?: Prisma.tbl_dosenUncheckedUpdateManyWithoutUpdated_byNestedInput
   fasilitas_created?: Prisma.tbl_fasilitasUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_created?: Prisma.tbl_eventUncheckedUpdateManyWithoutCreated_byNestedInput
+  event_updated?: Prisma.tbl_eventUncheckedUpdateManyWithoutUpdated_byNestedInput
 }
 
 
@@ -2886,6 +3332,8 @@ export type Tbl_profilesCountOutputType = {
   dosen_updated: number
   fasilitas_created: number
   fasilitas_updated: number
+  event_created: number
+  event_updated: number
 }
 
 export type Tbl_profilesCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2904,6 +3352,8 @@ export type Tbl_profilesCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   dosen_updated?: boolean | Tbl_profilesCountOutputTypeCountDosen_updatedArgs
   fasilitas_created?: boolean | Tbl_profilesCountOutputTypeCountFasilitas_createdArgs
   fasilitas_updated?: boolean | Tbl_profilesCountOutputTypeCountFasilitas_updatedArgs
+  event_created?: boolean | Tbl_profilesCountOutputTypeCountEvent_createdArgs
+  event_updated?: boolean | Tbl_profilesCountOutputTypeCountEvent_updatedArgs
 }
 
 /**
@@ -3021,6 +3471,20 @@ export type Tbl_profilesCountOutputTypeCountFasilitas_updatedArgs<ExtArgs extend
   where?: Prisma.tbl_fasilitasWhereInput
 }
 
+/**
+ * Tbl_profilesCountOutputType without action
+ */
+export type Tbl_profilesCountOutputTypeCountEvent_createdArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tbl_eventWhereInput
+}
+
+/**
+ * Tbl_profilesCountOutputType without action
+ */
+export type Tbl_profilesCountOutputTypeCountEvent_updatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tbl_eventWhereInput
+}
+
 
 export type tbl_profilesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_profile?: boolean
@@ -3050,6 +3514,8 @@ export type tbl_profilesSelect<ExtArgs extends runtime.Types.Extensions.Internal
   dosen_updated?: boolean | Prisma.tbl_profiles$dosen_updatedArgs<ExtArgs>
   fasilitas_created?: boolean | Prisma.tbl_profiles$fasilitas_createdArgs<ExtArgs>
   fasilitas_updated?: boolean | Prisma.tbl_profiles$fasilitas_updatedArgs<ExtArgs>
+  event_created?: boolean | Prisma.tbl_profiles$event_createdArgs<ExtArgs>
+  event_updated?: boolean | Prisma.tbl_profiles$event_updatedArgs<ExtArgs>
   _count?: boolean | Prisma.Tbl_profilesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_profiles"]>
 
@@ -3115,6 +3581,8 @@ export type tbl_profilesInclude<ExtArgs extends runtime.Types.Extensions.Interna
   dosen_updated?: boolean | Prisma.tbl_profiles$dosen_updatedArgs<ExtArgs>
   fasilitas_created?: boolean | Prisma.tbl_profiles$fasilitas_createdArgs<ExtArgs>
   fasilitas_updated?: boolean | Prisma.tbl_profiles$fasilitas_updatedArgs<ExtArgs>
+  event_created?: boolean | Prisma.tbl_profiles$event_createdArgs<ExtArgs>
+  event_updated?: boolean | Prisma.tbl_profiles$event_updatedArgs<ExtArgs>
   _count?: boolean | Prisma.Tbl_profilesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type tbl_profilesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3138,6 +3606,8 @@ export type $tbl_profilesPayload<ExtArgs extends runtime.Types.Extensions.Intern
     dosen_updated: Prisma.$tbl_dosenPayload<ExtArgs>[]
     fasilitas_created: Prisma.$tbl_fasilitasPayload<ExtArgs>[]
     fasilitas_updated: Prisma.$tbl_fasilitasPayload<ExtArgs>[]
+    event_created: Prisma.$tbl_eventPayload<ExtArgs>[]
+    event_updated: Prisma.$tbl_eventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_profile: string
@@ -3561,6 +4031,8 @@ export interface Prisma__tbl_profilesClient<T, Null = never, ExtArgs extends run
   dosen_updated<T extends Prisma.tbl_profiles$dosen_updatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_profiles$dosen_updatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_dosenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fasilitas_created<T extends Prisma.tbl_profiles$fasilitas_createdArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_profiles$fasilitas_createdArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_fasilitasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fasilitas_updated<T extends Prisma.tbl_profiles$fasilitas_updatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_profiles$fasilitas_updatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_fasilitasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  event_created<T extends Prisma.tbl_profiles$event_createdArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_profiles$event_createdArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_eventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  event_updated<T extends Prisma.tbl_profiles$event_updatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_profiles$event_updatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_eventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4352,6 +4824,54 @@ export type tbl_profiles$fasilitas_updatedArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.Tbl_fasilitasScalarFieldEnum | Prisma.Tbl_fasilitasScalarFieldEnum[]
+}
+
+/**
+ * tbl_profiles.event_created
+ */
+export type tbl_profiles$event_createdArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_event
+   */
+  select?: Prisma.tbl_eventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_event
+   */
+  omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  where?: Prisma.tbl_eventWhereInput
+  orderBy?: Prisma.tbl_eventOrderByWithRelationInput | Prisma.tbl_eventOrderByWithRelationInput[]
+  cursor?: Prisma.tbl_eventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tbl_eventScalarFieldEnum | Prisma.Tbl_eventScalarFieldEnum[]
+}
+
+/**
+ * tbl_profiles.event_updated
+ */
+export type tbl_profiles$event_updatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_event
+   */
+  select?: Prisma.tbl_eventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_event
+   */
+  omit?: Prisma.tbl_eventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_eventInclude<ExtArgs> | null
+  where?: Prisma.tbl_eventWhereInput
+  orderBy?: Prisma.tbl_eventOrderByWithRelationInput | Prisma.tbl_eventOrderByWithRelationInput[]
+  cursor?: Prisma.tbl_eventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tbl_eventScalarFieldEnum | Prisma.Tbl_eventScalarFieldEnum[]
 }
 
 /**

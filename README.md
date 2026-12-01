@@ -27,6 +27,7 @@ web-prodi
 │  │  │  ├─ tbl_dokumen.ts
 │  │  │  ├─ tbl_dosen.ts
 │  │  │  ├─ tbl_event.ts
+│  │  │  ├─ tbl_event_jadwal.ts
 │  │  │  ├─ tbl_fasilitas.ts
 │  │  │  ├─ tbl_fasilitas_alat.ts
 │  │  │  ├─ tbl_fasilitas_berkas.ts
@@ -91,6 +92,8 @@ web-prodi
 │  │  ├─ 20261127234039_kode_unduh_pratinjau
 │  │  │  └─ migration.sql
 │  │  ├─ 20261128065027_fasilitas_berkas_kolom
+│  │  │  └─ migration.sql
+│  │  ├─ 20261201083157_tbl_event
 │  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma

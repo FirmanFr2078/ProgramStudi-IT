@@ -38,6 +38,11 @@ export type tbl_kabar = Prisma.tbl_kabarModel
  */
 export type tbl_event = Prisma.tbl_eventModel
 /**
+ * Model tbl_event_jadwal
+ * 
+ */
+export type tbl_event_jadwal = Prisma.tbl_event_jadwalModel
+/**
  * Model tbl_dosen
  * 
  */

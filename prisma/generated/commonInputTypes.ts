@@ -416,6 +416,13 @@ export type EnumKategoriEventFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel> | $Enums.KategoriEvent
 }
 
+export type EnumStatusKegiatanFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
+}
+
 export type EnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
   in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
@@ -424,6 +431,16 @@ export type EnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
+}
+
+export type EnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel> | $Enums.StatusKegiatan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
 }
 
 export type EnumJabatanFungsionalFilter<$PrismaModel = never> = {
@@ -600,13 +617,6 @@ export type IntNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
 }
 
-export type EnumStatusKegiatanFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
-}
-
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -621,16 +631,6 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
-}
-
-export type EnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel> | $Enums.StatusKegiatan
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
 }
 
 export type EnumJenisBerkasFilter<$PrismaModel = never> = {
@@ -1221,6 +1221,13 @@ export type NestedEnumKategoriEventFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel> | $Enums.KategoriEvent
 }
 
+export type NestedEnumStatusKegiatanFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
+}
+
 export type NestedEnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.KategoriEvent | Prisma.EnumKategoriEventFieldRefInput<$PrismaModel>
   in?: $Enums.KategoriEvent[] | Prisma.ListEnumKategoriEventFieldRefInput<$PrismaModel>
@@ -1229,6 +1236,16 @@ export type NestedEnumKategoriEventWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
   _max?: Prisma.NestedEnumKategoriEventFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel> | $Enums.StatusKegiatan
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
 }
 
 export type NestedEnumJabatanFungsionalFilter<$PrismaModel = never> = {
@@ -1405,13 +1422,6 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
-export type NestedEnumStatusKegiatanFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel> | $Enums.StatusKegiatan
-}
-
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -1426,16 +1436,6 @@ export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.StatusKegiatan | Prisma.EnumStatusKegiatanFieldRefInput<$PrismaModel>
-  in?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  notIn?: $Enums.StatusKegiatan[] | Prisma.ListEnumStatusKegiatanFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumStatusKegiatanWithAggregatesFilter<$PrismaModel> | $Enums.StatusKegiatan
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumStatusKegiatanFilter<$PrismaModel>
 }
 
 export type NestedEnumJenisBerkasFilter<$PrismaModel = never> = {

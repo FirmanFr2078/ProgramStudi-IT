@@ -401,6 +401,7 @@ export const ModelName = {
   tbl_activity_log: 'tbl_activity_log',
   tbl_kabar: 'tbl_kabar',
   tbl_event: 'tbl_event',
+  tbl_event_jadwal: 'tbl_event_jadwal',
   tbl_dosen: 'tbl_dosen',
   tbl_tendik: 'tbl_tendik',
   tbl_alumni: 'tbl_alumni',
@@ -445,7 +446,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_event" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
+    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_event" | "tbl_event_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -742,6 +743,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.tbl_eventCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Tbl_eventCountAggregateOutputType> | number
+        }
+      }
+    }
+    tbl_event_jadwal: {
+      payload: Prisma.$tbl_event_jadwalPayload<ExtArgs>
+      fields: Prisma.tbl_event_jadwalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.tbl_event_jadwalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.tbl_event_jadwalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        findFirst: {
+          args: Prisma.tbl_event_jadwalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.tbl_event_jadwalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        findMany: {
+          args: Prisma.tbl_event_jadwalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+        }
+        create: {
+          args: Prisma.tbl_event_jadwalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        createMany: {
+          args: Prisma.tbl_event_jadwalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.tbl_event_jadwalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+        }
+        delete: {
+          args: Prisma.tbl_event_jadwalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        update: {
+          args: Prisma.tbl_event_jadwalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        deleteMany: {
+          args: Prisma.tbl_event_jadwalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.tbl_event_jadwalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.tbl_event_jadwalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>[]
+        }
+        upsert: {
+          args: Prisma.tbl_event_jadwalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_event_jadwalPayload>
+        }
+        aggregate: {
+          args: Prisma.Tbl_event_jadwalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_event_jadwal>
+        }
+        groupBy: {
+          args: Prisma.tbl_event_jadwalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_event_jadwalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.tbl_event_jadwalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_event_jadwalCountAggregateOutputType> | number
         }
       }
     }
@@ -2990,17 +3065,37 @@ export const Tbl_eventScalarFieldEnum = {
   ringkasan: 'ringkasan',
   konten: 'konten',
   kategori: 'kategori',
+  status: 'status',
   tanggal_mulai: 'tanggal_mulai',
   tanggal_selesai: 'tanggal_selesai',
-  waktu: 'waktu',
   lokasi: 'lokasi',
   tautan_daftar: 'tautan_daftar',
   gambar: 'gambar',
+  tampil_publik: 'tampil_publik',
+  unggulan: 'unggulan',
+  urutan: 'urutan',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type Tbl_eventScalarFieldEnum = (typeof Tbl_eventScalarFieldEnum)[keyof typeof Tbl_eventScalarFieldEnum]
+
+
+export const Tbl_event_jadwalScalarFieldEnum = {
+  id_jadwal: 'id_jadwal',
+  event_id: 'event_id',
+  tanggal: 'tanggal',
+  jam_mulai: 'jam_mulai',
+  jam_selesai: 'jam_selesai',
+  judul: 'judul',
+  pembicara: 'pembicara',
+  deskripsi: 'deskripsi',
+  urutan: 'urutan'
+} as const
+
+export type Tbl_event_jadwalScalarFieldEnum = (typeof Tbl_event_jadwalScalarFieldEnum)[keyof typeof Tbl_event_jadwalScalarFieldEnum]
 
 
 export const Tbl_dosenScalarFieldEnum = {
@@ -3647,6 +3742,20 @@ export type ListEnumKategoriEventFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'StatusKegiatan'
+ */
+export type EnumStatusKegiatanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusKegiatan'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusKegiatan[]'
+ */
+export type ListEnumStatusKegiatanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusKegiatan[]'>
+    
+
+
+/**
  * Reference to a field of type 'JabatanFungsional'
  */
 export type EnumJabatanFungsionalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JabatanFungsional'>
@@ -3755,20 +3864,6 @@ export type EnumStatusNaskahFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'StatusNaskah[]'
  */
 export type ListEnumStatusNaskahFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusNaskah[]'>
-    
-
-
-/**
- * Reference to a field of type 'StatusKegiatan'
- */
-export type EnumStatusKegiatanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusKegiatan'>
-    
-
-
-/**
- * Reference to a field of type 'StatusKegiatan[]'
- */
-export type ListEnumStatusKegiatanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusKegiatan[]'>
     
 
 
@@ -4122,6 +4217,7 @@ export type GlobalOmitConfig = {
   tbl_activity_log?: Prisma.tbl_activity_logOmit
   tbl_kabar?: Prisma.tbl_kabarOmit
   tbl_event?: Prisma.tbl_eventOmit
+  tbl_event_jadwal?: Prisma.tbl_event_jadwalOmit
   tbl_dosen?: Prisma.tbl_dosenOmit
   tbl_tendik?: Prisma.tbl_tendikOmit
   tbl_alumni?: Prisma.tbl_alumniOmit

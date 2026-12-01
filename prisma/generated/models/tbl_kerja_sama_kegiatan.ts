@@ -818,10 +818,6 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type EnumStatusKegiatanFieldUpdateOperationsInput = {
-  set?: $Enums.StatusKegiatan
-}
-
 export type tbl_kerja_sama_kegiatanCreateNestedOneWithoutBerkasInput = {
   create?: Prisma.XOR<Prisma.tbl_kerja_sama_kegiatanCreateWithoutBerkasInput, Prisma.tbl_kerja_sama_kegiatanUncheckedCreateWithoutBerkasInput>
   connectOrCreate?: Prisma.tbl_kerja_sama_kegiatanCreateOrConnectWithoutBerkasInput
