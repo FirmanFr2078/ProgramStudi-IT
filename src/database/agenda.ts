@@ -36,16 +36,16 @@ async function removeAgendaImageIfOwned(path: string | null | undefined) {
 }
 
 const AGENDA_ADMIN_INCLUDE = {
-  created_by: { select: { id_profile: true, nama: true } },
-  updated_by: { select: { id_profile: true, nama: true } },
+  created_by: { select: { id_profile: true, nama: true, foto: true } },
+  updated_by: { select: { id_profile: true, nama: true, foto: true } },
   jadwal: { orderBy: [{ urutan: "asc" }, { jam_mulai: "asc" }] },
 } satisfies Prisma.tbl_agendaInclude
 
 type AgendaRow = Prisma.tbl_agendaGetPayload<{ include: typeof AGENDA_ADMIN_INCLUDE }>
 type AgendaJadwalRow = AgendaRow["jadwal"][number]
 
-function toAttribution(row: { id_profile: string; nama: string } | null): AgendaAttribution {
-  return row ? { id: row.id_profile, nama: row.nama } : null
+function toAttribution(row: { id_profile: string; nama: string; foto: string | null } | null): AgendaAttribution {
+  return row ? { id: row.id_profile, nama: row.nama, foto: resolveImage(row.foto) } : null
 }
 
 function toAgendaJadwalAdmin(row: AgendaJadwalRow): AgendaJadwalAdmin {

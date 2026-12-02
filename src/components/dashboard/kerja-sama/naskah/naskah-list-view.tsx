@@ -22,9 +22,10 @@ export function NaskahListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
   const [mitraId, setMitraId] = useState<string>(mitraIdAwal ?? SEMUA);
   const [jenis, setJenis] = useState<string>(SEMUA);
 
-  const { data, isLoading, errorMessage, deletingId, deleteNaskah } = useNaskahList({
-    mitraId: mitraId === SEMUA ? undefined : mitraId,
-  });
+  const { data, isLoading, errorMessage, deletingId, deleteNaskah } =
+    useNaskahList({
+      mitraId: mitraId === SEMUA ? undefined : mitraId,
+    });
   const { data: mitraList } = useMitraList();
 
   const items = useMemo(() => {
@@ -33,7 +34,11 @@ export function NaskahListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
   }, [data, jenis]);
 
   if (isLoading) {
-    return <p className="py-16 text-center text-sm text-muted-foreground">Memuat data naskah...</p>;
+    return (
+      <p className="py-16 text-center text-sm text-muted-foreground">
+        Memuat data naskah...
+      </p>
+    );
   }
 
   return (
@@ -55,9 +60,17 @@ export function NaskahListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
         }
         filterSlot={
           <div className="flex flex-wrap gap-2">
-            <Select value={mitraId} onValueChange={(v) => setMitraId(v ?? SEMUA)}>
+            <Select
+              value={mitraId}
+              onValueChange={(v) => setMitraId(v ?? SEMUA)}
+            >
               <SelectTrigger className="w-52">
-                <SelectValue />
+                <SelectValue
+                  items={[
+                    { value: SEMUA, label: "Semua mitra" },
+                    ...mitraList.map((m) => ({ value: m.id, label: m.nama })),
+                  ]}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={SEMUA}>Semua mitra</SelectItem>
@@ -71,7 +84,15 @@ export function NaskahListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
 
             <Select value={jenis} onValueChange={(v) => setJenis(v ?? SEMUA)}>
               <SelectTrigger className="w-44">
-                <SelectValue />
+                <SelectValue
+                  items={[
+                    { value: SEMUA, label: "Semua jenis" },
+                    ...JENIS_NASKAH.map((item) => ({
+                      value: item,
+                      label: JENIS_NASKAH_LABEL[item],
+                    })),
+                  ]}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={SEMUA}>Semua jenis</SelectItem>
@@ -97,7 +118,11 @@ export function NaskahListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
         }}
         getDeleteLabel={(item) => item.judul}
         renderCard={(item, { requestDelete }) => (
-          <NaskahCard naskah={item} onDelete={requestDelete} isDeleting={deletingId === item.id} />
+          <NaskahCard
+            naskah={item}
+            onDelete={requestDelete}
+            isDeleting={deletingId === item.id}
+          />
         )}
       />
     </div>

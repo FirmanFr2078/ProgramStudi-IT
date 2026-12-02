@@ -17,7 +17,36 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   )
 }
 
-function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
+type SelectValueItem = { value: string; label: React.ReactNode }
+
+function SelectValue({
+  className,
+  items,
+  ...props
+}: SelectPrimitive.Value.Props & {
+  /**
+   * Opsional. Isi ini kalau value select-nya berupa ID/sentinel (bukan teks yang sama
+   * dengan labelnya). Tanpa ini, Base UI cuma bisa nampilin label yang benar kalau popup
+   * pernah dibuka sekali -- begitu dipilih lalu popup ditutup, trigger jatuh balik ke
+   * menampilkan value mentah. items membuat label selalu benar sejak awal.
+   */
+  items?: SelectValueItem[]
+}) {
+  if (items) {
+    const { placeholder, ...rest } = props
+    return (
+      <SelectPrimitive.Value
+        data-slot="select-value"
+        className={cn("flex flex-1 text-left", className)}
+        {...rest}
+      >
+        {(value: unknown) =>
+          items.find((item) => item.value === value)?.label ?? placeholder ?? null
+        }
+      </SelectPrimitive.Value>
+    )
+  }
+
   return (
     <SelectPrimitive.Value
       data-slot="select-value"

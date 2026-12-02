@@ -246,7 +246,13 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
                 className="w-full"
                 aria-invalid={Boolean(fieldErrors.kategoriId)}
               >
-                <SelectValue placeholder="Pilih kategori" />
+                <SelectValue
+                  placeholder="Pilih kategori"
+                  items={kategoriList.map((k) => ({
+                    value: k.id,
+                    label: k.aktif ? k.nama : `${k.nama} (nonaktif)`,
+                  }))}
+                />
               </SelectTrigger>
               <SelectContent>
                 {kategoriList.map((kategori) => (
@@ -460,9 +466,9 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
         <FormField
           label="Urutan Tampil"
           htmlFor="urutan"
-          hint="Angka lebih kecil tampil lebih dulu."
+          hint="Mengatur posisi mitra ini di halaman publik -- angka lebih kecil tampil lebih dulu. Bukan nomor otomatis, boleh diisi bebas (mis. 0 untuk semua kalau urutannya tidak masalah)."
           error={fieldErrors.urutan?.[0]}
-          className="max-w-32"
+          className="max-w-xs"
         >
           <Input
             id="urutan"

@@ -20,13 +20,18 @@ const SEMUA = "Semua";
 export function KegiatanListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
   const [mitraId, setMitraId] = useState<string>(mitraIdAwal ?? SEMUA);
 
-  const { data, isLoading, errorMessage, deletingId, deleteKegiatan } = useKegiatanList({
-    mitraId: mitraId === SEMUA ? undefined : mitraId,
-  });
+  const { data, isLoading, errorMessage, deletingId, deleteKegiatan } =
+    useKegiatanList({
+      mitraId: mitraId === SEMUA ? undefined : mitraId,
+    });
   const { data: mitraList } = useMitraList();
 
   if (isLoading) {
-    return <p className="py-16 text-center text-sm text-muted-foreground">Memuat data kegiatan...</p>;
+    return (
+      <p className="py-16 text-center text-sm text-muted-foreground">
+        Memuat data kegiatan...
+      </p>
+    );
   }
 
   return (
@@ -49,7 +54,12 @@ export function KegiatanListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
         filterSlot={
           <Select value={mitraId} onValueChange={(v) => setMitraId(v ?? SEMUA)}>
             <SelectTrigger className="w-52">
-              <SelectValue />
+              <SelectValue
+                items={[
+                  { value: SEMUA, label: "Semua mitra" },
+                  ...mitraList.map((m) => ({ value: m.id, label: m.nama })),
+                ]}
+              />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={SEMUA}>Semua mitra</SelectItem>
@@ -74,7 +84,11 @@ export function KegiatanListView({ mitraIdAwal }: { mitraIdAwal?: string }) {
         }}
         getDeleteLabel={(item) => item.judul}
         renderCard={(item, { requestDelete }) => (
-          <KegiatanCard kegiatan={item} onDelete={requestDelete} isDeleting={deletingId === item.id} />
+          <KegiatanCard
+            kegiatan={item}
+            onDelete={requestDelete}
+            isDeleting={deletingId === item.id}
+          />
         )}
       />
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { GripVerticalIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,8 +18,8 @@ import { FormField } from "@/components/dashboard/shared/form-field";
 import { useKategoriMitra } from "@/hooks/dashboard/kerja-sama/use-referensi";
 import type { KategoriMitraRef } from "@/types";
 
-type FormState = { nama: string; urutan: string; aktif: boolean };
-const KOSONG: FormState = { nama: "", urutan: "0", aktif: true };
+type FormState = { nama: string; aktif: boolean };
+const KOSONG: FormState = { nama: "", aktif: true };
 
 export function KategoriMitraManager() {
   const { data, isLoading, isSaving, errorMessage, fieldErrors, create, update, remove } =
@@ -28,6 +28,9 @@ export function KategoriMitraManager() {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<KategoriMitraRef | null>(null);
   const [form, setForm] = useState<FormState>(KOSONG);
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
+
+  const urut = [...data].sort((a, b) => a.urutan - b.urutan);
 
   function bukaTambah() {
     setEditing(null);
@@ -37,12 +40,14 @@ export function KategoriMitraManager() {
 
   function bukaEdit(item: KategoriMitraRef) {
     setEditing(item);
-    setForm({ nama: item.nama, urutan: String(item.urutan), aktif: item.aktif });
+    setForm({ nama: item.nama, aktif: item.aktif });
     setOpen(true);
   }
 
   async function simpan() {
-    const input = { nama: form.nama, urutan: Number(form.urutan) || 0, aktif: form.aktif };
+    const input = editing
+      ? { nama: form.nama, urutan: editing.urutan, aktif: form.aktif }
+      : { nama: form.nama, urutan: urut.length, aktif: form.aktif };
     const ok = editing ? await update(editing.id, input) : await create(input);
     if (ok) setOpen(false);
   }
@@ -56,12 +61,28 @@ export function KategoriMitraManager() {
     await remove(item.id);
   }
 
+  async function handleDrop(targetIndex: number) {
+    if (dragIndex === null || dragIndex === targetIndex) return;
+    const next = [...urut];
+    const [moved] = next.splice(dragIndex, 1);
+    next.splice(targetIndex, 0, moved);
+    setDragIndex(null);
+    for (let i = 0; i < next.length; i++) {
+      if (next[i].urutan !== i) {
+        await update(next[i].id, { nama: next[i].nama, urutan: i, aktif: next[i].aktif });
+      }
+    }
+  }
+
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-5">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="font-heading text-sm font-semibold">Kategori Mitra</h2>
-          <p className="text-xs text-muted-foreground">Mis. Perguruan Tinggi, Industri, Pemerintah.</p>
+          <p className="text-xs text-muted-foreground">
+            Mis. Perguruan Tinggi, Industri, Pemerintah. Geser ikon titik untuk mengatur urutan
+            tampil di halaman publik.
+          </p>
         </div>
         <Button type="button" size="sm" onClick={bukaTambah}>
           <PlusIcon className="size-3.5" /> Tambah
@@ -76,13 +97,21 @@ export function KategoriMitraManager() {
 
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Memuat...</p>
-      ) : data.length === 0 ? (
+      ) : urut.length === 0 ? (
         <p className="text-sm text-muted-foreground">Belum ada kategori.</p>
       ) : (
         <div className="space-y-1.5">
-          {data.map((item) => (
-            <div key={item.id} className="flex items-center justify-between gap-2 rounded-lg border px-3 py-2">
+          {urut.map((item, index) => (
+            <div
+              key={item.id}
+              draggable
+              onDragStart={() => setDragIndex(index)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => handleDrop(index)}
+              className="flex items-center justify-between gap-2 rounded-lg border px-2 py-2"
+            >
               <div className="flex min-w-0 items-center gap-2">
+                <GripVerticalIcon className="size-4 shrink-0 cursor-grab text-muted-foreground/50 active:cursor-grabbing" />
                 <span className="truncate text-sm font-medium">{item.nama}</span>
                 {!item.aktif && <Badge variant="outline">Nonaktif</Badge>}
                 <span className="shrink-0 text-xs text-muted-foreground">{item.jumlahMitra} mitra</span>
@@ -114,15 +143,6 @@ export function KategoriMitraManager() {
             )}
             <FormField label="Nama" htmlFor="kategoriNama" required error={fieldErrors.nama?.[0]}>
               <Input id="kategoriNama" value={form.nama} onChange={(e) => setForm({ ...form, nama: e.target.value })} />
-            </FormField>
-            <FormField label="Urutan" htmlFor="kategoriUrutan" error={fieldErrors.urutan?.[0]}>
-              <Input
-                id="kategoriUrutan"
-                type="number"
-                min={0}
-                value={form.urutan}
-                onChange={(e) => setForm({ ...form, urutan: e.target.value })}
-              />
             </FormField>
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={form.aktif} onCheckedChange={(v) => setForm({ ...form, aktif: v === true })} />

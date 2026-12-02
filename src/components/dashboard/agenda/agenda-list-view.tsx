@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { useState } from "react"
-import { Plus } from "lucide-react"
+import Link from "next/link";
+import { useState } from "react";
+import { Plus } from "lucide-react";
 
 import {
   AlertDialog,
@@ -13,22 +13,22 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { useAgendaList } from "@/hooks/dashboard/agenda/use-agenda-list"
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { useAgendaList } from "@/hooks/dashboard/agenda/use-agenda-list";
 
-import { AgendaCard } from "./agenda-card"
+import { AgendaCard, AgendaCardSkeleton } from "./agenda-card";
 
 export function AgendaListView() {
-  const { data, isLoading, errorMessage, deletingId, deleteAgenda } = useAgendaList()
-  const [confirmingId, setConfirmingId] = useState<string | null>(null)
+  const { data, isLoading, errorMessage, deletingId, deleteAgenda } =
+    useAgendaList();
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
 
   async function handleConfirmDelete() {
-    if (!confirmingId) return
-    const id = confirmingId
-    setConfirmingId(null)
-    await deleteAgenda(id)
+    if (!confirmingId) return;
+    const id = confirmingId;
+    setConfirmingId(null);
+    await deleteAgenda(id);
   }
 
   return (
@@ -36,9 +36,14 @@ export function AgendaListView() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Agenda</h1>
-          <p className="text-sm text-muted-foreground">Kelola seminar, workshop, lomba, dan agenda lain prodi.</p>
+          <p className="text-sm text-muted-foreground">
+            Kelola seminar, workshop, lomba, dan agenda lain prodi.
+          </p>
         </div>
-        <Button render={<Link href="/dashboard/agenda/tambah" />}>
+        <Button
+          render={<Link href="/dashboard/agenda/tambah" />}
+          nativeButton={false}
+        >
           <Plus className="size-4" /> Tambah Agenda
         </Button>
       </div>
@@ -50,17 +55,18 @@ export function AgendaListView() {
       )}
 
       {isLoading ? (
-        <div className="space-y-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-28 w-full rounded-xl" />
+            <AgendaCardSkeleton key={i} />
           ))}
         </div>
       ) : data.length === 0 ? (
         <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-          Belum ada agenda. Klik &quot;Tambah Agenda&quot; untuk membuat yang pertama.
+          Belum ada agenda. Klik &quot;Tambah Agenda&quot; untuk membuat yang
+          pertama.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {data.map((agenda) => (
             <AgendaCard
               key={agenda.id}
@@ -72,20 +78,26 @@ export function AgendaListView() {
         </div>
       )}
 
-      <AlertDialog open={confirmingId !== null} onOpenChange={(open) => !open && setConfirmingId(null)}>
+      <AlertDialog
+        open={confirmingId !== null}
+        onOpenChange={(open) => !open && setConfirmingId(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Hapus agenda ini?</AlertDialogTitle>
             <AlertDialogDescription>
-              Tindakan ini tidak bisa dibatalkan. Rundown dan banner yang terkait juga ikut terhapus.
+              Tindakan ini tidak bisa dibatalkan. Rundown dan banner yang
+              terkait juga ikut terhapus.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Batal</AlertDialogCancel>
-            <AlertDialogAction onClick={handleConfirmDelete}>Hapus</AlertDialogAction>
+            <AlertDialogAction onClick={handleConfirmDelete}>
+              Hapus
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }

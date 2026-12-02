@@ -42,7 +42,7 @@ export const navGroups: NavGroup[] = [
     label: "Informasi",
     items: [
       { title: "Kabar", url: "/dashboard/kabar", icon: NewspaperIcon, permission: "berita:manage" },
-      { title: "Acara", url: "/dashboard/agenda", icon: CalendarDaysIcon, permission: "agenda:manage" },
+      { title: "Agenda", url: "/dashboard/agenda", icon: CalendarDaysIcon, permission: "agenda:manage" },
       { title: "Pendaftaran", url: "/dashboard/pendaftaran", icon: ClipboardListIcon, permission: "pendaftaran:manage" },
     ],
   },

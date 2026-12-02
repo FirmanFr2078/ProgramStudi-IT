@@ -116,7 +116,7 @@ export type AgendaInput = z.infer<typeof agendaInputSchema>
 // VIEW ADMIN
 // ============================================================
 
-export type AgendaAttribution = { id: string; nama: string } | null
+export type AgendaAttribution = { id: string; nama: string; foto: string | null } | null
 
 export type AgendaJadwalAdmin = {
   id: string

@@ -117,6 +117,14 @@ export function useAgendaForm(initial?: AgendaAdmin) {
     setValues((prev) => ({ ...prev, slug: slugify(prev.judul) }))
   }
 
+  function setSlugAuto(auto: boolean) {
+    if (auto) {
+      resetSlugFromTitle()
+    } else {
+      setSlugManuallyEdited(true)
+    }
+  }
+
   function setCoverFile(file: File) {
     if (coverPreview?.startsWith("blob:")) URL.revokeObjectURL(coverPreview)
     pendingUploadRef.current = file
@@ -133,6 +141,16 @@ export function useAgendaForm(initial?: AgendaAdmin) {
 
   function removeParagraf(index: number) {
     setValues((prev) => ({ ...prev, konten: prev.konten.filter((_, i) => i !== index) }))
+  }
+
+  function moveParagraf(index: number, direction: -1 | 1) {
+    setValues((prev) => {
+      const target = index + direction
+      if (target < 0 || target >= prev.konten.length) return prev
+      const konten = [...prev.konten]
+      ;[konten[index], konten[target]] = [konten[target], konten[index]]
+      return { ...prev, konten }
+    })
   }
 
   function addJadwal() {
@@ -248,11 +266,14 @@ export function useAgendaForm(initial?: AgendaAdmin) {
     values,
     setField,
     resetSlugFromTitle,
+    isSlugAuto: !slugManuallyEdited,
+    setSlugAuto,
     coverPreview,
     setCoverFile,
     setParagraf,
     addParagraf,
     removeParagraf,
+    moveParagraf,
     addJadwal,
     updateJadwal,
     removeJadwal,

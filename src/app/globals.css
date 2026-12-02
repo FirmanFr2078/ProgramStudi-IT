@@ -69,26 +69,26 @@ html:has(.theme-dashboard),
 .dash-portal {
   --c-black: #000000;
   --c-white: #ffffff;
-  --c-plum: #070922; /* dasar latar */
-  --c-plum-card: #121429; /* card */
-  --c-plum-pop: #15152c; /* popover / panel */
-  --c-plum-muted: #191b32; /* muted, item aktif */
-  --c-lilac: #7965ee; /* aksen utama (tombol) */
-  --c-pearl: #f4f3ff;
-  --c-ink: #070922;
-  --c-lime: #b6a6fd; /* aksen terang: cincin fokus, glow */
-  --c-orange: #ff5470;
-  --c-violet: #7b57ef;
-  --c-violet-alt: #c6b6fd;
-  --c-mist: #ecedff; /* teks utama */
+  --c-plum: #05080f; /* dasar latar -- nyaris hitam, semburat biru */
+  --c-plum-card: #0b1420; /* card */
+  --c-plum-pop: #0f1a2a; /* popover / panel */
+  --c-plum-muted: #101c2c; /* muted, item aktif */
+  --c-lilac: #38e1ff; /* aksen utama (tombol) -- cyan terang */
+  --c-pearl: #eaf6ff;
+  --c-ink: #05080f;
+  --c-lime: #7fe7ff; /* aksen terang: cincin fokus, glow */
+  --c-orange: #ff3b5c;
+  --c-violet: #3b82f6;
+  --c-violet-alt: #60a5fa;
+  --c-mist: #e7f1fb; /* teks utama */
 
   /* khusus kerangka dashboard (disampel dari template) */
-  --shell-glow: #4a3d68;
-  --shell-sidebar: #0e0e26;
-  --shell-item: #191b32;
-  --shell-user: #202135;
-  --shell-line: #1f213a;
-  --shell-muted: #8a87a8;
+  --shell-glow: #0f3449;
+  --shell-sidebar: #050a14;
+  --shell-item: #0f1b2b;
+  --shell-user: #122032;
+  --shell-line: #13202e;
+  --shell-muted: #7b93a8;
 
   --background: var(--c-plum);
   --foreground: var(--c-mist);
@@ -97,7 +97,7 @@ html:has(.theme-dashboard),
   --popover: var(--c-plum-pop);
   --popover-foreground: var(--c-mist);
   --primary: var(--c-lilac);
-  --primary-foreground: var(--c-white);
+  --primary-foreground: var(--c-ink);
   --secondary: var(--c-plum-muted);
   --secondary-foreground: var(--c-mist);
   --muted: var(--c-plum-muted);
@@ -125,10 +125,10 @@ html:has(.theme-dashboard),
   --sidebar-ring: var(--c-lime);
 
   --primary-hover: color-mix(in oklab, var(--c-lilac) 75%, var(--c-white));
-  --text-accent: #b9a8ff;
+  --text-accent: #9fe8ff;
 
-  --glow-fill: rgb(52, 40, 110);
-  --glow-fill-hover: rgb(72, 56, 148);
+  --glow-fill: rgb(8, 24, 38);
+  --glow-fill-hover: rgb(14, 36, 54);
   --glow-text: var(--c-pearl);
 }
 
@@ -421,17 +421,17 @@ html:has(.dash-bg) {
 }
 
 .dash-bg [data-slot="card"] {
-  background: linear-gradient(180deg, #1a1c33 0%, #0e0e26 100%);
+  background: linear-gradient(180deg, #0d1b2a 0%, #050a12 100%);
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.04),
-    inset 0 1px 0 rgb(255 255 255 / 0.07);
+    0 0 0 1px rgb(56 225 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 .theme-dashboard .glow,
 .theme-dashboard .glow:hover {
   background:
-    linear-gradient(90deg, #5654e5, #7a55f0 50%, #5853f5) padding-box,
-    linear-gradient(90deg, #5654e5, #7a55f0 50%, #5853f5) border-box;
+    linear-gradient(90deg, #0ea5c9, #22d3ee 50%, #38bdf8) padding-box,
+    linear-gradient(90deg, #0ea5c9, #22d3ee 50%, #38bdf8) border-box;
   animation: none;
 }
 .theme-dashboard .glow:hover {
@@ -446,4 +446,13 @@ html:has(.theme-dashboard),
   --font-display: var(--font-dash-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   font-family: var(--font-dash-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Matikan garis merah "koreksi ejaan" bawaan Chrome/Edge di semua input & textarea */
+input::-webkit-spelling-error,
+textarea::-webkit-spelling-error,
+input::-webkit-grammar-error,
+textarea::-webkit-grammar-error {
+  text-decoration: none !important;
+  background: transparent !important;
 }

@@ -59,7 +59,12 @@ export function MitraListView() {
             onValueChange={(v) => setKategoriId(v ?? SEMUA)}
           >
             <SelectTrigger className="w-48">
-              <SelectValue />
+              <SelectValue
+                items={[
+                  { value: SEMUA, label: "Semua kategori" },
+                  ...kategoriList.map((k) => ({ value: k.id, label: k.nama })),
+                ]}
+              />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={SEMUA}>Semua kategori</SelectItem>
