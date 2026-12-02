@@ -341,13 +341,16 @@ web-prodi
 │  │  │  │  │  └─ [id]
 │  │  │  │  │     └─ edit
 │  │  │  │  │        └─ page.tsx
-│  │  │  │  └─ naskah
-│  │  │  │     ├─ page.tsx
-│  │  │  │     ├─ tambah
-│  │  │  │     │  └─ page.tsx
-│  │  │  │     └─ [id]
-│  │  │  │        └─ edit
-│  │  │  │           └─ page.tsx
+│  │  │  │  ├─ naskah
+│  │  │  │  │  ├─ page.tsx
+│  │  │  │  │  ├─ tambah
+│  │  │  │  │  │  └─ page.tsx
+│  │  │  │  │  └─ [id]
+│  │  │  │  │     └─ edit
+│  │  │  │  │        └─ page.tsx
+│  │  │  │  ├─ page.tsx
+│  │  │  │  └─ referensi
+│  │  │  │     └─ page.tsx
 │  │  │  ├─ layout.tsx
 │  │  │  ├─ page.tsx
 │  │  │  ├─ pengguna
@@ -397,9 +400,13 @@ web-prodi
 │  │  │  │  │  └─ mitra-list-view.tsx
 │  │  │  │  ├─ naskah
 │  │  │  │  │  ├─ bentuk-checklist.tsx
+│  │  │  │  │  ├─ kode-unduh-panel.tsx
 │  │  │  │  │  ├─ naskah-card.tsx
 │  │  │  │  │  ├─ naskah-form.tsx
 │  │  │  │  │  └─ naskah-list-view.tsx
+│  │  │  │  ├─ referensi
+│  │  │  │  │  ├─ bentuk-manager.tsx
+│  │  │  │  │  └─ kategori-mitra-manager.tsx
 │  │  │  │  └─ shared
 │  │  │  │     └─ berkas-panel.tsx
 │  │  │  ├─ nav-main.tsx
