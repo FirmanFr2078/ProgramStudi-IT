@@ -390,20 +390,25 @@ web-prodi
 │  │  │  │  ├─ kabar-form.tsx
 │  │  │  │  └─ kabar-list-view.tsx
 │  │  │  ├─ kerja-sama
+│  │  │  │  ├─ back-to-overview.tsx
 │  │  │  │  ├─ kegiatan
 │  │  │  │  │  ├─ kegiatan-card.tsx
 │  │  │  │  │  ├─ kegiatan-form.tsx
 │  │  │  │  │  └─ kegiatan-list-view.tsx
+│  │  │  │  ├─ kode
+│  │  │  │  │  └─ kode-unduh-table.tsx
 │  │  │  │  ├─ mitra
 │  │  │  │  │  ├─ mitra-card.tsx
 │  │  │  │  │  ├─ mitra-form.tsx
 │  │  │  │  │  └─ mitra-list-view.tsx
 │  │  │  │  ├─ naskah
 │  │  │  │  │  ├─ bentuk-checklist.tsx
+│  │  │  │  │  ├─ generate-kode-dialog.tsx
 │  │  │  │  │  ├─ kode-unduh-panel.tsx
 │  │  │  │  │  ├─ naskah-card.tsx
 │  │  │  │  │  ├─ naskah-form.tsx
 │  │  │  │  │  └─ naskah-list-view.tsx
+│  │  │  │  ├─ overview-tabs.tsx
 │  │  │  │  ├─ referensi
 │  │  │  │  │  ├─ bentuk-manager.tsx
 │  │  │  │  │  └─ kategori-mitra-manager.tsx
@@ -636,7 +641,8 @@ web-prodi
 │  │  │  │  ├─ use-naskah-form.ts
 │  │  │  │  ├─ use-naskah-list.ts
 │  │  │  │  ├─ use-naskah-opsi.ts
-│  │  │  │  └─ use-referensi.ts
+│  │  │  │  ├─ use-referensi.ts
+│  │  │  │  └─ use-semua-kode-unduh.ts
 │  │  │  ├─ pengguna
 │  │  │  │  ├─ use-pengguna-form.ts
 │  │  │  │  └─ use-pengguna-list.ts

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { CalendarIcon, PencilIcon, Trash2Icon, UsersIcon } from "lucide-react";
 
+import { GenerateKodeDialog } from "./generate-kode-dialog";
+
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { MasaBerlaku, NaskahAdmin } from "@/types";
@@ -72,6 +74,9 @@ export function NaskahCard({ naskah, onDelete, isDeleting }: NaskahCardProps) {
           <span className="truncate">{naskah.jumlahKegiatan} kegiatan</span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
+          {naskah.bisaDiunduh && (
+            <GenerateKodeDialog naskahId={naskah.id} naskahJudul={naskah.judul} />
+          )}
           <Link
             href={`/dashboard/kerja-sama/naskah/${naskah.id}/edit`}
             className={buttonVariants({ variant: "ghost", size: "icon-xs" })}

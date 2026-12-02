@@ -7,7 +7,6 @@ import { getNaskahByIdAdmin } from "@/database/kerja-sama";
 import { parseBigIntId, InvalidIdError } from "@/lib/ids";
 import { NaskahForm } from "@/components/dashboard/kerja-sama/naskah/naskah-form";
 import { BerkasPanel } from "@/components/dashboard/kerja-sama/shared/berkas-panel";
-import { KodeUnduhPanel } from "@/components/dashboard/kerja-sama/naskah/kode-unduh-panel";
 
 export const metadata: Metadata = { title: "Edit Naskah" };
 
@@ -43,7 +42,6 @@ export default async function EditNaskahPage({
         target={{ induk: "naskah", id: naskah.id }}
         initial={naskah.berkas}
       />
-      {naskah.bisaDiunduh && <KodeUnduhPanel naskahId={naskah.id} />}
 
       <div className="flex justify-end">
         <Link

@@ -1,0 +1,111 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { hitungStatusKode } from "@/lib/kerja-sama-kode";
+import type { KodeUnduhAdmin, NaskahAdmin } from "@/types";
+
+import { KERJA_SAMA_API, kerjaSamaFetch } from "./api";
+
+export type KodeUnduhGabungan = KodeUnduhAdmin & {
+  naskahId: string;
+  naskahJudul: string;
+  mitraNama: string;
+};
+
+const POLLING_MS = 15_000;
+
+/**
+ * Menggabungkan riwayat kode unduh dari SEMUA naskah yang bisa diunduh jadi satu daftar.
+ * Backend belum punya endpoint gabungan, jadi ini memanggil endpoint per-naskah lalu
+ * digabung di browser -- cukup untuk skala satu prodi.
+ */
+export function useSemuaKodeUnduh(naskahList: NaskahAdmin[]) {
+  const naskahBisaDiunduh = useMemo(() => naskahList.filter((n) => n.bisaDiunduh), [naskahList]);
+  const kunciNaskah = naskahBisaDiunduh.map((n) => n.id).join(",");
+
+  const [data, setData] = useState<KodeUnduhGabungan[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [sekarang, setSekarang] = useState(() => Date.now());
+
+  const muat = useCallback(
+    async (diam: boolean) => {
+      if (!diam) setIsLoading(true);
+      const hasil = await Promise.all(
+        naskahBisaDiunduh.map(async (naskah) => {
+          const result = await kerjaSamaFetch<KodeUnduhAdmin[]>(
+            `${KERJA_SAMA_API}/naskah/${naskah.id}/kode`,
+          );
+          if (!result.ok) return [] as KodeUnduhGabungan[];
+          return result.data.map((kode) => ({
+            ...kode,
+            naskahId: naskah.id,
+            naskahJudul: naskah.judul,
+            mitraNama: naskah.mitraNama,
+          }));
+        }),
+      );
+      setData(hasil.flat());
+      if (!diam) {
+        setErrorMessage(null);
+        setIsLoading(false);
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [kunciNaskah],
+  );
+
+  useEffect(() => {
+    muat(false);
+  }, [muat]);
+
+  const items = useMemo(
+    () =>
+      data
+        .map((kode) => {
+          const hitung = hitungStatusKode(
+            {
+              dipakaiPertamaPada: kode.dipakaiPertamaPada ? new Date(kode.dipakaiPertamaPada) : null,
+              dicabutPada: kode.dicabutPada ? new Date(kode.dicabutPada) : null,
+            },
+            new Date(sekarang),
+          );
+          return { ...kode, status: hitung.status, sisaDetik: hitung.sisaDetik };
+        })
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [data, sekarang],
+  );
+
+  const adaMasaUnduh = items.some((k) => k.status === "Dalam Masa Unduh");
+  const adaKodeBerjalan = items.some((k) => k.status === "Aktif" || k.status === "Dalam Masa Unduh");
+
+  useEffect(() => {
+    if (!adaMasaUnduh) return;
+    const timer = setInterval(() => setSekarang(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [adaMasaUnduh]);
+
+  useEffect(() => {
+    if (!adaKodeBerjalan) return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") muat(true);
+    }, POLLING_MS);
+    return () => clearInterval(timer);
+  }, [adaKodeBerjalan, muat]);
+
+  async function cabut(id: string) {
+    setErrorMessage(null);
+    const result = await kerjaSamaFetch<KodeUnduhAdmin>(`${KERJA_SAMA_API}/kode/${id}/cabut`, {
+      method: "POST",
+    });
+    if (!result.ok) {
+      setErrorMessage(result.message);
+      return false;
+    }
+    setData((prev) => prev.map((item) => (item.id === id ? { ...item, ...result.data } : item)));
+    return true;
+  }
+
+  return { items, isLoading, errorMessage, cabut, refresh: () => muat(false) };
+}
