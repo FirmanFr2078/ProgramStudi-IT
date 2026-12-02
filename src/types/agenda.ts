@@ -15,8 +15,17 @@ import {
 // KONSTANTA & LABEL
 // ============================================================
 
-export const KATEGORI_AGENDA = ["Seminar", "Workshop", "Lomba", "Kuliah Umum", "Lainnya"] as const
+export const KATEGORI_AGENDA = ["Seminar", "Workshop", "Lomba", "KuliahUmum", "Lainnya"] as const
 export type KategoriAgenda = (typeof KATEGORI_AGENDA)[number]
+
+/** Label tampilan -- enum Prisma pakai @map("Kuliah Umum") cuma di level DB, value TS/form tetap "KuliahUmum". */
+export const KATEGORI_AGENDA_LABEL: Record<KategoriAgenda, string> = {
+  Seminar: "Seminar",
+  Workshop: "Workshop",
+  Lomba: "Lomba",
+  KuliahUmum: "Kuliah Umum",
+  Lainnya: "Lainnya",
+}
 
 /** Status agenda pakai ulang enum StatusKegiatan (lihat kerja-sama.ts) -- jangan duplikasi. */
 export const STATUS_AGENDA = STATUS_KEGIATAN

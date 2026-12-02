@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { getInitials } from "@/lib/initials"
-import type { AgendaAdmin, StatusAgenda } from "@/types"
+import { KATEGORI_AGENDA_LABEL, type AgendaAdmin, type StatusAgenda } from "@/types"
 
 type AgendaCardProps = {
   agenda: AgendaAdmin
@@ -99,7 +99,7 @@ export function AgendaCard({ agenda, isDeleting, onRequestDelete }: AgendaCardPr
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="outline">{agenda.kategori}</Badge>
+                <Badge variant="outline">{KATEGORI_AGENDA_LABEL[agenda.kategori]}</Badge>
                 <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
                 {!agenda.tampilPublik && <Badge variant="secondary">Draft</Badge>}
                 {agenda.unggulan && <Badge variant="default">Unggulan</Badge>}

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { useAgendaForm } from "@/hooks/dashboard/agenda/use-agenda-form"
-import { KATEGORI_AGENDA, STATUS_AGENDA, type AgendaAdmin } from "@/types"
+import { KATEGORI_AGENDA, KATEGORI_AGENDA_LABEL, STATUS_AGENDA, type AgendaAdmin } from "@/types"
 
 function FieldError({ messages }: { messages?: string[] }) {
   if (!messages?.length) return null
@@ -89,7 +89,7 @@ export function AgendaForm({ initial }: { initial?: AgendaAdmin }) {
                 <SelectContent>
                   {KATEGORI_AGENDA.map((k) => (
                     <SelectItem key={k} value={k}>
-                      {k}
+                      {KATEGORI_AGENDA_LABEL[k]}
                     </SelectItem>
                   ))}
                 </SelectContent>
