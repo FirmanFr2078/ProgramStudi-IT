@@ -7,6 +7,8 @@ import { getDokumenKalender, getTanggalPenting } from "@/data/kalender"
 
 export const metadata: Metadata = {
   title: "Kalender Akademik",
+  description:
+    "Tanggal penting semester berjalan dan unduhan SK kalender akademik Program Studi Teknik Informatika Universitas Islam Balitar.",
 }
 
 export default async function KalenderPage() {
@@ -18,17 +20,11 @@ export default async function KalenderPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Pendidikan"
         title="Kalender Akademik"
         description="Tanggal penting semester berjalan, dan unduhan SK resmi untuk tahun-tahun akademik sebelumnya."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Pendidikan" },
-          { label: "Kalender Akademik" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <h2 className="font-heading text-xl font-bold sm:text-2xl">
           Tanggal Penting
         </h2>

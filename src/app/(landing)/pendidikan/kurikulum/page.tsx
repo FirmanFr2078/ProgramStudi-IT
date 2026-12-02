@@ -8,6 +8,8 @@ import { getDokumenKurikulum, getMataKuliah } from "@/data/kurikulum"
 
 export const metadata: Metadata = {
   title: "Kurikulum",
+  description:
+    "Struktur mata kuliah per semester dan bidang minat Program Studi Teknik Informatika Universitas Islam Balitar.",
 }
 
 export default async function KurikulumPage() {
@@ -19,17 +21,11 @@ export default async function KurikulumPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Pendidikan"
         title="Kurikulum"
         description="Struktur mata kuliah per semester dan empat bidang minat yang bisa kamu dalami."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Pendidikan" },
-          { label: "Kurikulum" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <h2 className="font-heading text-xl font-bold sm:text-2xl">
           Bidang Minat
         </h2>

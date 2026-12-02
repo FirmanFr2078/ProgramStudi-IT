@@ -14,6 +14,8 @@ import { getKerjaSama } from "@/data/kerja-sama"
 
 export const metadata: Metadata = {
   title: "MBKM",
+  description:
+    "Merdeka Belajar Kampus Merdeka di Program Studi Teknik Informatika Universitas Islam Balitar: bentuk kegiatan, mitra, dan alur pendaftaran.",
 }
 
 export default async function MbkmPage() {
@@ -35,17 +37,11 @@ export default async function MbkmPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Pendidikan"
         title="MBKM"
         description="Merdeka Belajar Kampus Merdeka: kesempatan belajar di luar kampus yang bisa dikonversi menjadi SKS."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Pendidikan" },
-          { label: "MBKM" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
           MBKM memberi mahasiswa hak belajar maksimal tiga semester di luar
           program studi, baik di kampus lain, dunia industri, maupun

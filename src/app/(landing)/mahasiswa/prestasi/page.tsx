@@ -16,17 +16,11 @@ export default async function PrestasiPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Mahasiswa"
         title="Prestasi"
         description="Capaian mahasiswa Program Studi Teknik Informatika di ajang kompetisi, hibah, dan kegiatan tingkat kampus hingga internasional."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Mahasiswa" },
-          { label: "Prestasi" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <PrestasiList data={data} />
       </section>
     </>

@@ -16,17 +16,11 @@ export default async function GedungPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Fasilitas"
         title="Gedung"
-        description="Ruang praktikum yang menunjang pembelajaran berbasis proyek dan riset mahasiswa."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Fasilitas" },
-          { label: "Gedung" },
-        ]}
+        description="Gedung tempat ruang kelas, laboratorium, dan sarana administrasi prodi berada."
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <FasilitasGrid items={data} />
       </section>
     </>

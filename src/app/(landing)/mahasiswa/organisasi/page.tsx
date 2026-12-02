@@ -16,17 +16,11 @@ export default function OrganisasiMahasiswaPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Mahasiswa"
         title="Organisasi Mahasiswa"
         description="Wadah kemahasiswaan tingkat program studi, dikelola langsung oleh mahasiswa Teknik Informatika."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Mahasiswa" },
-          { label: "Organisasi Mahasiswa" },
-        ]}
       />
 
-      <section className="mx-auto max-w-3xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-3xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <Reveal className="flex flex-col items-center gap-5 rounded-xl border border-black/10 bg-card p-8 text-center sm:p-10 dark:border-white/12">
           <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <UsersIcon className="size-8" aria-hidden="true" />

@@ -14,21 +14,15 @@ export const metadata: Metadata = {
 
 type Props = { searchParams: Promise<{ kategori?: string }> }
 
-export default function kabarPage({ searchParams }: Props) {
+export default function KabarPage({ searchParams }: Props) {
   return (
     <>
-       <PageHeader
-        eyebrow="Informasi"
+      <PageHeader
         title="Kabar"
         description="Kabar terbaru, pengumuman resmi, dan kegiatan Program Studi Teknik Informatika."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Informasi" },
-          { label: "Kabar" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <Suspense fallback={<KabarListSkeleton />}>
           <KabarListContainer searchParams={searchParams} />
         </Suspense>

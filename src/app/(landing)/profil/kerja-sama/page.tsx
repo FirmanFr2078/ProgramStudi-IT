@@ -16,17 +16,11 @@ export default async function KerjaSamaPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Profil"
         title="Kerja Sama"
         description="Program studi menjalin kerja sama lintas sektor, dari dunia usaha, perguruan tinggi, pemerintah, organisasi profesi, hingga media, untuk memperkaya pengalaman belajar mahasiswa."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Profil" },
-          { label: "Kerja Sama" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <KerjaSamaList data={mitra} />
       </section>
     </>

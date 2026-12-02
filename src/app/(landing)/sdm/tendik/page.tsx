@@ -17,17 +17,11 @@ export default async function TendikPage() {
   return (
     <>
       <PageHeader
-        eyebrow="SDM"
         title="Tenaga Kependidikan"
         description="Tim yang melayani kebutuhan administrasi, laboratorium, dan perpustakaan program studi. Pilih salah satu kartu untuk melihat layanan dan lokasi ruangnya."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "SDM" },
-          { label: "Tenaga Kependidikan" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((tendik, i) => (
             <Reveal

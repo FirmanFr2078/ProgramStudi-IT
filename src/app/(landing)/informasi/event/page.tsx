@@ -18,17 +18,11 @@ export default function EventPage({ searchParams }: Props) {
   return (
     <>
       <PageHeader
-        eyebrow="Informasi"
         title="Event Prodi"
         description="Seminar, workshop, lomba, dan kuliah umum dari Program Studi Teknik Informatika."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Informasi" },
-          { label: "Event Prodi" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <Suspense fallback={<EventListSkeleton />}>
           <EventListContainer searchParams={searchParams} />
         </Suspense>

@@ -24,17 +24,11 @@ export default async function PendaftaranPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Informasi"
         title="Info Pendaftaran"
         description="Tiga jalur masuk, satu tujuan: bergabung dengan Program Studi Teknik Informatika."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Informasi" },
-          { label: "Info Pendaftaran" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <h2 className="font-heading text-xl font-bold sm:text-2xl">
           Jalur Pendaftaran
         </h2>

@@ -15,7 +15,7 @@ export function Sambutan({ data }: { data: SambutanType }) {
   const belumAdaIsi = data.isi.length === 0
 
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+    <section className="mx-auto max-w-4xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
       <Reveal className="float-left mr-5 mb-3 flex w-28 flex-col items-center text-center sm:mr-8 sm:w-36">
         <Avatar className="size-16 sm:size-20">
           {data.foto && (

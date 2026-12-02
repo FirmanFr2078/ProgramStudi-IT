@@ -5,7 +5,7 @@ import type { StrukturOrganisasi } from "@/lan-types"
 
 export function OrgChart({ data }: { data: StrukturOrganisasi }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+    <section className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14 md:pb-16">
       <Reveal>
         <SectionHeading
           title="Pengelola program studi"

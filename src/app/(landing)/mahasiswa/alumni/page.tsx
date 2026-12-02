@@ -17,17 +17,11 @@ export default async function AlumniPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Mahasiswa"
         title="Alumni"
         description="Jejak karier alumni Program Studi Teknik Informatika dari berbagai angkatan."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Mahasiswa" },
-          { label: "Alumni" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 md:pb-14">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14">
         <AlumniSummary data={data} />
       </section>
 

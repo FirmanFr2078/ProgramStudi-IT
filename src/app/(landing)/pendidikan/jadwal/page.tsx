@@ -6,6 +6,8 @@ import { getJadwal } from "@/data/jadwal"
 
 export const metadata: Metadata = {
   title: "Jadwal Kuliah",
+  description:
+    "Jadwal perkuliahan Program Studi Teknik Informatika Universitas Islam Balitar per hari, semester ganjil 2026/2027.",
 }
 
 export default async function JadwalPage() {
@@ -14,17 +16,11 @@ export default async function JadwalPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Pendidikan"
         title="Jadwal Kuliah"
         description="Semester Ganjil 2026/2027 · Program Studi Teknik Informatika"
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Pendidikan" },
-          { label: "Jadwal Kuliah" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <div className="max-w-3xl">
           <DaySchedule items={jadwal} />
         </div>

@@ -18,14 +18,8 @@ export default async function StrukturOrganisasiPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Profil"
         title="Struktur Organisasi"
         description="Susunan pengelola Program Studi Teknik Informatika beserta tugas pokok dan fungsinya masing-masing."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Profil" },
-          { label: "Struktur Organisasi" },
-        ]}
       />
 
       <OrgChart data={data} />

@@ -24,17 +24,11 @@ export default async function DosenPage() {
   return (
     <>
       <PageHeader
-        eyebrow="SDM"
         title="Dosen"
         description="Tenaga pendidik Program Studi Teknik Informatika. Pilih salah satu kartu untuk melihat profil lengkapnya."
-        breadcrumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "SDM" },
-          { label: "Dosen" },
-        ]}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 md:pb-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {sorted.map((dosen, i) => (
             <Reveal

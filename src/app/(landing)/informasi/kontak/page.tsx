@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react"
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 
 import { siteConfig } from "@/config/site"
+import { PageHeader } from "@/components/landing/page-header"
 import { Reveal } from "@/components/landing/reveal"
 import { ContactForm } from "@/components/landing/informasi/contact-form"
 
@@ -64,22 +65,12 @@ function ContactCard({ icon: Icon, label, value, href }: ContactItem) {
 export default function KontakPage() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pt-10 pb-4 sm:px-6">
-        <Reveal>
-          <p className="text-sm font-medium text-primary">
-            Kontak
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-            Hubungi Kami
-          </h1>
-          <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
-            Ada pertanyaan seputar perkuliahan, pendaftaran, atau kerja sama?
-            Tim kami siap membantu.
-          </p>
-        </Reveal>
-      </section>
+      <PageHeader
+        title="Hubungi Kami"
+        description="Ada pertanyaan seputar perkuliahan, pendaftaran, atau kerja sama? Tim kami siap membantu."
+      />
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-5">
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:pb-14 lg:grid-cols-5">
         <Reveal delay={100} className="flex flex-col gap-4 lg:col-span-2">
           {contactItems.map((item) => (
             <ContactCard key={item.label} {...item} />

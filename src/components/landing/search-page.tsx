@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { SearchIcon } from "lucide-react"
 
+import { PageHeader } from "@/components/landing/page-header"
 import type { Kabar } from "@/lan-types"
 
 export function SearchPage({ kabar }: { kabar: Kabar[] }) {
@@ -17,11 +18,14 @@ export function SearchPage({ kabar }: { kabar: Kabar[] }) {
   }, [kabar, query])
 
   return (
-    <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-24">
-      <p className="text-sm font-medium text-muted-foreground">Pencarian</p>
-      <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">Temukan informasi.</h1>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Cari kabar dan pengumuman yang tersedia di situs Program Studi Teknik Informatika.</p>
-      <label className="mt-8 flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
+    <>
+      <PageHeader
+        title="Temukan Informasi"
+        description="Cari kabar dan pengumuman yang tersedia di situs Program Studi Teknik Informatika."
+      />
+
+      <section className="mx-auto max-w-4xl px-4 pt-10 pb-16 sm:px-6 sm:pt-14 md:pb-24">
+      <label className="flex min-h-12 items-center gap-3 rounded-lg border border-border bg-card px-4 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
         <SearchIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span className="sr-only">Kata kunci pencarian</span>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari kabar atau pengumuman" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
@@ -37,6 +41,7 @@ export function SearchPage({ kabar }: { kabar: Kabar[] }) {
         ))}
         {!query.trim() && <p className="px-4 py-10 text-sm text-muted-foreground">Masukkan kata kunci untuk memulai pencarian.</p>}
       </div>
-    </section>
+      </section>
+    </>
   )
 }
