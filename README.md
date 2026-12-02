@@ -362,6 +362,8 @@ web-prodi
 │  │  │  │     └─ page.tsx
 │  │  │  ├─ layout.tsx
 │  │  │  ├─ page.tsx
+│  │  │  ├─ pendaftaran
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ profil
@@ -425,6 +427,13 @@ web-prodi
 │  │  │  │     └─ berkas-panel.tsx
 │  │  │  ├─ nav-main.tsx
 │  │  │  ├─ nav-user.tsx
+│  │  │  ├─ pendaftaran
+│  │  │  │  ├─ jalur-card.tsx
+│  │  │  │  ├─ jalur-form-dialog.tsx
+│  │  │  │  ├─ jalur-section.tsx
+│  │  │  │  ├─ langkah-card.tsx
+│  │  │  │  ├─ langkah-form-dialog.tsx
+│  │  │  │  └─ langkah-section.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  ├─ pengguna-form-dialog.tsx
 │  │  │  │  ├─ pengguna-table.tsx

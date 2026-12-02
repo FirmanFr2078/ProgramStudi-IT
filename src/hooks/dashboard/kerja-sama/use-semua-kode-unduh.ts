@@ -24,29 +24,31 @@ export function useSemuaKodeUnduh(naskahList: NaskahAdmin[]) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sekarang, setSekarang] = useState(() => Date.now());
 
-  // Sama polanya kayak use-kode-unduh.ts: muatInti TIDAK setState secara sinkron
-  // (semua lewat await), jadi aman dipanggil langsung dari efek mount.
+  // Sama polanya kayak use-kode-unduh.ts: setState ada di dalam closure .then()
+  // (bukan async/await), jadi aman dipanggil langsung dari efek mount.
   const muatInti = useCallback(
-    async (diam: boolean) => {
-      const hasil = await Promise.all(
-        naskahBisaDiunduh.map(async (naskah) => {
-          const result = await kerjaSamaFetch<KodeUnduhAdmin[]>(
-            `${KERJA_SAMA_API}/naskah/${naskah.id}/kode`,
-          );
-          if (!result.ok) return [] as KodeUnduhGabungan[];
-          return result.data.map((kode) => ({
-            ...kode,
-            naskahId: naskah.id,
-            naskahJudul: naskah.judul,
-            mitraNama: naskah.mitraNama,
-          }));
-        }),
-      );
-      setData(hasil.flat());
-      if (!diam) {
-        setErrorMessage(null);
-        setIsLoading(false);
-      }
+    (diam: boolean) => {
+      return Promise.all(
+        naskahBisaDiunduh.map((naskah) =>
+          kerjaSamaFetch<KodeUnduhAdmin[]>(`${KERJA_SAMA_API}/naskah/${naskah.id}/kode`).then(
+            (result) => {
+              if (!result.ok) return [] as KodeUnduhGabungan[];
+              return result.data.map((kode) => ({
+                ...kode,
+                naskahId: naskah.id,
+                naskahJudul: naskah.judul,
+                mitraNama: naskah.mitraNama,
+              }));
+            },
+          ),
+        ),
+      ).then((hasil) => {
+        setData(hasil.flat());
+        if (!diam) {
+          setErrorMessage(null);
+          setIsLoading(false);
+        }
+      });
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [kunciNaskah],
