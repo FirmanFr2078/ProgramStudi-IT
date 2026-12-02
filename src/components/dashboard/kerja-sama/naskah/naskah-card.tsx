@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { CalendarIcon, PencilIcon, Trash2Icon, UsersIcon } from "lucide-react";
 
-import { GenerateKodeDialog } from "./generate-kode-dialog";
-
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { MasaBerlaku, NaskahAdmin } from "@/types";
+
+import { BerkasKodeButton } from "./berkas-kode-dialog";
 
 const MASA_VARIANT: Record<
   MasaBerlaku,
@@ -69,14 +69,13 @@ export function NaskahCard({ naskah, onDelete, isDeleting }: NaskahCardProps) {
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-          <UsersIcon className="size-3.5 shrink-0" />
-          <span className="truncate">{naskah.jumlahKegiatan} kegiatan</span>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1" title="Jumlah kegiatan">
+            <UsersIcon className="size-3.5" /> {naskah.jumlahKegiatan}
+          </span>
+          <BerkasKodeButton naskah={naskah} />
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          {naskah.bisaDiunduh && (
-            <GenerateKodeDialog naskahId={naskah.id} naskahJudul={naskah.judul} />
-          )}
           <Link
             href={`/dashboard/kerja-sama/naskah/${naskah.id}/edit`}
             className={buttonVariants({ variant: "ghost", size: "icon-xs" })}

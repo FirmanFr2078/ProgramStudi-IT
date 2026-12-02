@@ -64,7 +64,7 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
 
   // Peringatan lembut: mitra ini sudah punya naskah jenis yang sama & masih berlaku.
   // Hanya untuk naskah BARU (bukan edit) -- tidak diblokir, karena ada skenario sah
-  // (mis. satu MoU dengan beberapa PKS turunan).
+  // (mis. satu MoU dengan beberapa PKS turunan, atau naskah pengganti via Perpanjangan Dari).
   const naskahBentrok = !isEditing
     ? naskahOpsi.find(
         (opsi) =>
@@ -97,6 +97,23 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
 
       <section className="space-y-4 rounded-2xl border bg-card p-5">
         <h2 className="font-heading text-sm font-semibold">Identitas Naskah</h2>
+
+        {!isEditing && (
+          <div className="rounded-lg border border-dashed p-3 text-xs text-muted-foreground">
+            <p className="font-medium text-foreground">
+              Satu naskah = satu dokumen sah dengan tanggal dan nomornya sendiri -- bukan sekadar
+              file.
+            </p>
+            <p className="mt-1">
+              Jenjangnya: LoI (penjajakan) → MoU (nota kesepahaman, payung umum) → PKS (perjanjian
+              teknis) → IA (pelaksanaan). Satu mitra wajar punya beberapa naskah sekaligus, misalnya
+              satu MoU dengan beberapa PKS turunan, atau naskah baru untuk memperpanjang naskah lama
+              yang mau habis masa berlakunya (pakai field &quot;Perpanjangan Dari&quot; di bawah).
+              Kalau cuma mau menambah FILE ke naskah yang sudah ada, batalkan ini dan buka naskah
+              lama di halaman Naskah, lalu unggah di bagian Berkas-nya.
+            </p>
+          </div>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField label="Mitra" htmlFor="mitraId" required error={fieldErrors.mitraId?.[0]}>
@@ -163,7 +180,13 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
               htmlFor="indukId"
               required={aturanInduk.required}
               error={fieldErrors.indukId?.[0]}
-              hint={!values.mitraId ? "Pilih mitra dulu." : undefined}
+              hint={
+                !values.mitraId
+                  ? "Pilih mitra dulu."
+                  : `${JENIS_NASKAH_LABEL[values.jenis]} ada di atas ${aturanInduk.allowed
+                      .map((j) => JENIS_NASKAH_LABEL[j])
+                      .join(" atau ")} -- kalau mitra ini belum punya naskah jenjang itu, biarkan "Tanpa induk".`
+              }
             >
               <Select
                 value={values.indukId || "__kosong"}
@@ -196,7 +219,7 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
           <FormField
             label="Perpanjangan Dari"
             htmlFor="perpanjanganDariId"
-            hint="Opsional. Isi kalau naskah ini memperpanjang naskah lama."
+            hint="Opsional. Isi kalau naskah ini memperpanjang naskah lama yang hampir/sudah habis masa berlakunya."
             error={fieldErrors.perpanjanganDariId?.[0]}
           >
             <Select
@@ -229,9 +252,11 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
 
         {naskahBentrok && (
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
-            Mitra ini sudah punya naskah {JENIS_NASKAH_LABEL[values.jenis]} yang masih berlaku:
-            &quot;{naskahBentrok.judul}&quot;. Tetap bisa dilanjutkan kalau memang disengaja (mis.
-            naskah payung dengan beberapa naskah turunan).
+            <span className="font-semibold">Bukan kesalahan, cuma pengingat:</span> mitra ini
+            sudah punya naskah {JENIS_NASKAH_LABEL[values.jenis]} yang masih berlaku: &quot;
+            {naskahBentrok.judul}&quot;. Kalau ini memang naskah yang beda (bukan cuma file
+            tambahan), lanjutkan saja. Kalau cuma mau menambah file ke naskah yang sudah ada,
+            batalkan ini dan buka naskah lama lewat halaman Naskah.
           </div>
         )}
       </section>
@@ -374,7 +399,7 @@ export function NaskahForm({ initial, perpanjangDari, mitraIdAwal }: NaskahFormP
             Batal
           </Link>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Menyimpan..." : isEditing ? "Simpan Perubahan" : "Tambah Naskah"}
+            {isSubmitting ? "Menyimpan..." : isEditing ? "Simpan Perubahan" : "Lanjut"}
           </Button>
         </div>
       </div>

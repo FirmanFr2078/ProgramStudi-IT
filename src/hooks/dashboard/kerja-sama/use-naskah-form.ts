@@ -259,7 +259,9 @@ export function useNaskahForm({ initial, perpanjangDari, mitraId = "" }: Options
       pendingPreviewRef.current = null
       // Naskah baru langsung dibuka di halaman edit supaya berkas (PDF) bisa diunggah:
       // berkas butuh id naskah, jadi baru bisa ditambahkan setelah naskahnya tersimpan.
-      router.push(isEditing ? KERJA_SAMA_URL.naskah : `${KERJA_SAMA_URL.naskah}/${result.data.id}/edit`)
+      router.push(
+        isEditing ? KERJA_SAMA_URL.naskah : `${KERJA_SAMA_URL.naskah}/${result.data.id}/edit?baru=1`,
+      )
       router.refresh()
     } catch (error) {
       if (uploaded) await deleteUploadedPreview(uploaded.path)

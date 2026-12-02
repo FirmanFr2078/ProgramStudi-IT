@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { DownloadIcon, FileIcon, LinkIcon, StarIcon, Trash2Icon, UploadIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -50,11 +51,22 @@ export function BerkasPanel({ target, initial }: BerkasPanelProps) {
     if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
+  // "Jadikan utama" hanya masuk akal untuk file yang benar-benar diunggah (bukan
+  // tautan) dan jenis "Naskah" pada induk naskah -- kode unduh menyajikan FILE,
+  // bukan me-redirect ke tautan eksternal.
+  const bisaUtama = target.induk === "naskah" && jenis === "Naskah" && mode === "file";
+
   async function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    const ok = await tambahFile({ file, jenis, label, utama });
+    if (!label.trim()) {
+      alert("Isi label dulu, baru pilih filenya.");
+      e.target.value = "";
+      return;
+    }
+    const ok = await tambahFile({ file, jenis, label, utama: bisaUtama ? utama : false });
     if (ok) resetForm();
+    else e.target.value = ""; // supaya file yang sama bisa dipilih ulang kalau gagal
   }
 
   async function handleTautanSubmit() {
@@ -62,8 +74,6 @@ export function BerkasPanel({ target, initial }: BerkasPanelProps) {
     const ok = await tambahTautan({ tautan, jenis, label });
     if (ok) resetForm();
   }
-
-  const bisaUtama = target.induk === "naskah" && jenis === "Naskah" && mode === "file";
 
   return (
     <section className="space-y-4 rounded-2xl border bg-card p-5">
@@ -123,7 +133,7 @@ export function BerkasPanel({ target, initial }: BerkasPanelProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Select value={jenis} onValueChange={(v) => v && setJenis(v as JenisBerkas)}>
             <SelectTrigger className="w-44">
-              <SelectValue />
+              <SelectValue items={jenisOptions.map((item) => ({ value: item, label: item }))} />
             </SelectTrigger>
             <SelectContent>
               {jenisOptions.map((item) => (
@@ -152,29 +162,39 @@ export function BerkasPanel({ target, initial }: BerkasPanelProps) {
           </div>
         </div>
 
-        <Input placeholder="Label berkas" value={label} onChange={(e) => setLabel(e.target.value)} />
+        <div>
+          <Input placeholder="Label berkas" value={label} onChange={(e) => setLabel(e.target.value)} />
+          <p className="mt-1 text-xs text-muted-foreground">
+            Wajib diisi dulu sebelum {mode === "file" ? "mengunggah" : "menyimpan tautan"} -- jadi
+            nama yang tampil di daftar di atas, bukan nama file aslinya.
+          </p>
+        </div>
 
         {bisaUtama && (
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <input
-              type="checkbox"
-              checked={utama}
-              onChange={(e) => setUtama(e.target.checked)}
-              className="size-3.5"
-            />
+            <Checkbox checked={utama} onCheckedChange={(v) => setUtama(v === true)} className="size-3.5" />
             Jadikan berkas utama (yang diunduh lewat kode di landing)
           </label>
         )}
+        {!bisaUtama && target.induk === "naskah" && jenis === "Naskah" && mode === "tautan" && (
+          <p className="text-xs text-muted-foreground">
+            Tautan tidak bisa dijadikan berkas utama -- kode unduh cuma bisa menyajikan file yang
+            diunggah, bukan me-redirect ke tautan eksternal.
+          </p>
+        )}
 
         {mode === "file" ? (
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/pdf,image/jpeg,image/png,image/webp"
-            onChange={handleFileChange}
-            disabled={isSaving || !label.trim()}
-            className="text-xs"
-          />
+          <div className="space-y-1">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/pdf,image/jpeg,image/png,image/webp"
+              onChange={handleFileChange}
+              disabled={isSaving}
+              className="text-xs"
+            />
+            <p className="text-xs text-muted-foreground">Format PDF, JPG, PNG, atau WEBP -- maksimal 4 MB.</p>
+          </div>
         ) : (
           <div className="flex items-center gap-2">
             <Input
@@ -183,13 +203,15 @@ export function BerkasPanel({ target, initial }: BerkasPanelProps) {
               onChange={(e) => setTautan(e.target.value)}
               className="flex-1"
             />
-            <Button type="button" size="sm" disabled={isSaving || !tautan.trim() || !label.trim()} onClick={handleTautanSubmit}>
+            <Button
+              type="button"
+              size="sm"
+              disabled={isSaving || !tautan.trim() || !label.trim()}
+              onClick={handleTautanSubmit}
+            >
               <UploadIcon className="size-3.5" /> Simpan
             </Button>
           </div>
-        )}
-        {!label.trim() && (
-          <p className="text-xs text-muted-foreground">Isi label dulu sebelum mengunggah/menyimpan.</p>
         )}
       </div>
     </section>
