@@ -38,10 +38,7 @@ export default async function EditNaskahPage({
 
       <NaskahForm initial={naskah} />
 
-      <BerkasPanel
-        target={{ induk: "naskah", id: naskah.id }}
-        initial={naskah.berkas}
-      />
+      <BerkasPanel target={{ induk: "naskah", id: naskah.id }} initial={naskah.berkas} />
 
       <div className="flex justify-end">
         <Link
@@ -51,11 +48,6 @@ export default async function EditNaskahPage({
           + Tambah kegiatan untuk naskah ini
         </Link>
       </div>
-
-      <BerkasPanel
-        target={{ induk: "naskah", id: naskah.id }}
-        initial={naskah.berkas}
-      />
     </div>
   );
 }

@@ -15,11 +15,6 @@ export type KodeUnduhGabungan = KodeUnduhAdmin & {
 
 const POLLING_MS = 15_000;
 
-/**
- * Menggabungkan riwayat kode unduh dari SEMUA naskah yang bisa diunduh jadi satu daftar.
- * Backend belum punya endpoint gabungan, jadi ini memanggil endpoint per-naskah lalu
- * digabung di browser -- cukup untuk skala satu prodi.
- */
 export function useSemuaKodeUnduh(naskahList: NaskahAdmin[]) {
   const naskahBisaDiunduh = useMemo(() => naskahList.filter((n) => n.bisaDiunduh), [naskahList]);
   const kunciNaskah = naskahBisaDiunduh.map((n) => n.id).join(",");
@@ -29,9 +24,10 @@ export function useSemuaKodeUnduh(naskahList: NaskahAdmin[]) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sekarang, setSekarang] = useState(() => Date.now());
 
-  const muat = useCallback(
+  // Sama polanya kayak use-kode-unduh.ts: muatInti TIDAK setState secara sinkron
+  // (semua lewat await), jadi aman dipanggil langsung dari efek mount.
+  const muatInti = useCallback(
     async (diam: boolean) => {
-      if (!diam) setIsLoading(true);
       const hasil = await Promise.all(
         naskahBisaDiunduh.map(async (naskah) => {
           const result = await kerjaSamaFetch<KodeUnduhAdmin[]>(
@@ -56,9 +52,17 @@ export function useSemuaKodeUnduh(naskahList: NaskahAdmin[]) {
     [kunciNaskah],
   );
 
+  const muat = useCallback(
+    (diam: boolean) => {
+      if (!diam) setIsLoading(true);
+      return muatInti(diam);
+    },
+    [muatInti],
+  );
+
   useEffect(() => {
-    muat(false);
-  }, [muat]);
+    muatInti(false);
+  }, [muatInti]);
 
   const items = useMemo(
     () =>

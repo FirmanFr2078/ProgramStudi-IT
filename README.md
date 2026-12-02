@@ -286,6 +286,15 @@ web-prodi
 │  │  │     │  │        └─ route.ts
 │  │  │     │  └─ unduh
 │  │  │     │     └─ route.ts
+│  │  │     ├─ pendaftaran
+│  │  │     │  ├─ jalur
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ route.ts
+│  │  │     │  └─ langkah
+│  │  │     │     ├─ route.ts
+│  │  │     │     └─ [id]
+│  │  │     │        └─ route.ts
 │  │  │     ├─ pengguna
 │  │  │     │  ├─ route.ts
 │  │  │     │  └─ [id]
@@ -643,6 +652,11 @@ web-prodi
 │  │  │  │  ├─ use-naskah-opsi.ts
 │  │  │  │  ├─ use-referensi.ts
 │  │  │  │  └─ use-semua-kode-unduh.ts
+│  │  │  ├─ pendaftaran
+│  │  │  │  ├─ use-jalur-form.ts
+│  │  │  │  ├─ use-jalur-list.ts
+│  │  │  │  ├─ use-langkah-form.ts
+│  │  │  │  └─ use-langkah-list.ts
 │  │  │  ├─ pengguna
 │  │  │  │  ├─ use-pengguna-form.ts
 │  │  │  │  └─ use-pengguna-list.ts

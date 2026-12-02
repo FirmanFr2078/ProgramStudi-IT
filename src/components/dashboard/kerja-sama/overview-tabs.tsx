@@ -41,9 +41,10 @@ const LANGKAH = [
     judul: "Unggah berkas naskah",
     isi: (
       <>
-        Buka halaman edit naskah yang sudah tersimpan, unggah PDF naskahnya (jenis "Naskah"), lalu
-        centang <b className="font-semibold text-foreground">jadikan utama</b> kalau itu versi final
-        yang boleh diunduh mitra. Berkas lain (Addendum, laporan, dsb.) bisa menyusul kapan saja.
+        Buka halaman edit naskah yang sudah tersimpan, unggah PDF naskahnya (jenis
+        &quot;Naskah&quot;), lalu centang{" "}
+        <b className="font-semibold text-foreground">jadikan utama</b> kalau itu versi final yang
+        boleh diunduh mitra. Berkas lain (Addendum, laporan, dsb.) bisa menyusul kapan saja.
       </>
     ),
   },
@@ -53,7 +54,7 @@ const LANGKAH = [
       <>
         Begitu ada berkas utama, ikon kunci muncul di kartu naskah pada halaman Naskah -- tidak
         perlu buka form edit. Kode lengkap hanya tampil sekali saat dibuat, jadi salin sebelum
-        ditutup. Riwayat semua kode ada di tab "Kode" di bawah ini.
+        ditutup. Riwayat semua kode ada di tab &quot;Kode&quot; di bawah ini.
       </>
     ),
   },
@@ -109,9 +110,9 @@ export function OverviewTabs({ naskahList }: { naskahList: NaskahAdmin[] }) {
             {LANGKAH.map((langkah, index) => (
               <li key={langkah.judul} className="relative">
                 {index < LANGKAH.length - 1 && (
-                  <span aria-hidden className="absolute top-7 left-[-22px] h-[calc(100%+0.5rem)] w-px bg-border" />
+                  <span aria-hidden className="absolute top-7 -left-5.5 h-[calc(100%+0.5rem)] w-px bg-border" />
                 )}
-                <span className="absolute left-[-36px] flex size-7 items-center justify-center rounded-full bg-lime/15 text-sm font-semibold text-lime">
+                <span className="absolute -left-9 flex size-7 items-center justify-center rounded-full bg-lime/15 text-sm font-semibold text-lime">
                   {index + 1}
                 </span>
                 <p className="font-heading text-sm font-semibold">{langkah.judul}</p>

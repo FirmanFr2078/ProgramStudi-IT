@@ -28,13 +28,7 @@ type ToggleRowProps = {
   description: string;
 };
 
-function ToggleRow({
-  id,
-  checked,
-  onCheckedChange,
-  title,
-  description,
-}: ToggleRowProps) {
+function ToggleRow({ id, checked, onCheckedChange, title, description }: ToggleRowProps) {
   return (
     <label
       htmlFor={id}
@@ -48,9 +42,7 @@ function ToggleRow({
       />
       <span>
         <span className="block text-sm font-medium">{title}</span>
-        <span className="block text-xs text-muted-foreground">
-          {description}
-        </span>
+        <span className="block text-xs text-muted-foreground">{description}</span>
       </span>
     </label>
   );
@@ -62,12 +54,7 @@ type ParagraphListFieldProps = {
   maxItems?: number;
 };
 
-/** Daftar paragraf (deskripsi mitra): tiap item = satu textarea, bisa ditambah/dihapus. */
-function ParagraphListField({
-  value,
-  onChange,
-  maxItems = 10,
-}: ParagraphListFieldProps) {
+function ParagraphListField({ value, onChange, maxItems = 10 }: ParagraphListFieldProps) {
   function updateAt(index: number, text: string) {
     onChange(value.map((item, i) => (i === index ? text : item)));
   }
@@ -91,13 +78,7 @@ function ParagraphListField({
             maxLength={2000}
             className="flex-1"
           />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => removeAt(index)}
-            className="mt-1"
-          >
+          <Button type="button" variant="ghost" size="icon-xs" onClick={() => removeAt(index)} className="mt-1">
             <XIcon />
           </Button>
         </div>
@@ -158,11 +139,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
             <div className="flex size-20 items-center justify-center overflow-hidden rounded-xl bg-muted ring-1 ring-foreground/10">
               {logoPreview ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={logoPreview}
-                  alt="Logo mitra"
-                  className="size-full object-cover"
-                />
+                <img src={logoPreview} alt="Logo mitra" className="size-full object-cover" />
               ) : (
                 <ImageUpIcon className="size-6 text-muted-foreground" />
               )}
@@ -175,21 +152,11 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
               className="hidden"
             />
             <div className="flex gap-1">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-              >
+              <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
                 Pilih
               </Button>
               {logoPreview && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={removeLogo}
-                >
+                <Button type="button" variant="ghost" size="sm" onClick={removeLogo}>
                   Hapus
                 </Button>
               )}
@@ -197,12 +164,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
           </div>
 
           <div className="grid flex-1 gap-4 sm:grid-cols-2">
-            <FormField
-              label="Nama Mitra"
-              htmlFor="nama"
-              required
-              error={fieldErrors.nama?.[0]}
-            >
+            <FormField label="Nama Mitra" htmlFor="nama" required error={fieldErrors.nama?.[0]}>
               <Input
                 id="nama"
                 value={values.nama}
@@ -226,26 +188,19 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
         </div>
 
         <p className="text-xs text-muted-foreground">
+          Gambar yang dipilih di sini baru benar-benar diunggah ke server setelah kamu klik tombol
+          Simpan di bawah.
+        </p>
+
+        <p className="text-xs text-muted-foreground">
           Slug: <span className="font-mono">{slug || "-"}</span>
           {isEditing && " (dipertahankan agar tautan lama tidak putus)"}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField
-            label="Kategori"
-            htmlFor="kategoriId"
-            required
-            error={fieldErrors.kategoriId?.[0]}
-          >
-            <Select
-              value={values.kategoriId}
-              onValueChange={(v) => setField("kategoriId", v ?? "")}
-            >
-              <SelectTrigger
-                id="kategoriId"
-                className="w-full"
-                aria-invalid={Boolean(fieldErrors.kategoriId)}
-              >
+          <FormField label="Kategori" htmlFor="kategoriId" required error={fieldErrors.kategoriId?.[0]}>
+            <Select value={values.kategoriId} onValueChange={(v) => setField("kategoriId", v ?? "")}>
+              <SelectTrigger id="kategoriId" className="w-full" aria-invalid={Boolean(fieldErrors.kategoriId)}>
                 <SelectValue
                   placeholder="Pilih kategori"
                   items={kategoriList.map((k) => ({
@@ -259,9 +214,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
                   <SelectItem
                     key={kategori.id}
                     value={kategori.id}
-                    disabled={
-                      !kategori.aktif && kategori.id !== values.kategoriId
-                    }
+                    disabled={!kategori.aktif && kategori.id !== values.kategoriId}
                   >
                     {kategori.nama}
                     {!kategori.aktif ? " (nonaktif)" : ""}
@@ -271,17 +224,10 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
             </Select>
           </FormField>
 
-          <FormField
-            label="Tingkat"
-            htmlFor="tingkat"
-            required
-            error={fieldErrors.tingkat?.[0]}
-          >
+          <FormField label="Tingkat" htmlFor="tingkat" required error={fieldErrors.tingkat?.[0]}>
             <Select
               value={values.tingkat}
-              onValueChange={(v) =>
-                setField("tingkat", (v ?? "Nasional") as typeof values.tingkat)
-              }
+              onValueChange={(v) => setField("tingkat", (v ?? "Nasional") as typeof values.tingkat)}
             >
               <SelectTrigger id="tingkat" className="w-full">
                 <SelectValue />
@@ -296,30 +242,12 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
             </Select>
           </FormField>
 
-          <FormField
-            label="Negara"
-            htmlFor="negara"
-            required
-            error={fieldErrors.negara?.[0]}
-          >
-            <Input
-              id="negara"
-              value={values.negara}
-              onChange={(e) => setField("negara", e.target.value)}
-            />
+          <FormField label="Negara" htmlFor="negara" required error={fieldErrors.negara?.[0]}>
+            <Input id="negara" value={values.negara} onChange={(e) => setField("negara", e.target.value)} />
           </FormField>
 
-          <FormField
-            label="Kota"
-            htmlFor="kota"
-            hint="Opsional."
-            error={fieldErrors.kota?.[0]}
-          >
-            <Input
-              id="kota"
-              value={values.kota}
-              onChange={(e) => setField("kota", e.target.value)}
-            />
+          <FormField label="Kota" htmlFor="kota" hint="Opsional." error={fieldErrors.kota?.[0]}>
+            <Input id="kota" value={values.kota} onChange={(e) => setField("kota", e.target.value)} />
           </FormField>
 
           <FormField
@@ -364,10 +292,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
           error={fieldErrors.deskripsi?.[0]}
           hint="Tiap paragraf tampil terpisah di halaman publik."
         >
-          <ParagraphListField
-            value={values.deskripsi}
-            onChange={(v) => setField("deskripsi", v)}
-          />
+          <ParagraphListField value={values.deskripsi} onChange={(v) => setField("deskripsi", v)} />
         </FormField>
       </section>
 
@@ -375,33 +300,17 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
         <h2 className="font-heading text-sm font-semibold">Kontak</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField
-            label="Nama Kontak"
-            htmlFor="kontakNama"
-            error={fieldErrors.kontakNama?.[0]}
-          >
-            <Input
-              id="kontakNama"
-              value={values.kontakNama}
-              onChange={(e) => setField("kontakNama", e.target.value)}
-            />
+          <FormField label="Nama Kontak" htmlFor="kontakNama" error={fieldErrors.kontakNama?.[0]}>
+            <Input id="kontakNama" value={values.kontakNama} onChange={(e) => setField("kontakNama", e.target.value)} />
           </FormField>
-          <FormField
-            label="Jabatan"
-            htmlFor="kontakJabatan"
-            error={fieldErrors.kontakJabatan?.[0]}
-          >
+          <FormField label="Jabatan" htmlFor="kontakJabatan" error={fieldErrors.kontakJabatan?.[0]}>
             <Input
               id="kontakJabatan"
               value={values.kontakJabatan}
               onChange={(e) => setField("kontakJabatan", e.target.value)}
             />
           </FormField>
-          <FormField
-            label="Email"
-            htmlFor="kontakEmail"
-            error={fieldErrors.kontakEmail?.[0]}
-          >
+          <FormField label="Email" htmlFor="kontakEmail" error={fieldErrors.kontakEmail?.[0]}>
             <Input
               id="kontakEmail"
               type="email"
@@ -409,11 +318,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
               onChange={(e) => setField("kontakEmail", e.target.value)}
             />
           </FormField>
-          <FormField
-            label="Telepon"
-            htmlFor="kontakTelepon"
-            error={fieldErrors.kontakTelepon?.[0]}
-          >
+          <FormField label="Telepon" htmlFor="kontakTelepon" error={fieldErrors.kontakTelepon?.[0]}>
             <Input
               id="kontakTelepon"
               value={values.kontakTelepon}
@@ -429,11 +334,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
           title="Tampilkan kontak di halaman publik"
           description="Isi minimal satu data kontak di atas sebelum menyalakan ini."
         />
-        {fieldErrors.kontakPublik && (
-          <p className="text-xs text-destructive">
-            {fieldErrors.kontakPublik[0]}
-          </p>
-        )}
+        {fieldErrors.kontakPublik && <p className="text-xs text-destructive">{fieldErrors.kontakPublik[0]}</p>}
       </section>
 
       <section className="space-y-3 rounded-2xl border bg-card p-5">
@@ -483,12 +384,7 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
 
       <section className="space-y-4 rounded-2xl border bg-card p-5">
         <h2 className="font-heading text-sm font-semibold">Catatan Internal</h2>
-        <FormField
-          label="Catatan"
-          htmlFor="catatanInternal"
-          hint="Tidak tampil di halaman publik."
-          error={fieldErrors.catatanInternal?.[0]}
-        >
+        <FormField label="Catatan" htmlFor="catatanInternal" hint="Tidak tampil di halaman publik." error={fieldErrors.catatanInternal?.[0]}>
           <Textarea
             id="catatanInternal"
             value={values.catatanInternal}
@@ -498,20 +394,18 @@ export function MitraForm({ initial }: { initial?: MitraAdmin }) {
         </FormField>
       </section>
 
-      <div className="flex items-center justify-end gap-2">
-        <Link
-          href="/dashboard/kerja-sama/mitra"
-          className={buttonVariants({ variant: "outline" })}
-        >
-          Batal
-        </Link>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting
-            ? "Menyimpan..."
-            : isEditing
-              ? "Simpan Perubahan"
-              : "Tambah Mitra"}
-        </Button>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground">
+          Batal akan membuang semua perubahan yang belum disimpan, termasuk gambar yang baru dipilih.
+        </p>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/dashboard/kerja-sama/mitra" className={buttonVariants({ variant: "outline" })}>
+            Batal
+          </Link>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Menyimpan..." : isEditing ? "Simpan Perubahan" : "Tambah Mitra"}
+          </Button>
+        </div>
       </div>
     </form>
   );

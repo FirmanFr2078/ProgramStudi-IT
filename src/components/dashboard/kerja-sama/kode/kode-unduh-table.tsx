@@ -39,6 +39,19 @@ function formatWaktu(iso: string) {
   });
 }
 
+function IkonUrut({
+  kolom,
+  sortKey,
+  sortArah,
+}: {
+  kolom: Kolom;
+  sortKey: Kolom;
+  sortArah: "asc" | "desc";
+}) {
+  if (sortKey !== kolom) return <ArrowUpDownIcon className="size-3 text-muted-foreground/50" />;
+  return sortArah === "asc" ? <ArrowUpIcon className="size-3" /> : <ArrowDownIcon className="size-3" />;
+}
+
 export function KodeUnduhTable({ naskahList }: { naskahList: NaskahAdmin[] }) {
   const { items, isLoading, errorMessage, cabut } = useSemuaKodeUnduh(naskahList);
   const [cari, setCari] = useState("");
@@ -71,11 +84,6 @@ export function KodeUnduhTable({ naskahList }: { naskahList: NaskahAdmin[] }) {
     });
   }, [items, cari, sortKey, sortArah]);
 
-  function IkonUrut({ kolom }: { kolom: Kolom }) {
-    if (sortKey !== kolom) return <ArrowUpDownIcon className="size-3 text-muted-foreground/50" />;
-    return sortArah === "asc" ? <ArrowUpIcon className="size-3" /> : <ArrowDownIcon className="size-3" />;
-  }
-
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -103,30 +111,30 @@ export function KodeUnduhTable({ naskahList }: { naskahList: NaskahAdmin[] }) {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="w-full min-w-180 text-sm">
             <thead>
               <tr className="border-b text-left text-xs text-muted-foreground">
                 <th className="w-10 py-2 font-normal">No.</th>
                 <th className="py-2 font-normal">
                   <button type="button" className="flex items-center gap-1" onClick={() => urutkanDari("peminta")}>
-                    Peminta <IkonUrut kolom="peminta" />
+                    Peminta <IkonUrut kolom="peminta" sortKey={sortKey} sortArah={sortArah} />
                   </button>
                 </th>
                 <th className="py-2 font-normal">
                   <button type="button" className="flex items-center gap-1" onClick={() => urutkanDari("naskahJudul")}>
-                    Naskah <IkonUrut kolom="naskahJudul" />
+                    Naskah <IkonUrut kolom="naskahJudul" sortKey={sortKey} sortArah={sortArah} />
                   </button>
                 </th>
                 <th className="py-2 font-normal">Catatan</th>
                 <th className="py-2 font-normal">Status</th>
                 <th className="py-2 font-normal">
                   <button type="button" className="flex items-center gap-1" onClick={() => urutkanDari("createdAt")}>
-                    Dibuat <IkonUrut kolom="createdAt" />
+                    Dibuat <IkonUrut kolom="createdAt" sortKey={sortKey} sortArah={sortArah} />
                   </button>
                 </th>
                 <th className="py-2 font-normal">
                   <button type="button" className="flex items-center gap-1" onClick={() => urutkanDari("jumlahUnduhan")}>
-                    Unduhan <IkonUrut kolom="jumlahUnduhan" />
+                    Unduhan <IkonUrut kolom="jumlahUnduhan" sortKey={sortKey} sortArah={sortArah} />
                   </button>
                 </th>
                 <th className="py-2 text-right font-normal">Aksi</th>
