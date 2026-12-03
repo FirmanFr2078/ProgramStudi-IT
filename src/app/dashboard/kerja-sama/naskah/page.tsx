@@ -18,12 +18,13 @@ export default async function NaskahPage({
     <div className="flex flex-col gap-6">
       <div>
         <BackToOverview />
-        
+
         <h1 className="text-2xl font-extrabold">Naskah Kerja Sama</h1>
         <p className="text-sm text-muted-foreground">
           Kelola LoI, MoU, PKS, IA, dan Addendum untuk setiap mitra.
         </p>
       </div>
+
       <NaskahListView mitraIdAwal={mitraId} />
     </div>
   );
