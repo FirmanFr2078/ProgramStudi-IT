@@ -407,6 +407,7 @@ web-prodi
 │  │  │  │  │  ├─ kegiatan-form.tsx
 │  │  │  │  │  └─ kegiatan-list-view.tsx
 │  │  │  │  ├─ kode
+│  │  │  │  │  ├─ buat-kode-dialog.tsx
 │  │  │  │  │  └─ kode-unduh-table.tsx
 │  │  │  │  ├─ mitra
 │  │  │  │  │  ├─ mitra-card.tsx
@@ -414,8 +415,11 @@ web-prodi
 │  │  │  │  │  └─ mitra-list-view.tsx
 │  │  │  │  ├─ naskah
 │  │  │  │  │  ├─ bentuk-checklist.tsx
+│  │  │  │  │  ├─ berkas-kode-content.tsx
+│  │  │  │  │  ├─ berkas-kode-dialog.tsx
 │  │  │  │  │  ├─ generate-kode-dialog.tsx
 │  │  │  │  │  ├─ kode-unduh-panel.tsx
+│  │  │  │  │  ├─ langkah-dua-panel.tsx
 │  │  │  │  │  ├─ naskah-card.tsx
 │  │  │  │  │  ├─ naskah-form.tsx
 │  │  │  │  │  └─ naskah-list-view.tsx

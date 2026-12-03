@@ -15,13 +15,9 @@ export function BerkasKodeButton({ naskah }: { naskah: NaskahAdmin }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="flex items-center gap-1 transition-colors hover:text-foreground"
-      >
-        <FileIcon className="size-3.5" /> {naskah.berkas.length}
-      </button>
+      <Button type="button" variant="ghost" size="icon-xs" title="Kelola berkas & kode" onClick={() => setOpen(true)}>
+        <FileIcon />
+      </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg">
