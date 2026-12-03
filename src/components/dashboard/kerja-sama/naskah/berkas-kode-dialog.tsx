@@ -20,11 +20,11 @@ export function BerkasKodeButton({ naskah }: { naskah: NaskahAdmin }) {
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-lg" initialFocus={false}>
-          <DialogHeader>
+        <DialogContent className="flex max-h-[85vh] flex-col overflow-hidden sm:max-w-lg" initialFocus={false}>
+          <DialogHeader className="shrink-0">
             <DialogTitle>Berkas &amp; Kode</DialogTitle>
           </DialogHeader>
-          <p className="-mt-2 text-xs text-muted-foreground">Untuk naskah &quot;{naskah.judul}&quot;.</p>
+          <p className="-mt-2 shrink-0 text-xs text-muted-foreground">Untuk naskah &quot;{naskah.judul}&quot;.</p>
 
           <BerkasKodeContent naskah={naskah} />
         </DialogContent>

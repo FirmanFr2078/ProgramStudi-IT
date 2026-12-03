@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   CheckCircle2Icon,
   CheckIcon,
@@ -44,6 +44,30 @@ const SCROLLBAR_HALUS = cn(
   "[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border",
   "hover:[&::-webkit-scrollbar-thumb]:bg-muted-foreground/40",
 );
+
+// useLayoutEffect nggak ngapa-ngapain di server (SSR) -- fallback ke useEffect
+// di situ biar nggak muncul warning React pas render pertama di server.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Ukur tinggi ASLI sebuah elemen (walau lagi disembunyikan lewat opacity/inert,
+// bukan display:none) lalu ikutin perubahannya. Diukur SINKRON sekali di awal
+// (getBoundingClientRect) supaya render pertama langsung dapat angka yang benar --
+// nggak nunggu ResizeObserver yang baru lapor belakangan, jadi nggak ada kedipan
+// tinggi 0 / lompat di render pertama.
+function useAutoHeight<T extends HTMLElement>(ref: RefObject<T | null>) {
+  const [height, setHeight] = useState<number>();
+
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    setHeight(el.getBoundingClientRect().height);
+    const observer = new ResizeObserver(([entry]) => setHeight(entry.contentRect.height));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return height;
+}
 
 export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
   const { data, isSaving, errorMessage, tambahFile, tambahTautan, hapus, jadikanUtama, buka } =
@@ -118,28 +142,30 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
     }
   }
 
-  // Tinggi acuan: diukur dari tinggi ASLI tab "Upload" yang lagi tampil (ikut berubah
-  // otomatis kalau mode file/tautan bikin kontennya lebih pendek/panjang), lalu
-  // dipakai sebagai tinggi tetap untuk tab "File" -- jadi pindah tab Upload<->File ga
-  // bikin dialog melompat, dan daftar File yang kepanjangan tinggal discroll.
+  // Panel Upload & File ditumpuk (position: absolute) di kotak yang sama lalu
+  // di-crossfade lewat opacity. Tingginya ikut tinggi asli panel Upload dan
+  // DITRANSISIKAN (transition-[height]) -- jadi pindah tab, maupun perubahan isi
+  // di dalam panel Upload (pesan error/sukses, Kode Unduh kebuka/tutup), sama-sama
+  // meluncur halus, bukan lompat.
   const uploadRef = useRef<HTMLDivElement>(null);
   const fileListRef = useRef<HTMLDivElement>(null);
-  const [tinggiAcuan, setTinggiAcuan] = useState<number>();
+  const tinggiAcuan = useAutoHeight(uploadRef);
   const [fileOverflow, setFileOverflow] = useState(false);
-
-  useEffect(() => {
-    const el = uploadRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) => setTinggiAcuan(entry.contentRect.height));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const el = fileListRef.current;
     if (!el) return;
     setFileOverflow(el.scrollHeight > el.clientHeight + 1);
   }, [data, tinggiAcuan, tab]);
+
+  // Blok "Unggah File" vs "Tautan" dalam tab Upload pakai pola yang sama persis:
+  // ditumpuk & diukur masing-masing, jadi pindah mode juga crossfade + tinggi
+  // meluncur halus, bukan ganti konten instan kayak sebelumnya.
+  const modeFileRef = useRef<HTMLDivElement>(null);
+  const modeTautanRef = useRef<HTMLDivElement>(null);
+  const tinggiModeFile = useAutoHeight(modeFileRef);
+  const tinggiModeTautan = useAutoHeight(modeTautanRef);
+  const tinggiMode = mode === "file" ? tinggiModeFile : tinggiModeTautan;
 
   return (
     <div className="flex flex-col gap-4">
@@ -171,12 +197,21 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
         />
       </div>
 
-      {/* Upload & File ditumpuk di sel grid yang sama -- tinggi kontainer ikut yang
-          sedang tampil (Upload), tab File discroll di dalam tinggi itu. */}
-      <div className="relative grid items-start">
+      {/* Upload & File ditumpuk di posisi yang sama (absolute), lalu di-crossfade
+          lewat opacity. Tinggi kontainer ikut tinggi panel Upload dan ditransisikan
+          (transition-[height]), jadi pindah tab maupun perubahan isi di dalamnya
+          sama-sama meluncur halus -- bukan lompat. */}
+      <div
+        className="relative overflow-hidden transition-[height] duration-300 ease-out"
+        style={tinggiAcuan !== undefined ? { height: tinggiAcuan } : undefined}
+      >
         <div
           ref={uploadRef}
-          className={cn("col-start-1 row-start-1 space-y-4", tab === "upload" ? "" : "invisible pointer-events-none")}
+          inert={tab !== "upload"}
+          className={cn(
+            "absolute inset-x-0 top-0 space-y-4 transition-opacity duration-200 ease-out",
+            tab === "upload" ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
         >
           {errorMessage && (
             <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -247,10 +282,18 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
               <p className="text-xs text-muted-foreground">Wajib diisi dulu -- jadi nama yang tampil di tab File.</p>
             </div>
 
-            {/* TIDAK ditumpuk lagi -- cuma satu mode yang dirender, jadi tingginya
-                beneran ngikutin konten mode yang aktif, bukan ikut yang lebih panjang. */}
-            {mode === "file" ? (
-              <div className="space-y-3">
+            <div
+              className="relative overflow-hidden transition-[height] duration-300 ease-out"
+              style={tinggiMode !== undefined ? { height: tinggiMode } : undefined}
+            >
+              <div
+                ref={modeFileRef}
+                inert={mode !== "file"}
+                className={cn(
+                  "absolute inset-x-0 top-0 space-y-3 transition-opacity duration-200 ease-out",
+                  mode === "file" ? "opacity-100" : "pointer-events-none opacity-0",
+                )}
+              >
                 <label
                   htmlFor={dropId}
                   onDragOver={(e) => e.preventDefault()}
@@ -309,8 +352,15 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
                   </Button>
                 </div>
               </div>
-            ) : (
-              <div className="space-y-3">
+
+              <div
+                ref={modeTautanRef}
+                inert={mode !== "tautan"}
+                className={cn(
+                  "absolute inset-x-0 top-0 space-y-3 transition-opacity duration-200 ease-out",
+                  mode === "tautan" ? "opacity-100" : "pointer-events-none opacity-0",
+                )}
+              >
                 <Input
                   placeholder="https://..."
                   value={tautan}
@@ -343,7 +393,7 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
                   </Button>
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           <div className="space-y-3 border-t pt-4">
@@ -402,12 +452,13 @@ export function BerkasKodeContent({ naskah }: { naskah: NaskahAdmin }) {
 
         <div
           ref={fileListRef}
+          inert={tab !== "file"}
           className={cn(
-            "col-start-1 row-start-1 space-y-2 overflow-y-auto pr-2",
+            "absolute inset-x-0 top-0 space-y-2 overflow-y-auto pr-2 transition-opacity duration-200 ease-out",
             SCROLLBAR_HALUS,
-            tab === "file" ? "" : "invisible pointer-events-none",
+            tab === "file" ? "opacity-100" : "pointer-events-none opacity-0",
           )}
-          style={tinggiAcuan ? { height: tinggiAcuan } : undefined}
+          style={tinggiAcuan !== undefined ? { height: tinggiAcuan } : undefined}
         >
           {data.length === 0 ? (
             <p className="text-sm text-muted-foreground">
