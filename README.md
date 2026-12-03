@@ -563,6 +563,7 @@ web-prodi
 │  │     ├─ dropdown-menu.tsx
 │  │     ├─ input.tsx
 │  │     ├─ label.tsx
+│  │     ├─ scroll-area.tsx
 │  │     ├─ select.tsx
 │  │     ├─ separator.tsx
 │  │     ├─ sheet.tsx
