@@ -10,33 +10,30 @@ import { useNaskahOpsi } from "@/hooks/dashboard/kerja-sama/use-naskah-opsi";
 import { useMitraList } from "@/hooks/dashboard/kerja-sama/use-mitra-list";
 import { useDosenList } from "@/hooks/dashboard/sdm/use-dosen-list";
 import { useBerkas } from "@/hooks/dashboard/kerja-sama/use-berkas";
-import { useKodeUnduh } from "@/hooks/dashboard/kerja-sama/use-kode-unduh";
-import type { NaskahAdmin } from "@/types";
+import { INDUK_NASKAH, type NaskahAdmin } from "@/types";
 
 import { NaskahFormFields } from "./naskah-form-fields";
-import { RencanaBerkasKode, type ItemRencana, type KodeIntent } from "./rencana-berkas-kode";
+import { RencanaBerkasKode, type ItemRencana } from "./rencana-berkas";
 
 type Langkah = "data" | "berkas";
 
 /**
  * Eksekusi FINAL setelah "Kirim" diklik dan naskah berhasil dibuat: upload tiap
- * item rencana satu-satu ke naskah yang BARU SAJA punya id asli, lalu (kalau
- * diminta) buat kode. Mount sekali, jalan sekali -- komponen ini yang memegang
- * koneksi ke API (lewat useBerkas/useKodeUnduh asli), bukan RencanaBerkasKode.
+ * item rencana satu-satu ke naskah yang BARU SAJA punya id asli. Mount sekali,
+ * jalan sekali -- komponen ini yang memegang koneksi ke API (lewat useBerkas
+ * asli), bukan RencanaBerkasKode. Kode unduh tidak dibuat di sini -- itu diatur
+ * belakangan lewat ikon berkas di kartu naskah.
  */
 function KomitTahapAkhir({
   naskahId,
   rencana,
-  kodeIntent,
   onSelesai,
 }: {
   naskahId: string;
   rencana: ItemRencana[];
-  kodeIntent: KodeIntent;
   onSelesai: () => void;
 }) {
   const { tambahFile, tambahTautan } = useBerkas({ induk: "naskah", id: naskahId }, []);
-  const { buat } = useKodeUnduh(naskahId, { pollingMs: 0 });
   const [selesai, setSelesai] = useState(0);
   const [gagal, setGagal] = useState<string | null>(null);
 
@@ -57,9 +54,6 @@ function KomitTahapAkhir({
           return;
         }
         if (!batal) setSelesai((n) => n + 1);
-      }
-      if (kodeIntent?.peminta.trim()) {
-        await buat({ peminta: kodeIntent.peminta, catatan: kodeIntent.catatan.trim() || undefined });
       }
       onSelesai();
     })();
@@ -84,32 +78,43 @@ export function TambahNaskahWizard({ mitraIdAwal }: { mitraIdAwal?: string }) {
   const [langkah, setLangkah] = useState<Langkah>("data");
   const [naskahDibuat, setNaskahDibuat] = useState<NaskahAdmin | null>(null);
   const [rencana, setRencana] = useState<ItemRencana[]>([]);
-  const [kodeIntent, setKodeIntent] = useState<KodeIntent>(null);
 
   const form = useNaskahForm({
     mitraId: mitraIdAwal,
     onCreated: (naskah) => setNaskahDibuat(naskah),
   });
-  const { values, errorMessage, fieldErrors, isSubmitting, submit } = form;
+  const { values, errorMessage, isSubmitting, submit } = form;
 
-  const { data: mitraList } = useMitraList();
+  const { data: mitraList, isLoading: mitraLoading } = useMitraList();
   const { data: naskahOpsi } = useNaskahOpsi(values.mitraId);
   const { data: dosenList } = useDosenList();
 
-  // Kalau Kirim gagal (error dari server), balik ke Section A supaya pesan
-  // errornya kelihatan di konteks field yang salah -- bukan nyangkut di Section B.
-  useEffect(() => {
-    if (!isSubmitting && (errorMessage || Object.keys(fieldErrors).length > 0)) {
-      setLangkah("data");
-    }
-  }, [isSubmitting, errorMessage, fieldErrors]);
+  // Validasi ringan di sisi klien buat tombol "Lanjut" -- cuma mengecek field
+  // yang WAJIB (sama seperti tanda * di NaskahFormFields / naskahInputSchema).
+  // Validasi lengkap (format, keunikan nomor, dst.) tetap di server saat submit;
+  // ini cuma mencegah orang lanjut ke Langkah 2 padahal field wajibnya kosong.
+  const bisaLanjut =
+    values.mitraId.trim() !== "" &&
+    values.judul.trim() !== "" &&
+    values.mulai.trim() !== "" &&
+    (!INDUK_NASKAH[values.jenis].required || values.indukId.trim() !== "") &&
+    (!values.berakhir || values.berakhir >= values.mulai);
+
+  // Kalau Kirim gagal (error dari server), balik ke Langkah 1 supaya pesan
+  // errornya kelihatan di konteks field yang salah -- bukan nyangkut di Langkah 2.
+  // Dicek langsung dari hasil submit(), BUKAN lewat useEffect yang "mengintip"
+  // state -- manggil setState di dalam effect buat ngikutin state lain bikin
+  // render berantai dan sekarang dilarang linter (react-hooks/set-state-in-effect).
+  async function handleKirim() {
+    const berhasil = await submit();
+    if (!berhasil) setLangkah("data");
+  }
 
   if (naskahDibuat) {
     return (
       <KomitTahapAkhir
         naskahId={naskahDibuat.id}
         rencana={rencana}
-        kodeIntent={kodeIntent}
         onSelesai={() => {
           router.push("/dashboard/kerja-sama/naskah");
           router.refresh();
@@ -136,7 +141,7 @@ export function TambahNaskahWizard({ mitraIdAwal }: { mitraIdAwal?: string }) {
           }`}
         >
           <span className="flex size-4 items-center justify-center rounded-full bg-background/50 text-[10px]">2</span>
-          Rencana Berkas &amp; Kode
+          Kelola Berkas
         </span>
       </div>
 
@@ -148,38 +153,38 @@ export function TambahNaskahWizard({ mitraIdAwal }: { mitraIdAwal?: string }) {
 
       {langkah === "data" ? (
         <>
-          <NaskahFormFields form={form} mitraList={mitraList} naskahOpsi={naskahOpsi} dosenList={dosenList} />
+          <NaskahFormFields form={form} mitraList={mitraList} mitraLoading={mitraLoading} naskahOpsi={naskahOpsi} dosenList={dosenList} />
           <div className="flex items-center justify-between gap-2">
             <Link href="/dashboard/kerja-sama/naskah" className={buttonVariants({ variant: "outline" })}>
               Batal
             </Link>
-            <Button type="button" onClick={() => setLangkah("berkas")}>
-              Lanjut
-            </Button>
+            <div className="flex flex-col items-end gap-1">
+              {!bisaLanjut && (
+                <p className="text-xs text-muted-foreground">Lengkapi dulu field bertanda wajib (*) di atas.</p>
+              )}
+              <Button type="button" disabled={!bisaLanjut} onClick={() => setLangkah("berkas")}>
+                Lanjut
+              </Button>
+            </div>
           </div>
         </>
       ) : (
         <>
           <section className="space-y-4 rounded-2xl border bg-card p-5">
             <div>
-              <h2 className="font-heading text-sm font-semibold">Rencana Berkas &amp; Kode</h2>
+              <h2 className="font-heading text-sm font-semibold">Kelola Berkas</h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 Semuanya opsional dan belum tersimpan -- baru benar-benar diunggah begitu kamu klik Kirim.
               </p>
             </div>
-            <RencanaBerkasKode
-              rencana={rencana}
-              onUbahRencana={setRencana}
-              kodeIntent={kodeIntent}
-              onUbahKodeIntent={setKodeIntent}
-            />
+            <RencanaBerkasKode rencana={rencana} onUbahRencana={setRencana} />
           </section>
 
           <div className="flex items-center justify-between gap-2">
             <Button type="button" variant="outline" onClick={() => setLangkah("data")}>
               Sebelumnya
             </Button>
-            <Button type="button" disabled={isSubmitting} onClick={submit}>
+            <Button type="button" disabled={isSubmitting} onClick={handleKirim}>
               {isSubmitting ? "Mengirim..." : "Kirim"}
             </Button>
           </div>

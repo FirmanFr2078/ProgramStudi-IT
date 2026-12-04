@@ -236,8 +236,9 @@ export function useNaskahForm({ initial, perpanjangDari, mitraId = "", onCreated
     })
   }
 
-  async function submit() {
-    if (isSubmitting) return
+  /** Mengembalikan true kalau berhasil tersimpan, false kalau gagal (error server/jaringan). */
+  async function submit(): Promise<boolean> {
+    if (isSubmitting) return false
 
     setIsSubmitting(true)
     setErrorMessage(null)
@@ -260,21 +261,23 @@ export function useNaskahForm({ initial, perpanjangDari, mitraId = "", onCreated
         if (uploaded) await deleteUploadedPreview(uploaded.path)
         if (result.errors) setFieldErrors(result.errors)
         setErrorMessage(result.message)
-        return
+        return false
       }
 
       pendingPreviewRef.current = null
 
       if (!isEditing && onCreated) {
         onCreated(result.data)
-        return
+        return true
       }
 
       router.push(isEditing ? KERJA_SAMA_URL.naskah : `${KERJA_SAMA_URL.naskah}/${result.data.id}/edit`)
       router.refresh()
+      return true
     } catch (error) {
       if (uploaded) await deleteUploadedPreview(uploaded.path)
       setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat menyimpan.")
+      return false
     } finally {
       setIsSubmitting(false)
     }

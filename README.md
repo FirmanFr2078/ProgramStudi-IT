@@ -110,7 +110,8 @@ web-prodi
 ├─ prisma.config.ts
 ├─ public
 │  ├─ banner
-│  │  └─ default.jpg
+│  │  ├─ default.jpg
+│  │  └─ kerjasama.jpg
 │  ├─ file.svg
 │  ├─ globe.svg
 │  ├─ next.svg
@@ -415,16 +416,13 @@ web-prodi
 │  │  │  │  │  └─ mitra-list-view.tsx
 │  │  │  │  ├─ naskah
 │  │  │  │  │  ├─ bentuk-checklist.tsx
-│  │  │  │  │  ├─ berkas-kode-content.tsx
 │  │  │  │  │  ├─ kelola-berkas-kode.tsx
-│  │  │  │  │  ├─ langkah-dua-panel.tsx
 │  │  │  │  │  ├─ naskah-card.tsx
 │  │  │  │  │  ├─ naskah-form-fields.tsx
 │  │  │  │  │  ├─ naskah-form.tsx
 │  │  │  │  │  ├─ naskah-list-view.tsx
-│  │  │  │  │  ├─ rencana-berkas-kode.tsx
-│  │  │  │  │  ├─ tambah-naskah-wizard.tsx
-│  │  │  │  │  └─ tombol-berkas-kode.tsx
+│  │  │  │  │  ├─ rencana-berkas.tsx
+│  │  │  │  │  └─ tambah-naskah-wizard.tsx
 │  │  │  │  ├─ overview-tabs.tsx
 │  │  │  │  ├─ referensi
 │  │  │  │  │  ├─ bentuk-manager.tsx
@@ -523,7 +521,10 @@ web-prodi
 │  │  │  │  │  ├─ card.tsx
 │  │  │  │  │  ├─ detail-sheet.tsx
 │  │  │  │  │  ├─ filter.tsx
-│  │  │  │  │  └─ list.tsx
+│  │  │  │  │  ├─ intro.tsx
+│  │  │  │  │  ├─ list.tsx
+│  │  │  │  │  ├─ pagination.tsx
+│  │  │  │  │  └─ particles.tsx
 │  │  │  │  ├─ organisasi
 │  │  │  │  │  ├─ org-chart-canvas.tsx
 │  │  │  │  │  ├─ org-chart.tsx

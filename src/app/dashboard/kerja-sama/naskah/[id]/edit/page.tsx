@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 
 import { requirePermissionPage } from "@/lib/auth";
 import { getNaskahByIdAdmin } from "@/database/kerja-sama";
@@ -32,15 +31,6 @@ export default async function EditNaskahPage({ params }: { params: Promise<{ id:
       </header>
 
       <NaskahForm initial={naskah} />
-
-      <div className="flex justify-end">
-        <Link
-          href={`/dashboard/kerja-sama/kegiatan/tambah?mitraId=${naskah.mitraId}&kerjaSamaId=${naskah.id}`}
-          className="text-xs font-medium text-lime hover:underline"
-        >
-          + Tambah kegiatan untuk naskah ini
-        </Link>
-      </div>
     </div>
   );
 }

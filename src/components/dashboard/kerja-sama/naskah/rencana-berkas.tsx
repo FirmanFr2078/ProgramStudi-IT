@@ -21,13 +21,9 @@ export type ItemRencana = {
   utama: boolean;
 } & ({ kind: "file"; file: File } | { kind: "tautan"; tautan: string });
 
-export type KodeIntent = { peminta: string; catatan: string } | null;
-
 type RencanaBerkasKodeProps = {
   rencana: ItemRencana[];
   onUbahRencana: (next: ItemRencana[]) => void;
-  kodeIntent: KodeIntent;
-  onUbahKodeIntent: (next: KodeIntent) => void;
 };
 
 function formatUkuran(bytes: number) {
@@ -36,19 +32,16 @@ function formatUkuran(bytes: number) {
 }
 
 /**
- * Formulir "rencana" berkas & kode untuk Section B wizard Tambah Naskah. SEMUA
- * yang ditambahkan di sini cuma disimpan di memori React (state `rencana` di
+ * Formulir "rencana" berkas untuk Section B wizard Tambah Naskah. SEMUA yang
+ * ditambahkan di sini cuma disimpan di memori React (state `rencana` di
  * `tambah-naskah-wizard.tsx`) -- TIDAK ADA satu pun panggilan API di file ini.
- * Upload/kode yang sebenarnya baru terjadi di `KomitTahapAkhir` (dalam
+ * Upload yang sebenarnya baru terjadi di `KomitTahapAkhir` (dalam
  * `tambah-naskah-wizard.tsx`) setelah tombol Kirim diklik dan naskahnya sendiri
- * sudah tersimpan.
+ * sudah tersimpan. Kode unduh TIDAK dibuat di sini -- itu urusan terpisah lewat
+ * ikon berkas di kartu naskah, setelah ada berkas utama yang benar-benar
+ * tersimpan (lihat kelola-berkas-kode.tsx).
  */
-export function RencanaBerkasKode({
-  rencana,
-  onUbahRencana,
-  kodeIntent,
-  onUbahKodeIntent,
-}: RencanaBerkasKodeProps) {
+export function RencanaBerkasKode({ rencana, onUbahRencana }: RencanaBerkasKodeProps) {
   const dropId = useId();
   const [jenis, setJenis] = useState<JenisBerkas>(JENIS_BERKAS_NASKAH[0]);
   const [mode, setMode] = useState<"file" | "tautan">("file");
@@ -58,7 +51,6 @@ export function RencanaBerkasKode({
   const [pendingFile, setPendingFile] = useState<File | null>(null);
 
   const bisaUtama = jenis === "Naskah";
-  const adaUtamaDirencanakan = rencana.some((item) => item.utama);
 
   function resetForm() {
     setLabel("");
@@ -185,7 +177,7 @@ export function RencanaBerkasKode({
             disabled={!label.trim() || (mode === "file" ? !pendingFile : !tautan.trim())}
             className="rounded-lg bg-lime/15 px-3 py-1.5 text-xs font-medium text-lime transition-colors hover:bg-lime/25 disabled:opacity-40"
           >
-            + Tambah ke rencana
+            + Tambahkan
           </button>
         </div>
       </div>
@@ -217,48 +209,6 @@ export function RencanaBerkasKode({
         </div>
       )}
 
-      <div className="space-y-3 border-t pt-4">
-        <h3 className="font-heading text-sm font-semibold">Kode Unduh (opsional)</h3>
-        {!adaUtamaDirencanakan ? (
-          <p className="text-xs text-muted-foreground">
-            Rencanakan dulu satu berkas utama (jenis &quot;Naskah&quot;, dicentang &quot;jadikan utama&quot;) di atas kalau
-            mau langsung buat kode sekalian.
-          </p>
-        ) : (
-          <div className="space-y-2">
-            <label className="flex items-center gap-2 text-xs text-muted-foreground">
-              <input
-                type="checkbox"
-                checked={kodeIntent !== null}
-                onChange={(e) => onUbahKodeIntent(e.target.checked ? { peminta: "", catatan: "" } : null)}
-                className="size-3.5"
-              />
-              Buat kode unduh sekalian setelah berkas tersimpan
-            </label>
-            {kodeIntent !== null && (
-              <div className="flex flex-wrap gap-2">
-                <div className="min-w-40 flex-1">
-                  <label className="text-xs text-muted-foreground">Nama peminta</label>
-                  <Input
-                    value={kodeIntent.peminta}
-                    onChange={(e) => onUbahKodeIntent({ ...kodeIntent, peminta: e.target.value })}
-                    placeholder="Mis. Budi (Universitas X)"
-                    autoComplete="off"
-                  />
-                </div>
-                <div className="min-w-32 flex-1">
-                  <label className="text-xs text-muted-foreground">Catatan (opsional)</label>
-                  <Input
-                    value={kodeIntent.catatan}
-                    onChange={(e) => onUbahKodeIntent({ ...kodeIntent, catatan: e.target.value })}
-                    autoComplete="off"
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
     </div>
   );
 }

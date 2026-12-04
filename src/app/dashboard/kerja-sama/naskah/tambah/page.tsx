@@ -18,8 +18,8 @@ export default async function TambahNaskahPage({
       <header className="space-y-1 text-center">
         <h1 className="text-2xl font-extrabold tracking-tight">Tambah Naskah</h1>
         <p className="text-sm text-muted-foreground">
-          Isi data naskah, lalu rencanakan berkas & kode sebelum mengirim. Tidak ada yang tersimpan
-          sampai kamu klik Kirim.
+          Isi data naskah, lalu kelola berkas sebelum mengirim. Tidak ada yang tersimpan sampai kamu
+          klik Kirim.
         </p>
       </header>
       <TambahNaskahWizard mitraIdAwal={mitraId} />

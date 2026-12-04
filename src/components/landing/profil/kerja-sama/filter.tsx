@@ -1,45 +1,87 @@
 "use client"
 
-import { cn } from "cn"
+import { SearchIcon } from "lucide-react"
 
-export function KategoriFilter({
+import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+
+export function KerjaSamaToolbar({
   kategoris,
   active,
-  onChange,
+  onActiveChange,
+  tahunList,
+  tahun,
+  onTahunChange,
+  query,
+  onQueryChange,
 }: {
   kategoris: string[]
   active: string
-  onChange: (kategori: string) => void
+  onActiveChange: (kategori: string) => void
+  tahunList: number[]
+  tahun: string
+  onTahunChange: (tahun: string) => void
+  query: string
+  onQueryChange: (query: string) => void
 }) {
-  const options = ["Semua", ...kategoris]
+  const opsiKategori = [
+    { value: "Semua", label: "Semua kategori" },
+    ...kategoris.map((k) => ({ value: k, label: k })),
+  ]
+
+  const opsiTahun = [
+    { value: "Semua", label: "Semua tahun" },
+    ...tahunList.map((t) => ({ value: String(t), label: String(t) })),
+  ]
 
   return (
-    <div className="flex flex-wrap gap-x-6 gap-y-1 border-b border-black/10 dark:border-white/12">
-      {options.map((opt) => {
-        const isActive = active === opt
-        return (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => onChange(opt)}
-            aria-current={isActive ? "true" : undefined}
-            className={cn(
-              "relative pb-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-              isActive
-                ? "font-medium text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {opt}
-            <span
-              className={cn(
-                "absolute inset-x-0 bottom-0 h-0.5 transition-colors",
-                isActive ? "bg-primary" : "bg-transparent"
-              )}
-            />
-          </button>
-        )
-      })}
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="relative w-full sm:w-64">
+        <SearchIcon
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <Input
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          placeholder="Cari nama mitra..."
+          className="pl-9"
+          name="cari-mitra"
+          autoComplete="off"
+        />
+      </div>
+
+      <Select value={active} onValueChange={(v) => v && onActiveChange(v)}>
+        <SelectTrigger className="w-44">
+          <SelectValue placeholder="Semua kategori" items={opsiKategori} />
+        </SelectTrigger>
+        <SelectContent>
+          {opsiKategori.map((o) => (
+            <SelectItem key={o.value} value={o.value}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <Select value={tahun} onValueChange={(v) => v && onTahunChange(v)}>
+        <SelectTrigger className="w-32">
+          <SelectValue placeholder="Semua tahun" items={opsiTahun} />
+        </SelectTrigger>
+        <SelectContent>
+          {opsiTahun.map((o) => (
+            <SelectItem key={o.value} value={o.value}>
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   )
 }

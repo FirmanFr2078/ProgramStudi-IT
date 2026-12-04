@@ -26,6 +26,7 @@ type NaskahFormFieldsProps = {
   form: ReturnType<typeof useNaskahForm>;
   initial?: NaskahAdmin;
   mitraList: ReturnType<typeof useMitraList>["data"];
+  mitraLoading?: boolean;
   naskahOpsi: ReturnType<typeof useNaskahOpsi>["data"];
   dosenList: ReturnType<typeof useDosenList>["data"];
 };
@@ -37,7 +38,7 @@ type NaskahFormFieldsProps = {
  * `tambah-naskah-wizard.tsx` (Section A dari wizard Tambah, belum tersimpan sampai
  * Kirim di Section B). JANGAN duplikasi isi file ini ke tempat lain.
  */
-export function NaskahFormFields({ form, initial, mitraList, naskahOpsi, dosenList }: NaskahFormFieldsProps) {
+export function NaskahFormFields({ form, initial, mitraList, mitraLoading = false, naskahOpsi, dosenList }: NaskahFormFieldsProps) {
   const {
     values,
     setField,
@@ -105,9 +106,9 @@ export function NaskahFormFields({ form, initial, mitraList, naskahOpsi, dosenLi
               <Input value={initial?.mitraNama ?? ""} disabled />
             ) : (
               <Select value={values.mitraId} onValueChange={(v) => v && setMitraId(v)}>
-                <SelectTrigger id="mitraId" className="w-full">
+                <SelectTrigger id="mitraId" className="w-full" disabled={mitraLoading}>
                   <SelectValue
-                    placeholder="Pilih mitra"
+                    placeholder={mitraLoading ? "Memuat daftar mitra..." : "Pilih mitra"}
                     items={mitraList.map((m) => ({ value: m.id, label: m.nama }))}
                   />
                 </SelectTrigger>
