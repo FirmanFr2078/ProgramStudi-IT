@@ -416,13 +416,15 @@ web-prodi
 │  │  │  │  ├─ naskah
 │  │  │  │  │  ├─ bentuk-checklist.tsx
 │  │  │  │  │  ├─ berkas-kode-content.tsx
-│  │  │  │  │  ├─ berkas-kode-dialog.tsx
-│  │  │  │  │  ├─ generate-kode-dialog.tsx
-│  │  │  │  │  ├─ kode-unduh-panel.tsx
+│  │  │  │  │  ├─ kelola-berkas-kode.tsx
 │  │  │  │  │  ├─ langkah-dua-panel.tsx
 │  │  │  │  │  ├─ naskah-card.tsx
+│  │  │  │  │  ├─ naskah-form-fields.tsx
 │  │  │  │  │  ├─ naskah-form.tsx
-│  │  │  │  │  └─ naskah-list-view.tsx
+│  │  │  │  │  ├─ naskah-list-view.tsx
+│  │  │  │  │  ├─ rencana-berkas-kode.tsx
+│  │  │  │  │  ├─ tambah-naskah-wizard.tsx
+│  │  │  │  │  └─ tombol-berkas-kode.tsx
 │  │  │  │  ├─ overview-tabs.tsx
 │  │  │  │  ├─ referensi
 │  │  │  │  │  ├─ bentuk-manager.tsx

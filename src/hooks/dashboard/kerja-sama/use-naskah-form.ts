@@ -147,9 +147,16 @@ type Options = {
   perpanjangDari?: NaskahAdmin
   /** Mitra terpilih sejak awal (mis. tombol "Tambah naskah" dari halaman mitra). */
   mitraId?: string
+  /**
+   * Kalau diisi, dipanggil setelah naskah BARU berhasil dibuat -- menggantikan
+   * redirect otomatis ke halaman edit. Dipakai wizard Tambah Naskah supaya bisa
+   * lanjut mengunggah berkas yang direncanakan dulu sebelum pindah halaman.
+   * Tidak berlaku saat mengedit (isEditing tetap redirect seperti biasa).
+   */
+  onCreated?: (naskah: NaskahAdmin) => void
 }
 
-export function useNaskahForm({ initial, perpanjangDari, mitraId = "" }: Options = {}) {
+export function useNaskahForm({ initial, perpanjangDari, mitraId = "", onCreated }: Options = {}) {
   const router = useRouter()
   const isEditing = Boolean(initial)
 
@@ -257,11 +264,13 @@ export function useNaskahForm({ initial, perpanjangDari, mitraId = "" }: Options
       }
 
       pendingPreviewRef.current = null
-      // Naskah baru langsung dibuka di halaman edit supaya berkas (PDF) bisa diunggah:
-      // berkas butuh id naskah, jadi baru bisa ditambahkan setelah naskahnya tersimpan.
-      router.push(
-        isEditing ? KERJA_SAMA_URL.naskah : `${KERJA_SAMA_URL.naskah}/${result.data.id}/edit?baru=1`,
-      )
+
+      if (!isEditing && onCreated) {
+        onCreated(result.data)
+        return
+      }
+
+      router.push(isEditing ? KERJA_SAMA_URL.naskah : `${KERJA_SAMA_URL.naskah}/${result.data.id}/edit`)
       router.refresh()
     } catch (error) {
       if (uploaded) await deleteUploadedPreview(uploaded.path)

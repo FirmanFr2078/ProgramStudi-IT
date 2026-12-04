@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -60,36 +59,15 @@ function useAutoHeight<T extends HTMLElement>(ref: RefObject<T | null>) {
   return height;
 }
 
-/** Tombol di kartu naskah (ikon + jumlah berkas) yang membuka dialog kelola berkas & kode. */
-export function BerkasKodeButton({ naskah }: { naskah: NaskahAdmin }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <Button type="button" variant="ghost" size="icon-xs" title="Kelola berkas & kode" onClick={() => setOpen(true)}>
-        <FileIcon />
-      </Button>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        {/* max-h-[90vh] + overflow-y-auto di sini cuma JARING PENGAMAN kalau suatu
-            saat header/subjudul kepanjangan sampai lewat batas -- bukan mekanisme
-            scroll utama. Scroll utama ada di dalam BerkasKodeBody lewat ScrollArea
-            yang punya max-height sendiri, jadi dalam kondisi normal baris ini
-            nggak pernah ke-trigger. */}
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg" initialFocus={false}>
-          <DialogHeader>
-            <DialogTitle>Berkas &amp; Kode</DialogTitle>
-          </DialogHeader>
-          <p className="-mt-2 text-xs text-muted-foreground">Untuk naskah &quot;{naskah.judul}&quot;.</p>
-
-          <BerkasKodeBody naskah={naskah} />
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
-function BerkasKodeBody({ naskah }: { naskah: NaskahAdmin }) {
+/**
+ * UI lengkap kelola berkas (upload file/tautan) & kode unduh untuk satu naskah.
+ * Komponen ini SATU-SATUNYA tempat UI ini didefinisikan -- dipakai baik dari
+ * dialog kartu naskah (lewat TombolBerkasKode) maupun dari panel Langkah 2 alur
+ * create naskah (lewat LangkahDuaPanel). Jangan duplikasi isi ini ke file lain;
+ * kalau butuh bungkus beda (dialog vs inline), bungkus komponen ini, bukan tiru
+ * isinya.
+ */
+export function KelolaBerkasKode({ naskah }: { naskah: NaskahAdmin }) {
   const { data, isSaving, errorMessage, tambahFile, tambahTautan, hapus, jadikanUtama, buka } =
     useBerkas({ induk: "naskah", id: naskah.id }, naskah.berkas);
 
@@ -163,9 +141,9 @@ function BerkasKodeBody({ naskah }: { naskah: NaskahAdmin }) {
   }
 
   // Panel Upload & File ditumpuk (position: absolute) lalu di-crossfade lewat
-  // opacity. Tinggi "panggung"-nya ikut tinggi ASLI panel yang lagi AKTIF (tidak
-  // dipaksa sama antara keduanya) dan ditransisikan (transition-[height]), jadi
-  // pindah tab tetap meluncur halus walau tinggi dua panelnya beda.
+  // opacity. Tinggi "panggung"-nya ikut tinggi ASLI panel yang lagi AKTIF (bukan
+  // dipaksa sama kayak percobaan sebelumnya) dan ditransisikan (transition-[height]),
+  // jadi pindah tab tetap meluncur halus walau tinggi dua panelnya beda.
   const uploadRef = useRef<HTMLDivElement>(null);
   const fileListRef = useRef<HTMLDivElement>(null);
   const tinggiUpload = useAutoHeight(uploadRef);
@@ -212,10 +190,10 @@ function BerkasKodeBody({ naskah }: { naskah: NaskahAdmin }) {
         />
       </div>
 
-      {/* Body yang discroll -- ScrollArea dikasih max-height LANGSUNG (bukan
-          flex-1), jadi dia pasti punya batas tinggi yang jelas dan scroll-nya
-          nyala begitu konten di dalamnya lebih tinggi dari batas itu. Scrollbar
-          muncul di sisi kanan, nempel di dalam dialog. */}
+      {/* Body yang discroll -- ScrollArea dikasih max-height LANGSUNG, jadi dia
+          pasti punya batas tinggi yang jelas dan scroll-nya nyala begitu konten
+          di dalamnya lebih tinggi dari batas itu. Scrollbar muncul di sisi kanan,
+          nempel di dalam dialog/panel. */}
       <ScrollArea className="max-h-[60vh]">
         <div className="pt-4 pr-3 pb-1">
           <div

@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { MasaBerlaku, NaskahAdmin } from "@/types";
 
-import { BerkasKodeButton } from "./berkas-kode-dialog";
+import { TombolBerkasKode } from "./tombol-berkas-kode";
 
 const MASA_VARIANT: Record<
   MasaBerlaku,
@@ -78,7 +78,7 @@ export function NaskahCard({ naskah, onDelete, isDeleting }: NaskahCardProps) {
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <BerkasKodeButton naskah={naskah} />
+          <TombolBerkasKode naskah={naskah} />
           <Link
             href={`/dashboard/kerja-sama/naskah/${naskah.id}/edit`}
             className={buttonVariants({ variant: "ghost", size: "icon-xs" })}
