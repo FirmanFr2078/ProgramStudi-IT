@@ -4,37 +4,13 @@ import { cn } from "cn"
 import type { Mitra, KategoriMitra } from "@/lan-types"
 import { CardParticles } from "@/components/landing/profil/kerja-sama/particles"
 
-/**
- * Warna aksen per kategori -- sekarang RATA (satu warna opasitas rendah),
- * bukan gradien, supaya tidak terlalu mendominasi dan tetap netral kalau
- * nanti ditambah fitur cover/banner per mitra (seperti di Naskah).
- */
-const AKSEN: Record<KategoriMitra, { tint: string; teks: string; lencana: string }> = {
-  "Dunia Usaha & Industri": {
-    tint: "bg-primary/[0.05]",
-    teks: "text-primary",
-    lencana: "bg-primary/15 text-primary",
-  },
-  "Perguruan Tinggi": {
-    tint: "bg-lavender/[0.05]",
-    teks: "text-lavender",
-    lencana: "bg-lavender/15 text-lavender",
-  },
-  "Pemerintah & Instansi": {
-    tint: "bg-warn/[0.05]",
-    teks: "text-warn",
-    lencana: "bg-warn/15 text-warn",
-  },
-  "Organisasi Profesi": {
-    tint: "bg-chart-4/[0.05]",
-    teks: "text-chart-4",
-    lencana: "bg-chart-4/15 text-chart-4",
-  },
-  "Media & Komunitas": {
-    tint: "bg-lime/[0.05]",
-    teks: "text-lime",
-    lencana: "bg-lime/15 text-lime",
-  },
+/** Warna cuma dipakai di badge kategori -- bagian lain kartu sengaja netral. */
+const LENCANA: Record<KategoriMitra, string> = {
+  "Dunia Usaha & Industri": "bg-primary/15 text-primary",
+  "Perguruan Tinggi": "bg-lavender/15 text-lavender",
+  "Pemerintah & Instansi": "bg-warn/15 text-warn",
+  "Organisasi Profesi": "bg-chart-4/15 text-chart-4",
+  "Media & Komunitas": "bg-lime/15 text-lime",
 }
 
 export function MitraCard({
@@ -56,7 +32,6 @@ export function MitraCard({
 
   const tampil = mitra.lingkup.slice(0, 3)
   const sisa = mitra.lingkup.length - tampil.length
-  const aksen = AKSEN[mitra.kategori]
 
   return (
     <button
@@ -64,18 +39,17 @@ export function MitraCard({
       onClick={() => onDetail(mitra)}
       className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-xl border border-black/10 bg-card p-5 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg dark:border-white/12"
     >
-      {/* Latar: warna kategori rata + partikel tersebar di seluruh bodi kartu (bukan cuma strip kecil) */}
-      <span className={cn("absolute inset-0", aksen.tint)} aria-hidden="true" />
-      <CardParticles seed={index} className={cn("absolute inset-0", aksen.teks)} />
+      {/* Partikel dekoratif netral -- cuma badge di bawah yang berwarna sesuai kategori */}
+      <CardParticles seed={index} className="absolute inset-0 text-foreground" />
 
       <span className="relative flex items-start justify-between gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-card font-heading text-xs font-bold text-foreground ring-1 ring-border">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent font-heading text-xs font-bold text-foreground ring-1 ring-border">
           {initials}
         </span>
         <span
           className={cn(
             "shrink-0 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide uppercase",
-            aksen.lencana
+            LENCANA[mitra.kategori]
           )}
         >
           {mitra.kategori}
@@ -108,12 +82,7 @@ export function MitraCard({
           />
           {mitra.berakhir ? "Berakhir" : "Masih berjalan"}
         </span>
-        <span
-          className={cn(
-            "flex items-center gap-1.5 text-sm font-medium transition-colors group-hover:text-foreground",
-            aksen.teks
-          )}
-        >
+        <span className="flex items-center gap-1.5 text-sm font-medium text-primary transition-colors group-hover:text-foreground">
           Lihat detail
           <ArrowUpRightIcon
             className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

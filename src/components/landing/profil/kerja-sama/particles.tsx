@@ -14,7 +14,7 @@ const SUDUT_EMAS = 137.50776405003785 // derajat -- "golden angle", dipakai alam
  */
 export function CardParticles({
   seed = 0,
-  count = 10,
+  count = 14,
   className,
 }: {
   /** Beda-bedakan tiap kartu (mis. index kartu di grid) biar polanya tidak identik satu sama lain. */
@@ -27,11 +27,15 @@ export function CardParticles({
     const rad = ((n * SUDUT_EMAS) * Math.PI) / 180
     const radius = Math.sqrt((n % count) / count) // 0..1 -- makin besar n, makin jauh dari pusat
 
+    // Dibulatkan ke presisi pendek & TETAP (bukan presisi penuh hasil Math.cos/sin)
+    // -- kalau dibiarkan panjang, browser membulatkannya ulang pas di-parse dari
+    // HTML, dan itu yang bikin React salah kira server & client beda (hydration
+    // mismatch), padahal angkanya memang identik di kedua sisi.
     return {
-      left: 50 + radius * 44 * Math.cos(rad),
-      top: 50 + radius * 44 * Math.sin(rad),
-      ukuran: 10 + ((n * 7) % 14), // bervariasi 10..24px
-      opasitas: 0.05 + 0.1 * (1 - radius), // dipertipis -- sekarang nyebar di seluruh bodi kartu, bukan cuma strip kecil
+      left: Number((50 + radius * 44 * Math.cos(rad)).toFixed(2)),
+      top: Number((50 + radius * 44 * Math.sin(rad)).toFixed(2)),
+      ukuran: 12 + ((n * 7) % 18), // bervariasi 12..30px
+      opasitas: Number((0.1 + 0.18 * (1 - radius)).toFixed(3)), // dinaikkan -- biar lebih kelihatan
       putar: (n * 47) % 360,
       Ikon: IKON[n % IKON.length],
     }
