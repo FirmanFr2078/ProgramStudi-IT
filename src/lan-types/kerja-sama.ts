@@ -1,3 +1,4 @@
+
 export type KategoriMitra =
   | "Dunia Usaha & Industri"
   | "Perguruan Tinggi"
@@ -15,4 +16,5 @@ export type Mitra = {
   mulai: string // ISO date
   berakhir?: string // ISO date, kosong = masih berjalan
   pic?: string // kontak/penanggung jawab
+  banner?: string // URL gambar banner kartu; kosong = pakai siteConfig.defaultCardBanner
 }

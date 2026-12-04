@@ -1,3 +1,4 @@
+
 "use client"
 
 import {
@@ -7,6 +8,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet"
+
 import type { Mitra } from "@/lan-types"
 
 function formatTanggal(iso: string) {
@@ -24,7 +26,10 @@ export function DetailMitraSheet({
   onClose: () => void
 }) {
   return (
-    <Sheet open={!!mitra} onOpenChange={(open) => !open && onClose()}>
+    <Sheet
+      open={!!mitra}
+      onOpenChange={(open) => !open && onClose()}
+    >
       <SheetContent side="right" className="overflow-y-auto">
         {mitra && (
           <>
@@ -32,11 +37,16 @@ export function DetailMitraSheet({
               <p className="text-sm font-medium text-primary">
                 {mitra.kategori}
               </p>
+
               <SheetTitle>{mitra.nama}</SheetTitle>
-              <SheetDescription>{mitra.ringkasan}</SheetDescription>
+
+              <SheetDescription>
+                {mitra.ringkasan}
+              </SheetDescription>
             </SheetHeader>
 
             <div className="flex flex-col gap-5 px-4 pb-6">
+              {/* LINGKUP KERJA SAMA */}
               <div className="flex flex-wrap gap-1.5">
                 {mitra.lingkup.map((l) => (
                   <span
@@ -48,31 +58,46 @@ export function DetailMitraSheet({
                 ))}
               </div>
 
+              {/* DESKRIPSI */}
               <div className="flex flex-col gap-3">
                 {mitra.deskripsi.map((p, i) => (
-                  <p key={i} className="text-sm leading-relaxed text-muted-foreground">
+                  <p
+                    key={i}
+                    className="text-sm leading-relaxed text-muted-foreground"
+                  >
                     {p}
                   </p>
                 ))}
               </div>
 
+              {/* INFORMASI */}
               <dl className="flex flex-col gap-2 border-t pt-4 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">Mulai kerja sama</dt>
+                  <dt className="text-muted-foreground">
+                    Mulai kerja sama
+                  </dt>
                   <dd>{formatTanggal(mitra.mulai)}</dd>
                 </div>
+
                 <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">Status</dt>
+                  <dt className="text-muted-foreground">
+                    Status
+                  </dt>
                   <dd>
                     {mitra.berakhir
                       ? `Berakhir ${formatTanggal(mitra.berakhir)}`
                       : "Masih berjalan"}
                   </dd>
                 </div>
+
                 {mitra.pic && (
                   <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">Kontak</dt>
-                    <dd className="text-right">{mitra.pic}</dd>
+                    <dt className="text-muted-foreground">
+                      Kontak
+                    </dt>
+                    <dd className="text-right">
+                      {mitra.pic}
+                    </dd>
                   </div>
                 )}
               </dl>

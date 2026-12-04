@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 
-import { getKerjaSama } from "@/data/kerja-sama";
-import { PageHeader } from "@/components/landing/page-header";
-import { KerjaSamaList } from "@/components/landing/profil/kerja-sama/list";
+import type { Metadata } from "next"
+
+import { getKerjaSama } from "@/data/kerja-sama"
+import { PageHeader } from "@/components/landing/page-header"
+import { KerjaSamaList } from "@/components/landing/profil/kerja-sama/list"
 
 export const metadata: Metadata = {
   title: "Kerja Sama",
   description:
     "Mitra kerja sama Program Studi Teknik Informatika Universitas Islam Balitar dari dunia usaha, perguruan tinggi, pemerintah, organisasi profesi, dan media.",
-};
+}
 
 export default async function KerjaSamaPage() {
-  const mitra = await getKerjaSama();
+  const mitra = await getKerjaSama()
 
   return (
     <>
@@ -24,5 +25,5 @@ export default async function KerjaSamaPage() {
         <KerjaSamaList data={mitra} />
       </section>
     </>
-  );
+  )
 }

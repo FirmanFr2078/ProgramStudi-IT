@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useMemo, useState } from "react"
@@ -19,26 +20,48 @@ export function KerjaSamaList({ data }: { data: Mitra[] }) {
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState<Mitra | null>(null)
 
-  const kategoris = useMemo(() => Array.from(new Set(data.map((m) => m.kategori))), [data])
+  const kategoris = useMemo(
+    () => Array.from(new Set(data.map((m) => m.kategori))),
+    [data]
+  )
 
   const tahunList = useMemo(
-    () => Array.from(new Set(data.map((m) => new Date(m.mulai).getFullYear()))).sort((a, b) => b - a),
+    () =>
+      Array.from(
+        new Set(data.map((m) => new Date(m.mulai).getFullYear()))
+      ).sort((a, b) => b - a),
     [data]
   )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
+
     return data.filter((m) => {
-      const cocokKategori = active === "Semua" || m.kategori === active
-      const cocokTahun = tahun === "Semua" || new Date(m.mulai).getFullYear() === Number(tahun)
+      const cocokKategori =
+        active === "Semua" || m.kategori === active
+
+      const cocokTahun =
+        tahun === "Semua" ||
+        new Date(m.mulai).getFullYear() === Number(tahun)
+
       const cocokKata =
-        q.length === 0 || m.nama.toLowerCase().includes(q) || m.ringkasan.toLowerCase().includes(q)
+        q.length === 0 ||
+        m.nama.toLowerCase().includes(q) ||
+        m.ringkasan.toLowerCase().includes(q)
+
       return cocokKategori && cocokTahun && cocokKata
     })
   }, [data, active, tahun, query])
 
-  const totalHalaman = Math.max(1, Math.ceil(filtered.length / PER_HALAMAN))
-  const ditampilkan = filtered.slice((page - 1) * PER_HALAMAN, page * PER_HALAMAN)
+  const totalHalaman = Math.max(
+    1,
+    Math.ceil(filtered.length / PER_HALAMAN)
+  )
+
+  const ditampilkan = filtered.slice(
+    (page - 1) * PER_HALAMAN,
+    page * PER_HALAMAN
+  )
 
   function gantiKategori(kategori: string) {
     setActive(kategori)
@@ -83,17 +106,28 @@ export function KerjaSamaList({ data }: { data: Mitra[] }) {
         >
           {ditampilkan.map((mitra, i) => (
             <Reveal key={mitra.slug} delay={i * 60}>
-              <MitraCard mitra={mitra} index={i} onDetail={setSelected} />
+              <MitraCard
+                mitra={mitra}
+                index={i}
+                onDetail={setSelected}
+              />
             </Reveal>
           ))}
         </div>
       )}
 
       {totalHalaman > 1 && (
-        <KerjaSamaPagination page={page} totalPages={totalHalaman} onChange={setPage} />
+        <KerjaSamaPagination
+          page={page}
+          totalPages={totalHalaman}
+          onChange={setPage}
+        />
       )}
 
-      <DetailMitraSheet mitra={selected} onClose={() => setSelected(null)} />
+      <DetailMitraSheet
+        mitra={selected}
+        onClose={() => setSelected(null)}
+      />
     </div>
   )
 }
