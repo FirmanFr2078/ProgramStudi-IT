@@ -4,7 +4,7 @@ const dummy: Mitra[] = [
   {
     slug: "pt-teknologi-nusantara",
     nama: "PT Teknologi Nusantara",
-    kategori: "Dunia Usaha & Industri",
+    kategori: "Dunia Usaha dan Industri",
     ringkasan: "Penyedia tempat magang dan proyek pengembangan aplikasi bagi mahasiswa.",
     lingkup: ["Magang", "Proyek Bersama", "Rekrutmen Lulusan"],
     deskripsi: [
@@ -13,11 +13,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2024-02-01",
     pic: "Tim HRD & Talent Development",
+    lokasi: "Kota Malang, Indonesia",
   },
   {
     slug: "pt-cipta-data-indonesia",
     nama: "PT Cipta Data Indonesia",
-    kategori: "Dunia Usaha & Industri",
+    kategori: "Dunia Usaha dan Industri",
     ringkasan: "Kolaborasi riset data dan pelatihan data science untuk mahasiswa dan dosen.",
     lingkup: ["Riset Bersama", "Pelatihan", "Sertifikasi"],
     deskripsi: [
@@ -26,11 +27,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2025-01-15",
     pic: "Divisi Data & Analytics",
+    lokasi: "Kota Surabaya, Indonesia",
   },
   {
     slug: "pt-solusi-cloud-nusantara",
     nama: "PT Solusi Cloud Nusantara",
-    kategori: "Dunia Usaha & Industri",
+    kategori: "Dunia Usaha dan Industri",
     ringkasan: "Penyedia infrastruktur cloud dan pelatihan DevOps bagi mahasiswa.",
     lingkup: ["Pelatihan DevOps", "Sertifikasi Cloud", "Magang"],
     deskripsi: [
@@ -39,6 +41,7 @@ const dummy: Mitra[] = [
     ],
     mulai: "2025-05-01",
     pic: "Divisi Partnership",
+    lokasi: "Jakarta Selatan, Indonesia",
   },
   {
     slug: "universitas-mitra-malang",
@@ -53,6 +56,7 @@ const dummy: Mitra[] = [
     mulai: "2023-08-01",
     berakhir: "2027-08-01",
     pic: "Kantor Kerja Sama Internasional",
+    lokasi: "Kota Malang, Indonesia",
   },
   {
     slug: "universitas-teknologi-surabaya",
@@ -66,6 +70,7 @@ const dummy: Mitra[] = [
     ],
     mulai: "2024-09-01",
     pic: "LPPM",
+    lokasi: "Kota Surabaya, Indonesia",
   },
   {
     slug: "politeknik-negeri-malang",
@@ -80,11 +85,12 @@ const dummy: Mitra[] = [
     mulai: "2023-03-01",
     berakhir: "2025-03-01",
     pic: "Wakil Direktur I",
+    lokasi: "Kota Malang, Indonesia",
   },
   {
     slug: "dinas-kominfo-blitar",
     nama: "Dinas Komunikasi dan Informatika Kabupaten Blitar",
-    kategori: "Pemerintah & Instansi",
+    kategori: "Pemerintah dan Instansi",
     ringkasan: "Pengabdian masyarakat dan digitalisasi layanan desa.",
     lingkup: ["Pengabdian Masyarakat", "Digitalisasi Desa", "KKN Tematik"],
     deskripsi: [
@@ -93,11 +99,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2024-06-01",
     pic: "Bidang Aplikasi Informatika",
+    lokasi: "Kabupaten Blitar, Indonesia",
   },
   {
     slug: "bappeda-kabupaten-blitar",
     nama: "BAPPEDA Kabupaten Blitar",
-    kategori: "Pemerintah & Instansi",
+    kategori: "Pemerintah dan Instansi",
     ringkasan: "Penyusunan sistem informasi perencanaan pembangunan daerah.",
     lingkup: ["Sistem Informasi", "Konsultasi Data", "Magang"],
     deskripsi: [
@@ -106,11 +113,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2024-11-01",
     pic: "Bidang Litbang",
+    lokasi: "Kabupaten Blitar, Indonesia",
   },
   {
     slug: "dinas-pendidikan-kota-blitar",
     nama: "Dinas Pendidikan Kota Blitar",
-    kategori: "Pemerintah & Instansi",
+    kategori: "Pemerintah dan Instansi",
     ringkasan: "Pendampingan digitalisasi arsip dan layanan sekolah.",
     lingkup: ["Pengabdian Masyarakat", "Digitalisasi Arsip"],
     deskripsi: [
@@ -120,6 +128,7 @@ const dummy: Mitra[] = [
     mulai: "2022-07-01",
     berakhir: "2024-07-01",
     pic: "Seksi Kurikulum",
+    lokasi: "Kota Blitar, Indonesia",
   },
   {
     slug: "aptikom",
@@ -133,6 +142,7 @@ const dummy: Mitra[] = [
     ],
     mulai: "2022-01-01",
     pic: "Sekretariat APTIKOM Wilayah",
+    lokasi: "Jakarta, Indonesia",
   },
   {
     slug: "ikatan-ahli-informatika-indonesia",
@@ -146,6 +156,7 @@ const dummy: Mitra[] = [
     ],
     mulai: "2023-06-01",
     pic: "Pengurus Wilayah Jawa Timur",
+    lokasi: "Kota Surabaya, Indonesia",
   },
   {
     slug: "asosiasi-industri-perangkat-lunak",
@@ -159,11 +170,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2025-02-01",
     pic: "Divisi Hubungan Akademik",
+    lokasi: "Jakarta, Indonesia",
   },
   {
     slug: "radio-komunitas-blitar",
     nama: "Radio Komunitas Blitar FM",
-    kategori: "Media & Komunitas",
+    kategori: "Media dan Komunitas",
     ringkasan: "Publikasi kegiatan prodi dan edukasi literasi digital masyarakat.",
     lingkup: ["Publikasi", "Edukasi Publik", "Siaran Bersama"],
     deskripsi: [
@@ -172,11 +184,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2025-03-01",
     pic: "Bagian Siaran & Produksi",
+    lokasi: "Kota Blitar, Indonesia",
   },
   {
     slug: "komunitas-developer-blitar",
     nama: "Komunitas Developer Blitar (DevBlitar)",
-    kategori: "Media & Komunitas",
+    kategori: "Media dan Komunitas",
     ringkasan: "Ruang berbagi praktik terbaik pengembangan perangkat lunak bagi mahasiswa dan praktisi lokal.",
     lingkup: ["Meetup Rutin", "Mentoring", "Hackathon"],
     deskripsi: [
@@ -185,11 +198,12 @@ const dummy: Mitra[] = [
     ],
     mulai: "2024-04-01",
     pic: "Koordinator Komunitas",
+    lokasi: "Kota Blitar, Indonesia",
   },
   {
     slug: "blitar-tv",
     nama: "Blitar TV",
-    kategori: "Media & Komunitas",
+    kategori: "Media dan Komunitas",
     ringkasan: "Liputan kegiatan akademik dan prestasi mahasiswa secara berkala.",
     lingkup: ["Publikasi", "Liputan Kegiatan"],
     deskripsi: [
@@ -199,6 +213,7 @@ const dummy: Mitra[] = [
     mulai: "2022-10-01",
     berakhir: "2024-10-01",
     pic: "Redaksi Blitar TV",
+    lokasi: "Kota Blitar, Indonesia",
   },
 ]
 

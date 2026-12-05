@@ -1,10 +1,9 @@
-
 export type KategoriMitra =
-  | "Dunia Usaha & Industri"
+  | "Dunia Usaha dan Industri"
   | "Perguruan Tinggi"
-  | "Pemerintah & Instansi"
+  | "Pemerintah dan Instansi"
   | "Organisasi Profesi"
-  | "Media & Komunitas"
+  | "Media dan Komunitas"
 
 export type Mitra = {
   slug: string
@@ -16,5 +15,6 @@ export type Mitra = {
   mulai: string // ISO date
   berakhir?: string // ISO date, kosong = masih berjalan
   pic?: string // kontak/penanggung jawab
-  banner?: string // URL gambar banner kartu; kosong = pakai siteConfig.defaultCardBanner
+  banner?: string // URL gambar banner kartu
+  lokasi?: string // kota + wilayah, mis. "Kota Medan, Indonesia" -- opsional, kosong = baris lokasi di kartu disembunyikan
 }

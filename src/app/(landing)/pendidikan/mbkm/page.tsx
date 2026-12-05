@@ -29,7 +29,7 @@ export default async function MbkmPage() {
   const mitraMbkm = mitra
     .filter(
       (m) =>
-        m.kategori === "Dunia Usaha & Industri" ||
+        m.kategori === "Dunia Usaha dan Industri" ||
         m.kategori === "Perguruan Tinggi"
     )
     .slice(0, 6)

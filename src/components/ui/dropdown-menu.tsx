@@ -5,6 +5,8 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { ChevronRightIcon, CheckIcon } from "lucide-react"
 
+import { ScrollArea } from "@/components/ui/scroll-area"
+
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
@@ -23,6 +25,7 @@ function DropdownMenuContent({
   side = "bottom",
   sideOffset = 4,
   className,
+  children,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
@@ -38,11 +41,31 @@ function DropdownMenuContent({
         side={side}
         sideOffset={sideOffset}
       >
+        {/* Popup sekarang cuma "bingkai" (rounded + bg + shadow + animasi
+            masuk/keluar) -- scroll-nya dipindah ke ScrollArea di dalamnya,
+            biar scrollbar-nya tipis & ngikut tema (bukan scrollbar bawaan
+            browser yang gemuk & warnanya ga nyambung sama popover gelap). */}
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn("z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0 data-closed:zoom-out-95", className )}
+          className={cn("z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", className )}
           {...props}
-        />
+        >
+          {/* flex-1 min-h-0 (BUKAN max-h lagi) -- trik flexbox standar buat
+              "area scroll yang ngisi sisa tinggi di dalam container yang
+              tingginya sudah dibatasi (max-h di Popup di atas)". Ini dipakai
+              karena max-height + child yang height-nya persentase (Viewport
+              ScrollArea pakai size-full) itu kombinasi yang RAPUH secara CSS:
+              box yang tingginya cuma dibatasi max-height (bukan height
+              eksplisit) belum tentu kasih "tinggi pasti" ke child-nya, jadi
+              Viewport-nya gagal ke-constrain beneran -- keliatan kepotong
+              tapi nggak ada yang bisa discroll. Popup di atas (parent-nya)
+              sekarang jadi flex flex-col, jadi ScrollArea sebagai flex child
+              dengan flex-1 + min-h-0 selalu dapat tinggi pasti, di semua
+              browser. */}
+          <ScrollArea className="min-h-0 flex-1">
+            <div className="p-1">{children}</div>
+          </ScrollArea>
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   )

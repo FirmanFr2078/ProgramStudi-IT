@@ -1,25 +1,44 @@
-import { StarIcon, SparklesIcon, CircleIcon } from "lucide-react"
+import {
+  HandshakeIcon,
+  GraduationCapIcon,
+  NetworkIcon,
+  GlobeIcon,
+  SparklesIcon,
+  CircleIcon,
+} from "lucide-react"
 import { cn } from "cn"
 
-const IKON = [StarIcon, SparklesIcon, CircleIcon] as const
 const SUDUT_EMAS = 137.50776405003785 // derajat -- "golden angle", dipakai alam buat sebar biji bunga matahari
+
+/** Campuran ikon kerja sama & akademik (handshake, graduation cap, network,
+ *  globe) diselingi 2 ikon netral (sparkles, circle) buat tekstur. Tiap jenis
+ *  ikon dikasih 1 warna TETAP dari token tema proyek (primary/lavender/
+ *  chart-4/lime), konsisten sama badge kategori & ikut light/dark mode. */
+const IKON = [
+  { Ikon: HandshakeIcon, warna: "text-primary" },
+  { Ikon: GraduationCapIcon, warna: "text-lavender" },
+  { Ikon: NetworkIcon, warna: "text-chart-4" },
+  { Ikon: GlobeIcon, warna: "text-lime" },
+  { Ikon: SparklesIcon, warna: "text-foreground" },
+  { Ikon: CircleIcon, warna: "text-foreground" },
+] as const
 
 /**
  * Latar dekoratif berisi beberapa ikon lucide yang disebar lewat rumus
- * sunflower spiral (pola sebar biji bunga matahari): posisi dihitung MURNI
- * dari nomor urut (i) lewat sudut emas -- BUKAN Math.random. Jadi hasilnya
- * selalu identik antara render di server & di browser (tidak ada risiko
- * "hydration mismatch" React), tapi polanya tetap kelihatan acak alami
- * karena memang begitu cara kerja rumus sudut emas ini di alam.
+ * sunflower spiral: posisi dihitung MURNI dari nomor urut (i) lewat sudut
+ * emas -- BUKAN Math.random, jadi tidak ada risiko hydration mismatch.
  *
- * Opacity sengaja dibikin tipis (sesuai masukan: versi "kelihatan lebih jelas"
- * sebelumnya malah kurang enak) -- yang bikin tetap "hidup" walau samar adalah
- * animasi float+twinkle yang halus dan durasinya beda tiap partikel (biar ga
- * kelihatan "berdenyut bareng" yang malah norak).
+ * Radius maksimum DIKEMBALIKAN ke 44 (sempat dikecilkan ke 32 di revisi
+ * sebelumnya, tapi itu bikin partikel ngumpul ke tengah -- dikembalikan
+ * supaya nyebar penuh ke seluruh area kayak awalnya). Supaya tetap ga
+ * jarang/jauh-jauhan walau nyebar luas, `count` default dinaikkan jadi 20
+ * (dari 14 semula) -- areanya sama luas, tapi titiknya lebih banyak/padat.
+ * Ukuran ikon dikembalikan ke 10-24px (sempat dikecilkan ke 8-20px buat
+ * nyesuain radius kecil kemarin, sekarang gak perlu lagi).
  */
 export function CardParticles({
   seed = 0,
-  count = 14,
+  count = 20,
   className,
 }: {
   /** Beda-bedakan tiap kartu (mis. index kartu di grid) biar polanya tidak identik satu sama lain. */
@@ -32,22 +51,15 @@ export function CardParticles({
     const rad = ((n * SUDUT_EMAS) * Math.PI) / 180
     const radius = Math.sqrt((n % count) / count) // 0..1 -- makin besar n, makin jauh dari pusat
 
-    // Dibulatkan ke presisi pendek & TETAP (bukan presisi penuh hasil Math.cos/sin)
-    // -- kalau dibiarkan panjang, browser membulatkannya ulang pas di-parse dari
-    // HTML, dan itu yang bikin React salah kira server & client beda (hydration
-    // mismatch), padahal angkanya memang identik di kedua sisi.
     return {
       left: Number((50 + radius * 44 * Math.cos(rad)).toFixed(2)),
       top: Number((50 + radius * 44 * Math.sin(rad)).toFixed(2)),
       ukuran: 10 + ((n * 7) % 14), // 10..24px
-      opasitas: Number((0.05 + 0.1 * (1 - radius)).toFixed(3)),
+      opasitas: Number((0.12 + 0.22 * (1 - radius)).toFixed(3)),
       putar: (n * 47) % 360,
-      // Durasi & delay animasi beda-beda per partikel (deterministik dari n,
-      // bukan Math.random -- alasan sama seperti di atas) biar gerakannya ga
-      // keliatan serempak/robotik.
       durasi: 5 + (n % 5), // 5..9 detik
-      delay: Number((((n * 0.37) % 1) * -9).toFixed(2)), // offset negatif -- mulai di tengah siklus, ga semua mulai bareng dari 0
-      Ikon: IKON[n % IKON.length],
+      delay: Number((((n * 0.37) % 1) * -9).toFixed(2)),
+      ...IKON[n % IKON.length],
     }
   })
 
@@ -56,7 +68,10 @@ export function CardParticles({
       {titik.map((t, i) => (
         <t.Ikon
           key={i}
-          className="absolute animate-[partikel-melayang_var(--durasi)_ease-in-out_infinite] text-current"
+          className={cn(
+            "absolute animate-[partikel-melayang_var(--durasi)_ease-in-out_infinite]",
+            t.warna
+          )}
           style={{
             left: `${t.left}%`,
             top: `${t.top}%`,
@@ -64,9 +79,6 @@ export function CardParticles({
             height: t.ukuran,
             opacity: t.opasitas,
             transform: `rotate(${t.putar}deg)`,
-            // Variabel CSS kustom dibaca sama keyframe di bawah -- translate dasar
-            // (-50%,-50%) dipertahankan di keyframe itu sendiri, bukan di style ini,
-            // supaya animasi transform-nya nggak nimpa posisi tengahnya.
             ["--durasi" as string]: `${t.durasi}s`,
             animationDelay: `${t.delay}s`,
           }}

@@ -86,7 +86,7 @@ export function DetailMitraSheet({
                   <dd>
                     {mitra.berakhir
                       ? `Berakhir ${formatTanggal(mitra.berakhir)}`
-                      : "Masih berjalan"}
+                      : "Masih berlaku"}
                   </dd>
                 </div>
 
