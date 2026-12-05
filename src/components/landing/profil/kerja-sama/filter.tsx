@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { SearchIcon, SlidersHorizontalIcon } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
@@ -52,6 +53,28 @@ export function KerjaSamaToolbar({
 
   const adaFilterAktif = active !== "Semua" || tahun !== "Semua"
 
+  // Dropdown dikontrol state sendiri (bukan uncontrolled) -- SATU-SATUNYA
+  // alasannya supaya bisa dipaksa nutup pas layar di-resize balik ke
+  // desktop (lihat effect di bawah). Popup Base UI Menu dirender lewat
+  // Portal, jadi kalau cuma disembunyikan lewat CSS (sm:hidden di trigger-
+  // nya) popup-nya nggak ikut hilang -- itu bug "nyangkut" yang kemarin
+  // kejadian.
+  const [filterTerbuka, setFilterTerbuka] = useState(false)
+
+  useEffect(() => {
+    // 640px = breakpoint "sm" bawaan Tailwind v4 (sudah dicek, tidak
+    // di-override di globals.css proyek ini).
+    const mq = window.matchMedia("(min-width: 640px)")
+
+    function tanganiPerubahan(e: MediaQueryList | MediaQueryListEvent) {
+      if (e.matches) setFilterTerbuka(false)
+    }
+
+    tanganiPerubahan(mq)
+    mq.addEventListener("change", tanganiPerubahan)
+    return () => mq.removeEventListener("change", tanganiPerubahan)
+  }, [])
+
   return (
     <div className="flex flex-nowrap items-center gap-2 transition-all duration-200">
       <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
@@ -98,9 +121,9 @@ export function KerjaSamaToolbar({
         </Select>
       </div>
 
-      {/* Filter versi kompak (1 ikon) -- cuma tampil di bawah sm */}
+      {/* Filter versi kompak (1 ikon, dropdown) -- cuma tampil di bawah sm */}
       <div className="shrink-0 sm:hidden">
-        <DropdownMenu>
+        <DropdownMenu open={filterTerbuka} onOpenChange={setFilterTerbuka}>
           <DropdownMenuTrigger
             render={
               <Button
@@ -121,9 +144,6 @@ export function KerjaSamaToolbar({
             )}
           </DropdownMenuTrigger>
 
-          {/* w-56 (dari w-48) + text-xs di tiap item -- nama kategori yang
-              panjang ("Dunia Usaha dan Industri") jadi lebih jarang ke-wrap
-              2 baris, daftarnya jadi lebih pendek & ga keliatan "padet". */}
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuRadioGroup value={active} onValueChange={(v) => v && onActiveChange(v)}>
               <DropdownMenuLabel>Kategori</DropdownMenuLabel>
