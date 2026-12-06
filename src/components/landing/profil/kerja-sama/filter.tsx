@@ -5,7 +5,6 @@ import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -145,46 +144,42 @@ export function KerjaSamaToolbar({
             )}
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent align="end" className="w-56 overflow-hidden p-0">
-            <ScrollArea className="h-[min(20rem,var(--available-height))] w-full">
-              <div className="p-2">
-                <DropdownMenuRadioGroup
-                  value={active}
-                  onValueChange={(v) => v && onActiveChange(v)}
+          <DropdownMenuContent align="end" className="w-56">
+            <DropdownMenuRadioGroup
+              value={active}
+              onValueChange={(v) => v && onActiveChange(v)}
+            >
+              <DropdownMenuLabel>Kategori</DropdownMenuLabel>
+
+              {opsiKategori.map((o) => (
+                <DropdownMenuRadioItem
+                  key={o.value}
+                  value={o.value}
+                  className="text-xs"
                 >
-                  <DropdownMenuLabel>Kategori</DropdownMenuLabel>
+                  {o.label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
 
-                  {opsiKategori.map((o) => (
-                    <DropdownMenuRadioItem
-                      key={o.value}
-                      value={o.value}
-                      className="text-xs"
-                    >
-                      {o.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
 
-                <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup
+              value={tahun}
+              onValueChange={(v) => v && onTahunChange(v)}
+            >
+              <DropdownMenuLabel>Tahun</DropdownMenuLabel>
 
-                <DropdownMenuRadioGroup
-                  value={tahun}
-                  onValueChange={(v) => v && onTahunChange(v)}
+              {opsiTahun.map((o) => (
+                <DropdownMenuRadioItem
+                  key={o.value}
+                  value={o.value}
+                  className="text-xs"
                 >
-                  <DropdownMenuLabel>Tahun</DropdownMenuLabel>
-
-                  {opsiTahun.map((o) => (
-                    <DropdownMenuRadioItem
-                      key={o.value}
-                      value={o.value}
-                      className="text-xs"
-                    >
-                      {o.label}
-                    </DropdownMenuRadioItem>
-                  ))}
-                </DropdownMenuRadioGroup>
-              </div>
-            </ScrollArea>
+                  {o.label}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
