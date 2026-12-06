@@ -1,17 +1,18 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { SearchIcon, SlidersHorizontalIcon } from "lucide-react"
+import { useEffect, useState } from "react";
+import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,7 +21,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
 
 export function KerjaSamaToolbar({
   kategoris,
@@ -32,26 +33,26 @@ export function KerjaSamaToolbar({
   query,
   onQueryChange,
 }: {
-  kategoris: string[]
-  active: string
-  onActiveChange: (kategori: string) => void
-  tahunList: number[]
-  tahun: string
-  onTahunChange: (tahun: string) => void
-  query: string
-  onQueryChange: (query: string) => void
+  kategoris: string[];
+  active: string;
+  onActiveChange: (kategori: string) => void;
+  tahunList: number[];
+  tahun: string;
+  onTahunChange: (tahun: string) => void;
+  query: string;
+  onQueryChange: (query: string) => void;
 }) {
   const opsiKategori = [
     { value: "Semua", label: "Semua kategori" },
     ...kategoris.map((k) => ({ value: k, label: k })),
-  ]
+  ];
 
   const opsiTahun = [
     { value: "Semua", label: "Semua tahun" },
     ...tahunList.map((t) => ({ value: String(t), label: String(t) })),
-  ]
+  ];
 
-  const adaFilterAktif = active !== "Semua" || tahun !== "Semua"
+  const adaFilterAktif = active !== "Semua" || tahun !== "Semua";
 
   // Dropdown dikontrol state sendiri (bukan uncontrolled) -- SATU-SATUNYA
   // alasannya supaya bisa dipaksa nutup pas layar di-resize balik ke
@@ -59,21 +60,21 @@ export function KerjaSamaToolbar({
   // Portal, jadi kalau cuma disembunyikan lewat CSS (sm:hidden di trigger-
   // nya) popup-nya nggak ikut hilang -- itu bug "nyangkut" yang kemarin
   // kejadian.
-  const [filterTerbuka, setFilterTerbuka] = useState(false)
+  const [filterTerbuka, setFilterTerbuka] = useState(false);
 
   useEffect(() => {
     // 640px = breakpoint "sm" bawaan Tailwind v4 (sudah dicek, tidak
     // di-override di globals.css proyek ini).
-    const mq = window.matchMedia("(min-width: 640px)")
+    const mq = window.matchMedia("(min-width: 640px)");
 
     function tanganiPerubahan(e: MediaQueryList | MediaQueryListEvent) {
-      if (e.matches) setFilterTerbuka(false)
+      if (e.matches) setFilterTerbuka(false);
     }
 
-    tanganiPerubahan(mq)
-    mq.addEventListener("change", tanganiPerubahan)
-    return () => mq.removeEventListener("change", tanganiPerubahan)
-  }, [])
+    tanganiPerubahan(mq);
+    mq.addEventListener("change", tanganiPerubahan);
+    return () => mq.removeEventListener("change", tanganiPerubahan);
+  }, []);
 
   return (
     <div className="flex flex-nowrap items-center gap-2 transition-all duration-200">
@@ -144,29 +145,49 @@ export function KerjaSamaToolbar({
             )}
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuRadioGroup value={active} onValueChange={(v) => v && onActiveChange(v)}>
-              <DropdownMenuLabel>Kategori</DropdownMenuLabel>
-              {opsiKategori.map((o) => (
-                <DropdownMenuRadioItem key={o.value} value={o.value} className="text-xs">
-                  {o.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
+          <DropdownMenuContent align="end" className="w-56 overflow-hidden p-0">
+            <ScrollArea className="h-[min(20rem,var(--available-height))] w-full">
+              <div className="p-2">
+                <DropdownMenuRadioGroup
+                  value={active}
+                  onValueChange={(v) => v && onActiveChange(v)}
+                >
+                  <DropdownMenuLabel>Kategori</DropdownMenuLabel>
 
-            <DropdownMenuSeparator />
+                  {opsiKategori.map((o) => (
+                    <DropdownMenuRadioItem
+                      key={o.value}
+                      value={o.value}
+                      className="text-xs"
+                    >
+                      {o.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
 
-            <DropdownMenuRadioGroup value={tahun} onValueChange={(v) => v && onTahunChange(v)}>
-              <DropdownMenuLabel>Tahun</DropdownMenuLabel>
-              {opsiTahun.map((o) => (
-                <DropdownMenuRadioItem key={o.value} value={o.value} className="text-xs">
-                  {o.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
+                <DropdownMenuSeparator />
+
+                <DropdownMenuRadioGroup
+                  value={tahun}
+                  onValueChange={(v) => v && onTahunChange(v)}
+                >
+                  <DropdownMenuLabel>Tahun</DropdownMenuLabel>
+
+                  {opsiTahun.map((o) => (
+                    <DropdownMenuRadioItem
+                      key={o.value}
+                      value={o.value}
+                      className="text-xs"
+                    >
+                      {o.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </div>
+            </ScrollArea>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
     </div>
-  )
+  );
 }
