@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { availableDosenOptions, useStrukturBoard } from "@/hooks/dashboard/struktur/use-struktur-board"
 import type { StrukturPosisiAdmin } from "@/types"
-import { StrukturCanvas } from "@/components/struktur/struktur-canvas"
+import { StrukturCanvas } from "@/components/shared/struktur/struktur-canvas"
 import { PosisiDialog } from "./posisi-dialog"
 import { TupoksiSection } from "./tupoksi-section"
 
@@ -29,7 +29,8 @@ function BoardInfo() {
               <strong>+ bulat di garis</strong> : sisipkan posisi atau level baru
             </p>
             <p>klik kartu : ubah data posisi</p>
-            <p>seret latar : geser · Ctrl + scroll : zoom</p>
+            <p>seret latar : geser </p>
+            <p>Ctrl + scroll : zoom</p>
           </div>
         </TooltipContent>
       </Tooltip>

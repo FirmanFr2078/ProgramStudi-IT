@@ -4,7 +4,7 @@ import { getStrukturTreePublic } from "@/database/struktur"
 import { PageHeader } from "@/components/landing/page-header"
 import { Reveal } from "@/components/landing/reveal"
 import { SectionHeading } from "@/components/landing/section-heading"
-import { StrukturCanvas } from "@/components/struktur/struktur-canvas"
+import { StrukturCanvas } from "@/components/shared/struktur/struktur-canvas"
 import { TupoksiList } from "@/components/landing/profil/organisasi/tupoksi-list"
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default async function StrukturOrganisasiPage() {
             posisi={posisi}
             readOnly
             spineColor="#ffffff"
-            className="mt-8 h-[520px] w-full rounded-xl border bg-muted/10"
+            className="mt-8 h-130 w-full rounded-xl border bg-muted/10"
           />
         </Reveal>
       </section>

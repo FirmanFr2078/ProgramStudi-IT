@@ -460,9 +460,7 @@ web-prodi
 │  │  │  │  └─ tag-input.tsx
 │  │  │  └─ struktur
 │  │  │     ├─ posisi-dialog.tsx
-│  │  │     ├─ posisi-node.tsx
 │  │  │     ├─ struktur-board.tsx
-│  │  │     ├─ struktur-canvas.tsx
 │  │  │     ├─ tupoksi-card.tsx
 │  │  │     └─ tupoksi-section.tsx
 │  │  ├─ landing
@@ -526,9 +524,7 @@ web-prodi
 │  │  │  │  │  ├─ pagination.tsx
 │  │  │  │  │  └─ particles.tsx
 │  │  │  │  ├─ organisasi
-│  │  │  │  │  ├─ org-chart-canvas.tsx
-│  │  │  │  │  ├─ org-chart.tsx
-│  │  │  │  │  └─ tupoksi.tsx
+│  │  │  │  │  └─ tupoksi-list.tsx
 │  │  │  │  └─ profile-prodi
 │  │  │  │     ├─ identitas.tsx
 │  │  │  │     ├─ profil-lulusan.tsx
@@ -551,6 +547,10 @@ web-prodi
 │  │  │  ├─ section-heading.tsx
 │  │  │  └─ typography.ts
 │  │  ├─ nav-projects.tsx
+│  │  ├─ shared
+│  │  │  └─ struktur
+│  │  │     ├─ posisi-node.tsx
+│  │  │     └─ struktur-canvas.tsx
 │  │  ├─ team-switcher.tsx
 │  │  ├─ theme-toggle.tsx
 │  │  └─ ui
@@ -598,7 +598,6 @@ web-prodi
 │  │  ├─ kerja-sama.ts
 │  │  ├─ kurikulum.ts
 │  │  ├─ mbkm.ts
-│  │  ├─ organisasi.ts
 │  │  ├─ pendaftaran.ts
 │  │  ├─ penelitian.ts
 │  │  ├─ pengabdian.ts
@@ -704,7 +703,6 @@ web-prodi
 │  │  ├─ kurikulum.ts
 │  │  ├─ mbkm.ts
 │  │  ├─ navigation.ts
-│  │  ├─ organisasi.ts
 │  │  ├─ pendaftaran.ts
 │  │  ├─ prestasi.ts
 │  │  ├─ profile.ts
