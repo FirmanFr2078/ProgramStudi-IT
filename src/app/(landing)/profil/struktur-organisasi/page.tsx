@@ -35,7 +35,7 @@ export default async function StrukturOrganisasiPage() {
           <StrukturCanvas
             posisi={posisi}
             readOnly
-            spineColor="#ffffff"
+            spineColor="color-mix(in oklab, white 55%, transparent)"
             className="mt-8 h-130 w-full rounded-xl border bg-muted/10"
           />
         </Reveal>

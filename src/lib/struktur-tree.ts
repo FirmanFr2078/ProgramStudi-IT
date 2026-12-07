@@ -596,7 +596,8 @@ type RowBlock = {
 }
 type Block = { rows: RowBlock[] }
 
-export function layoutStruktur(list: TreeNode[]): LayoutResult {
+export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean }): LayoutResult {
+  const readOnly = options?.readOnly ?? false
   const byParent = new Map<string | null, TreeNode[]>()
   for (const item of list) {
     const bucket = byParent.get(item.parentId) ?? []
@@ -630,6 +631,18 @@ export function layoutStruktur(list: TreeNode[]): LayoutResult {
     const block: Block = { rows }
     memo.set(node.id, block)
     return block
+  }
+
+  /**
+   * Satu baris yang cuma kebagian 1 kartu (kiri ATAU kanan doang, tanpa kartu lurus). Dipakai HANYA
+   * buat baris PALING BAWAH suatu blok (lihat pemanggilnya) -- baris 1-kartu yang bukan paling bawah
+   * sengaja TIDAK dipanggil fungsi ini, biar tetap kegeser ke samping (sinyal visual "garis utama
+   * cuma numpang lewat di baris ini, bukan berhenti di sini").
+   */
+  function soleSideCardOf(row: RowBlock): Placed | null {
+    if (row.center) return null
+    const cards = [...row.left, ...row.right]
+    return cards.length === 1 ? cards[0] : null
   }
 
   const boxes: LayoutBox[] = []
@@ -677,6 +690,19 @@ export function layoutStruktur(list: TreeNode[]): LayoutResult {
       const isAuthority = false
       const key = `${node.id}-r${row.level}`
 
+      const soleCard = row === lastRow ? soleSideCardOf(row) : null
+      if (soleCard) {
+        // Cuma baris PALING BAWAH yang ditengahkan kalau 1 kartu doang. Baris 1-kartu yang MASIH
+        // ada lanjutan di bawahnya (bukan ujung) sengaja TETAP digeser ke samping -- itu sinyal
+        // visual "ini cabang sejajar, numpang lewat", bukan "jalur utama berhenti/lanjut di sini".
+        // Kalau ikut ditengahkan, garis utama kelihatan nembus pas di dalam kartu itu, kesannya dia
+        // yang jadi perantara ke baris di bawahnya -- padahal semuanya sama-sama anak langsung dari
+        // node yang sama, cuma beda baris buat kebutuhan jarak gambar doang.
+        place(soleCard.node, ax, rowTop)
+        rowTop += CARD_H + ROW_GAP
+        return
+      }
+
       // Jarak tiap kartu samping dari garis tengah: KONSTAN (CARD_W/2 + GAP_X), tidak peduli
       // subtree di bawah kartu itu selebar apa.
       const axes: { placed: Placed; x: number }[] = []
@@ -716,8 +742,9 @@ export function layoutStruktur(list: TreeNode[]): LayoutResult {
     })
 
     const lastTop = rowTops[rowTops.length - 1]
-    const needsAppendSpot = hasSpine && !lastRow.center
-    const spineEnd = lastRow.center ? lastTop : needsAppendSpot ? lastTop + CARD_H + BAR_OFFSET : lastTop - BAR_OFFSET
+    const lastRowCentered = Boolean(lastRow.center) || Boolean(soleSideCardOf(lastRow))
+    const needsAppendSpot = !readOnly && hasSpine && !lastRowCentered
+    const spineEnd = lastRowCentered ? lastTop : needsAppendSpot ? lastTop + CARD_H + BAR_OFFSET : lastTop - BAR_OFFSET
     segment(`${node.id}-spine`, ax, bottom, ax, spineEnd, isGreen)
 
     if (hasSpine) {

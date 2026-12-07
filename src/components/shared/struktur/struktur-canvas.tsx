@@ -58,7 +58,7 @@ export function StrukturCanvas({
   const [view, setView] = useState<View>({ scale: 1, x: 0, y: 0 })
   const [isPanning, setIsPanning] = useState(false)
 
-  const layout = useMemo(() => layoutStruktur(posisi), [posisi])
+  const layout = useMemo(() => layoutStruktur(posisi, { readOnly }), [posisi, readOnly])
   const byId = useMemo(() => new Map(posisi.map((item) => [item.id, item])), [posisi])
   const parentIds = useMemo(
     () => new Set(posisi.map((item) => item.parentId).filter((value): value is string => value !== null)),
