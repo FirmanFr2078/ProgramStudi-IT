@@ -6,7 +6,7 @@ import { cn } from "cn"
 
 import type { CreateTarget } from "@/hooks/dashboard/struktur/use-struktur-board"
 import { layoutStruktur } from "@/lib/struktur-tree"
-import type { StrukturPosisiAdmin } from "@/types"
+import type { StrukturPosisiAdmin, StrukturPosisiPublic } from "@/types"
 import { PosisiNode } from "./posisi-node"
 
 const MIN_SCALE = 0.25
@@ -15,7 +15,7 @@ const MAX_SCALE = 2
 type View = { scale: number; x: number; y: number }
 
 type Props = {
-  posisi: StrukturPosisiAdmin[]
+  posisi: (StrukturPosisiAdmin | StrukturPosisiPublic)[]
   readOnly?: boolean
   /** Warna garis utama. Dashboard: hijau. Landing page: putih. */
   spineColor?: string

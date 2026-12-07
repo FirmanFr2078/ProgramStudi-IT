@@ -8,7 +8,7 @@ import { parseBigIntId } from "@/lib/ids"
 import { prisma } from "@/lib/prisma"
 import { getPublicUrl } from "@/lib/storage"
 import { normalizeStruktur, validateStruktur } from "@/lib/struktur-tree"
-import type { KaprodiInvalid, StrukturPosisiAdmin, StrukturSaveInput } from "@/types"
+import type { KaprodiInvalid, StrukturPosisiAdmin, StrukturPosisiPublic, StrukturSaveInput } from "@/types"
 
 const ENTITY = "tbl_struktur_posisi"
 const REAL_ID = /^\d+$/
@@ -270,4 +270,36 @@ export async function saveStrukturTree(
   })
 
   return getStrukturTreeAdmin()
+}
+
+// ============================================================
+// BACA (publik) -- dipakai halaman landing, TANPA pengecekan permission.
+// Reuse penuh dari getStrukturTreeAdmin supaya logika Kaprodi & normalisasi
+// tetap satu sumber kebenaran. Field yang murni kebutuhan admin (dosenId
+// untuk form edit, kaprodiInvalid untuk warning admin) sengaja dibuang di
+// sini lewat pemetaan eksplisit -- kalau nanti StrukturPosisiPublic nambah
+// field baru, TypeScript akan error di fungsi ini sampai field itu diisi.
+// ============================================================
+
+function toStrukturPosisiPublic(admin: StrukturPosisiAdmin): StrukturPosisiPublic {
+  return {
+    id: admin.id,
+    parentId: admin.parentId,
+    jabatan: admin.jabatan,
+    nama: admin.nama,
+    dosenNama: admin.dosenNama,
+    dosenNidn: admin.dosenNidn,
+    dosenFoto: admin.dosenFoto,
+    level: admin.level,
+    jalur: admin.jalur,
+    urutan: admin.urutan,
+    jarakKosong: admin.jarakKosong,
+    isKaprodi: admin.isKaprodi,
+    tupoksi: admin.tupoksi,
+  }
+}
+
+export async function getStrukturTreePublic(): Promise<StrukturPosisiPublic[]> {
+  const admin = await getStrukturTreeAdmin()
+  return admin.map(toStrukturPosisiPublic)
 }

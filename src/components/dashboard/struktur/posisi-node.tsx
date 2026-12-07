@@ -6,10 +6,12 @@ import { cn } from "cn"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import type { CreateTarget } from "@/hooks/dashboard/struktur/use-struktur-board"
 import { getInitials } from "@/lib/initials"
-import type { StrukturPosisiAdmin } from "@/types"
+import type { StrukturPosisiAdmin, StrukturPosisiPublic } from "@/types"
+
+type PosisiLike = StrukturPosisiAdmin | StrukturPosisiPublic
 
 type Props = {
-  posisi: StrukturPosisiAdmin
+  posisi: PosisiLike
   hasChildren: boolean
   readOnly?: boolean
   onEdit?: (id: string) => void
@@ -37,14 +39,16 @@ function CardPlus({ label, className, onClick }: { label: string; className: str
   )
 }
 
-function kaprodiMessage(posisi: StrukturPosisiAdmin): string | null {
+/** kaprodiInvalid cuma ada di tipe admin -- di tipe publik, kartu Kaprodi tidak pernah menampilkan status "invalid". */
+function kaprodiMessage(posisi: PosisiLike): string | null {
+  if (!("kaprodiInvalid" in posisi)) return null
   if (posisi.kaprodiInvalid === "kosong") return "Invalid data jabatan Kaprodi"
   if (posisi.kaprodiInvalid === "ganda") return "Invalid: lebih dari satu Kaprodi"
   return null
 }
 
 export function PosisiNode({ posisi, hasChildren, readOnly = false, onEdit, onCreate }: Props) {
-  const namaTampil = posisi.dosenId ? posisi.dosenNama : posisi.nama
+  const namaTampil = posisi.dosenNama ?? posisi.nama
   const invalidMessage = posisi.isKaprodi ? kaprodiMessage(posisi) : null
   const isRoot = posisi.parentId === null
 

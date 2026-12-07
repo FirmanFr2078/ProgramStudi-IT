@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { availableDosenOptions, useStrukturBoard } from "@/hooks/dashboard/struktur/use-struktur-board"
 import type { StrukturPosisiAdmin } from "@/types"
+import { StrukturCanvas } from "@/components/struktur/struktur-canvas"
 import { PosisiDialog } from "./posisi-dialog"
-import { StrukturCanvas } from "./struktur-canvas"
 import { TupoksiSection } from "./tupoksi-section"
 
 function BoardInfo() {
