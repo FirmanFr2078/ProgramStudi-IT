@@ -100,3 +100,22 @@ export const strukturSaveSchema = z.object({
     .max(STRUKTUR_MAX_POSISI, `Posisi maksimal ${STRUKTUR_MAX_POSISI}`),
 })
 export type StrukturSaveInput = z.infer<typeof strukturSaveSchema>
+
+
+// Type layer Halaman public landing page
+
+export type StrukturPosisiPublic = {
+  id: string
+  parentId: string | null
+  jabatan: string
+  nama: string | null
+  dosenNama: string | null
+  dosenNidn: string | null
+  dosenFoto: string | null
+  level: number
+  jalur: JalurSambung
+  urutan: number
+  jarakKosong: number
+  isKaprodi: boolean
+  tupoksi: StrukturTupoksiAdmin[]
+}
