@@ -633,16 +633,42 @@ export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean 
     return block
   }
 
+  type EffectiveRow = Pick<RowBlock, "left" | "center" | "right">
+
   /**
-   * Satu baris yang cuma kebagian 1 kartu (kiri ATAU kanan doang, tanpa kartu lurus). Dipakai HANYA
-   * buat baris PALING BAWAH suatu blok (lihat pemanggilnya) -- baris 1-kartu yang bukan paling bawah
-   * sengaja TIDAK dipanggil fungsi ini, biar tetap kegeser ke samping (sinyal visual "garis utama
-   * cuma numpang lewat di baris ini, bukan berhenti di sini").
+   * HANYA DI LANDING (readOnly): baris PALING BAWAH suatu blok yang jadi titik
+   * mati sungguhan (tidak ada lanjutan lagi di bawahnya) dan BELUM punya kartu
+   * tengah -- disebar ulang biar simetris, apa pun cara kartunya kebetulan
+   * tersimpan (numpuk 1 sisi, atau kepincang beberapa kiri-kanan). Pembagiannya
+   * sama persis dengan yang dipakai normalizeStruktur() buat nyelesein konflik
+   * "lurus" ganda: separuh pertama -> kiri, satu di tengah kalau jumlahnya
+   * ganjil -> lurus, separuh terakhir -> kanan. N=1 otomatis jadi "1 kartu di
+   * tengah" (menggantikan soleSideCardOf yang lama).
+   *
+   * INI MURNI RENDER -- jalur/urutan yang tersimpan di database sama sekali
+   * tidak diubah. Sengaja TIDAK berlaku di dashboard: kalau board menampilkan
+   * kartu seolah "lurus" padahal datanya tersimpan "kanan", admin bisa salah
+   * duga arah pas nambah bawahan baru (dikira jadi anak kartu tengah, padahal
+   * kartunya sendiri tetap "kanan") -- dashboard punya caranya sendiri buat
+   * simetris beneran (wizard "3 Posisi Terisi" / "Tembus"), jadi di situ baris
+   * selalu ditampilkan apa adanya sesuai jalur yang tersimpan.
    */
-  function soleSideCardOf(row: RowBlock): Placed | null {
+  function symmetricTerminalRow(row: RowBlock): EffectiveRow | null {
     if (row.center) return null
     const cards = [...row.left, ...row.right]
-    return cards.length === 1 ? cards[0] : null
+    if (cards.length === 0) return null
+
+    const count = cards.length
+    const middle = count % 2 === 1 ? (count - 1) / 2 : -1
+    const left: Placed[] = []
+    const right: Placed[] = []
+    let center: Placed | null = null
+    cards.forEach((item, index) => {
+      if (index === middle) center = item
+      else if (index < count / 2) left.push(item)
+      else right.push(item)
+    })
+    return { left, center, right }
   }
 
   const boxes: LayoutBox[] = []
@@ -664,9 +690,11 @@ export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean 
     const lastRow = block.rows[block.rows.length - 1]
     let rowTop = bottom + ROW_GAP
     const rowTops: number[] = []
+    let lastRowEffectiveCenter: Placed | null = null
 
     block.rows.forEach((row) => {
-      // Titik skip "Penyisipan level vertikal" untuk jarakKosong baris ini.
+      // Titik skip "Penyisipan level vertikal" untuk jarakKosong baris ini -- dihitung dari baris
+      // ASLI (bukan hasil sebar-ulang), karena jarakKosong itu properti data, bukan urusan render.
       const rowCards = [...row.left, ...(row.center ? [row.center] : []), ...row.right]
       const skip = rowCards[0]?.node.jarakKosong ?? 0
       if (skip > 0) {
@@ -689,35 +717,29 @@ export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean 
       // Bar & stub ke kartu kiri/kanan SELALU netral -- hijau cuma dibawa oleh garis spine tunggal di bawah.
       const isAuthority = false
       const key = `${node.id}-r${row.level}`
+      const isLastRow = row === lastRow
 
-      const soleCard = row === lastRow ? soleSideCardOf(row) : null
-      if (soleCard) {
-        // Cuma baris PALING BAWAH yang ditengahkan kalau 1 kartu doang. Baris 1-kartu yang MASIH
-        // ada lanjutan di bawahnya (bukan ujung) sengaja TETAP digeser ke samping -- itu sinyal
-        // visual "ini cabang sejajar, numpang lewat", bukan "jalur utama berhenti/lanjut di sini".
-        // Kalau ikut ditengahkan, garis utama kelihatan nembus pas di dalam kartu itu, kesannya dia
-        // yang jadi perantara ke baris di bawahnya -- padahal semuanya sama-sama anak langsung dari
-        // node yang sama, cuma beda baris buat kebutuhan jarak gambar doang.
-        place(soleCard.node, ax, rowTop)
-        rowTop += CARD_H + ROW_GAP
-        return
-      }
+      // Cuma baris PALING BAWAH, cuma di landing: disebar ulang simetris. Selain itu (dashboard,
+      // atau bukan baris paling bawah), baris dirender apa adanya sesuai jalur yang tersimpan.
+      const symmetric = isLastRow && readOnly ? symmetricTerminalRow(row) : null
+      const effective: EffectiveRow = symmetric ?? row
+      if (isLastRow) lastRowEffectiveCenter = effective.center
 
       // Jarak tiap kartu samping dari garis tengah: KONSTAN (CARD_W/2 + GAP_X), tidak peduli
       // subtree di bawah kartu itu selebar apa.
       const axes: { placed: Placed; x: number }[] = []
-      const innerL = row.center ? CARD_W / 2 : SPINE_CLEARANCE
-      const innerR = row.center ? CARD_W / 2 : SPINE_CLEARANCE
+      const innerL = effective.center ? CARD_W / 2 : SPINE_CLEARANCE
+      const innerR = effective.center ? CARD_W / 2 : SPINE_CLEARANCE
 
       let edge = ax - innerL - GAP_X
-      for (let i = row.left.length - 1; i >= 0; i -= 1) {
-        const item = row.left[i]
+      for (let i = effective.left.length - 1; i >= 0; i -= 1) {
+        const item = effective.left[i]
         const x = edge - CARD_W / 2
         axes.push({ placed: item, x })
         edge = x - CARD_W / 2 - GAP_X
       }
       edge = ax + innerR + GAP_X
-      for (const item of row.right) {
+      for (const item of effective.right) {
         const x = edge + CARD_W / 2
         axes.push({ placed: item, x })
         edge = x + CARD_W / 2 + GAP_X
@@ -733,8 +755,8 @@ export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean 
         }
       }
 
-      if (row.center) {
-        place(row.center.node, ax, rowTop)
+      if (effective.center) {
+        place(effective.center.node, ax, rowTop)
       }
       for (const item of axes) place(item.placed.node, item.x, rowTop)
 
@@ -742,7 +764,7 @@ export function layoutStruktur(list: TreeNode[], options?: { readOnly?: boolean 
     })
 
     const lastTop = rowTops[rowTops.length - 1]
-    const lastRowCentered = Boolean(lastRow.center) || Boolean(soleSideCardOf(lastRow))
+    const lastRowCentered = Boolean(lastRowEffectiveCenter)
     const needsAppendSpot = !readOnly && hasSpine && !lastRowCentered
     const spineEnd = lastRowCentered ? lastTop : needsAppendSpot ? lastTop + CARD_H + BAR_OFFSET : lastTop - BAR_OFFSET
     segment(`${node.id}-spine`, ax, bottom, ax, spineEnd, isGreen)
