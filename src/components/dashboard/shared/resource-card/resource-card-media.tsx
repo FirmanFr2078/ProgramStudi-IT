@@ -15,6 +15,7 @@ type ResourceCardMediaProps = {
   title: string;
   description?: string;
   footerLabel: React.ReactNode;
+  footerAvatar?: { nama: string; foto: string | null };
   footerActions?: React.ReactNode;
   className?: string;
 };
@@ -26,6 +27,7 @@ export function ResourceCardMedia({
   title,
   description,
   footerLabel,
+  footerAvatar,
   footerActions,
   className,
 }: ResourceCardMediaProps) {
@@ -150,7 +152,7 @@ export function ResourceCardMedia({
         )}
       </div>
 
-      <CardFooterRow label={footerLabel} actions={footerActions} />
+      <CardFooterRow label={footerLabel} avatar={footerAvatar} actions={footerActions} />
     </Card>
   );
 }

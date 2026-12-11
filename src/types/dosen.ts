@@ -202,7 +202,7 @@ export type DosenInput = z.infer<typeof dosenInputSchema>
 // ============================================================
 
 export type DosenPendidikanJenjang = { bidang: string; kampus: string }
-export type DosenAttribution = { id: string; nama: string } | null
+export type DosenAttribution = { id: string; nama: string; foto: string | null } | null
 
 export type DosenAdmin = {
   id: string

@@ -77,7 +77,10 @@ export function DosenListView() {
         emptyMessage="Belum ada data dosen."
         onDelete={(item) => deleteDosen(item.id)}
         getDeleteLabel={(item) => item.nama}
-        renderCard={(item, { requestDelete }) => (
+        renderCard={(item, { requestDelete }) => {
+          const pengubah = item.updatedBy ?? item.createdBy
+
+          return (
           <Card size="sm" className="h-full gap-0">
             <div className="flex items-start gap-3 px-(--card-spacing) pt-1 pb-3">
               <Avatar className="size-14 shrink-0">
@@ -111,6 +114,7 @@ export function DosenListView() {
 
             <CardFooterRow
               label={attributionText(item)}
+              avatar={pengubah ? { nama: pengubah.nama, foto: pengubah.foto } : undefined}
               actions={
                 <>
                   <Link
@@ -133,7 +137,8 @@ export function DosenListView() {
               }
             />
           </Card>
-        )}
+          )
+        }}
       />
     </div>
   )

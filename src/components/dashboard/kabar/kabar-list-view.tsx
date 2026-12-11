@@ -26,6 +26,10 @@ function attributionText(item: KabarAdmin) {
   return null;
 }
 
+function attributionPerson(item: KabarAdmin) {
+  return item.updatedBy ?? item.createdBy ?? null;
+}
+
 export function KabarListView() {
   const { data, isLoading, errorMessage, deletingId, deleteKabar } =
     useKabarList();
@@ -84,7 +88,10 @@ export function KabarListView() {
         emptyMessage="Belum ada kabar."
         onDelete={(item) => deleteKabar(item.id)}
         getDeleteLabel={(item) => item.judul}
-        renderCard={(item, { requestDelete }) => (
+        renderCard={(item, { requestDelete }) => {
+          const pengubah = attributionPerson(item);
+
+          return (
           <ResourceCardMedia
             image={item.gambar}
             imageAlt={item.judul}
@@ -100,6 +107,7 @@ export function KabarListView() {
               </Badge>
             }
             footerLabel={attributionText(item)}
+            footerAvatar={pengubah ? { nama: pengubah.nama, foto: pengubah.foto } : undefined}
             footerActions={
               <>
                 <Link
@@ -122,7 +130,8 @@ export function KabarListView() {
               </>
             }
           />
-        )}
+          )
+        }}
       />
     </div>
   );

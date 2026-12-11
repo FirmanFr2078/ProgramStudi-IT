@@ -9,8 +9,8 @@ import { KABAR_FOTO_FOLDER, type ArticleBlock, type KabarAdmin, type KabarInput 
 const ENTITY = "tbl_kabar"
 
 const KABAR_ADMIN_INCLUDE = {
-  created_by: { select: { id_profile: true, nama: true } },
-  updated_by: { select: { id_profile: true, nama: true } },
+  created_by: { select: { id_profile: true, nama: true, foto: true } },
+  updated_by: { select: { id_profile: true, nama: true, foto: true } },
 } satisfies Prisma.tbl_kabarInclude
 
 type KabarRow = Prisma.tbl_kabarGetPayload<{ include: typeof KABAR_ADMIN_INCLUDE }>
@@ -34,8 +34,20 @@ function toKabarAdmin(row: KabarRow): KabarAdmin {
     gambarPath: row.gambar,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
-    createdBy: row.created_by ? { id: row.created_by.id_profile, nama: row.created_by.nama } : null,
-    updatedBy: row.updated_by ? { id: row.updated_by.id_profile, nama: row.updated_by.nama } : null,
+    createdBy: row.created_by
+      ? {
+          id: row.created_by.id_profile,
+          nama: row.created_by.nama,
+          foto: resolveImage(row.created_by.foto),
+        }
+      : null,
+    updatedBy: row.updated_by
+      ? {
+          id: row.updated_by.id_profile,
+          nama: row.updated_by.nama,
+          foto: resolveImage(row.updated_by.foto),
+        }
+      : null,
   }
 }
 

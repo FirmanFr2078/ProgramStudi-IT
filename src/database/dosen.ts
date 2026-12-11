@@ -11,8 +11,8 @@ import type { DosenAdmin, DosenInput, JabatanFungsional } from "@/types"
 const ENTITY = "tbl_dosen"
 
 const DOSEN_ADMIN_INCLUDE = {
-  created_by: { select: { id_profile: true, nama: true } },
-  updated_by: { select: { id_profile: true, nama: true } },
+  created_by: { select: { id_profile: true, nama: true, foto: true } },
+  updated_by: { select: { id_profile: true, nama: true, foto: true } },
 } satisfies Prisma.tbl_dosenInclude
 
 type DosenRow = Prisma.tbl_dosenGetPayload<{ include: typeof DOSEN_ADMIN_INCLUDE }>
@@ -145,10 +145,18 @@ function toDosenAdmin(row: DosenRow): DosenAdmin {
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
     createdBy: row.created_by
-      ? { id: row.created_by.id_profile, nama: row.created_by.nama }
+      ? {
+          id: row.created_by.id_profile,
+          nama: row.created_by.nama,
+          foto: resolveFoto(row.created_by.foto),
+        }
       : null,
     updatedBy: row.updated_by
-      ? { id: row.updated_by.id_profile, nama: row.updated_by.nama }
+      ? {
+          id: row.updated_by.id_profile,
+          nama: row.updated_by.nama,
+          foto: resolveFoto(row.updated_by.foto),
+        }
       : null,
   }
 }

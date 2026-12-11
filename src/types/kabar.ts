@@ -109,7 +109,7 @@ export type KabarInput = z.infer<typeof kabarInputSchema>
 // VIEW ADMIN
 // ============================================================
 
-export type KabarAttribution = { id: string; nama: string } | null
+export type KabarAttribution = { id: string; nama: string; foto: string | null } | null
 
 export type KabarAdmin = {
   id: string
