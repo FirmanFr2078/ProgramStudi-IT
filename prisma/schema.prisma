@@ -46,6 +46,8 @@ model tbl_profiles {
   kabar_updated     tbl_kabar[]                 @relation("KabarUpdatedBy")
   dosen_created     tbl_dosen[]                 @relation("DosenCreatedBy")
   dosen_updated     tbl_dosen[]                 @relation("DosenUpdatedBy")
+  tendik_created    tbl_tendik[]                @relation("TendikCreatedBy")
+  tendik_updated    tbl_tendik[]                @relation("TendikUpdatedBy")
   fasilitas_created tbl_fasilitas[]             @relation("FasilitasCreatedBy")
   fasilitas_updated tbl_fasilitas[]             @relation("FasilitasUpdatedBy")
   agenda_created    tbl_agenda[]                @relation("AgendaCreatedBy")
@@ -252,6 +254,12 @@ model tbl_tendik {
   email       String    @unique @db.VarChar(150)
   telepon     String?   @db.VarChar(20)
   foto        String?   @db.VarChar(255)
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("TendikCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("TendikUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
   updated_at DateTime @updatedAt @db.Timestamptz(6)

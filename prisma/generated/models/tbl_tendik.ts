@@ -46,6 +46,8 @@ export type Tbl_tendikMinAggregateOutputType = {
   email: string | null
   telepon: string | null
   foto: string | null
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -62,6 +64,8 @@ export type Tbl_tendikMaxAggregateOutputType = {
   email: string | null
   telepon: string | null
   foto: string | null
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -79,6 +83,8 @@ export type Tbl_tendikCountAggregateOutputType = {
   email: number
   telepon: number
   foto: number
+  created_by_id: number
+  updated_by_id: number
   created_at: number
   updated_at: number
   _all: number
@@ -105,6 +111,8 @@ export type Tbl_tendikMinAggregateInputType = {
   email?: true
   telepon?: true
   foto?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -121,6 +129,8 @@ export type Tbl_tendikMaxAggregateInputType = {
   email?: true
   telepon?: true
   foto?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
 }
@@ -138,6 +148,8 @@ export type Tbl_tendikCountAggregateInputType = {
   email?: true
   telepon?: true
   foto?: true
+  created_by_id?: true
+  updated_by_id?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -242,6 +254,8 @@ export type Tbl_tendikGroupByOutputType = {
   email: string
   telepon: string | null
   foto: string | null
+  created_by_id: string | null
+  updated_by_id: string | null
   created_at: Date
   updated_at: Date
   _count: Tbl_tendikCountAggregateOutputType | null
@@ -282,8 +296,12 @@ export type tbl_tendikWhereInput = {
   email?: Prisma.StringFilter<"tbl_tendik"> | string
   telepon?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
   foto?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_tendikOrderByWithRelationInput = {
@@ -299,8 +317,12 @@ export type tbl_tendikOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   telepon?: Prisma.SortOrderInput | Prisma.SortOrder
   foto?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_tendikWhereUniqueInput = Prisma.AtLeast<{
@@ -319,8 +341,12 @@ export type tbl_tendikWhereUniqueInput = Prisma.AtLeast<{
   pendidikan?: Prisma.StringFilter<"tbl_tendik"> | string
   telepon?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
   foto?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_tendik" | "slug" | "email">
 
 export type tbl_tendikOrderByWithAggregationInput = {
@@ -336,6 +362,8 @@ export type tbl_tendikOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   telepon?: Prisma.SortOrderInput | Prisma.SortOrder
   foto?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_tendikCountOrderByAggregateInput
@@ -361,6 +389,8 @@ export type tbl_tendikScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"tbl_tendik"> | string
   telepon?: Prisma.StringNullableWithAggregatesFilter<"tbl_tendik"> | string | null
   foto?: Prisma.StringNullableWithAggregatesFilter<"tbl_tendik"> | string | null
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_tendik"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_tendik"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_tendik"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_tendik"> | Date | string
 }
@@ -380,6 +410,8 @@ export type tbl_tendikCreateInput = {
   foto?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutTendik_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutTendik_updatedInput
 }
 
 export type tbl_tendikUncheckedCreateInput = {
@@ -395,6 +427,8 @@ export type tbl_tendikUncheckedCreateInput = {
   email: string
   telepon?: string | null
   foto?: string | null
+  created_by_id?: string | null
+  updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -414,6 +448,8 @@ export type tbl_tendikUpdateInput = {
   foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutTendik_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutTendik_updatedNestedInput
 }
 
 export type tbl_tendikUncheckedUpdateInput = {
@@ -429,6 +465,8 @@ export type tbl_tendikUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -446,6 +484,8 @@ export type tbl_tendikCreateManyInput = {
   email: string
   telepon?: string | null
   foto?: string | null
+  created_by_id?: string | null
+  updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -480,8 +520,20 @@ export type tbl_tendikUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_tendikListRelationFilter = {
+  every?: Prisma.tbl_tendikWhereInput
+  some?: Prisma.tbl_tendikWhereInput
+  none?: Prisma.tbl_tendikWhereInput
+}
+
+export type tbl_tendikOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_tendikCountOrderByAggregateInput = {
@@ -497,6 +549,8 @@ export type tbl_tendikCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   telepon?: Prisma.SortOrder
   foto?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -517,6 +571,8 @@ export type tbl_tendikMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   telepon?: Prisma.SortOrder
   foto?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -533,12 +589,98 @@ export type tbl_tendikMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   telepon?: Prisma.SortOrder
   foto?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type tbl_tendikSumOrderByAggregateInput = {
   id_tendik?: Prisma.SortOrder
+}
+
+export type tbl_tendikCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_tendikCreateWithoutCreated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+}
+
+export type tbl_tendikCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_tendikCreateWithoutUpdated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+}
+
+export type tbl_tendikUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_tendikCreateWithoutCreated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+}
+
+export type tbl_tendikUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_tendikCreateWithoutUpdated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+}
+
+export type tbl_tendikUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_tendikCreateWithoutCreated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_tendikUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_tendikUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  delete?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  update?: Prisma.tbl_tendikUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_tendikUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_tendikUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_tendikUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
+}
+
+export type tbl_tendikUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_tendikCreateWithoutUpdated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_tendikUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_tendikUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  delete?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  update?: Prisma.tbl_tendikUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_tendikUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_tendikUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_tendikUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
+}
+
+export type tbl_tendikUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_tendikCreateWithoutCreated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_tendikUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_tendikUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  delete?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  update?: Prisma.tbl_tendikUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_tendikUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_tendikUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_tendikUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
+}
+
+export type tbl_tendikUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_tendikCreateWithoutUpdated_byInput[] | Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_tendikCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_tendikUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_tendikUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_tendikCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  delete?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  connect?: Prisma.tbl_tendikWhereUniqueInput | Prisma.tbl_tendikWhereUniqueInput[]
+  update?: Prisma.tbl_tendikUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_tendikUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_tendikUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_tendikUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
 }
 
 export type tbl_tendikCreatetugasInput = {
@@ -552,6 +694,296 @@ export type EnumUnitKerjaFieldUpdateOperationsInput = {
 export type tbl_tendikUpdatetugasInput = {
   set?: string[]
   push?: string | string[]
+}
+
+export type tbl_tendikCreateWithoutCreated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutTendik_updatedInput
+}
+
+export type tbl_tendikUncheckedCreateWithoutCreated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_tendikCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_tendikCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_tendikCreateManyCreated_byInput | Prisma.tbl_tendikCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_tendikCreateWithoutUpdated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutTendik_createdInput
+}
+
+export type tbl_tendikUncheckedCreateWithoutUpdated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_tendikCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_tendikCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_tendikCreateManyUpdated_byInput | Prisma.tbl_tendikCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_tendikUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_tendikUpdateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_tendikCreateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_tendikUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_tendikUpdateWithoutCreated_byInput, Prisma.tbl_tendikUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_tendikUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_tendikScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_tendikUpdateManyMutationInput, Prisma.tbl_tendikUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_tendikScalarWhereInput = {
+  AND?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
+  OR?: Prisma.tbl_tendikScalarWhereInput[]
+  NOT?: Prisma.tbl_tendikScalarWhereInput | Prisma.tbl_tendikScalarWhereInput[]
+  id_tendik?: Prisma.BigIntFilter<"tbl_tendik"> | bigint | number
+  slug?: Prisma.StringFilter<"tbl_tendik"> | string
+  nama?: Prisma.StringFilter<"tbl_tendik"> | string
+  jabatan?: Prisma.StringFilter<"tbl_tendik"> | string
+  unit_kerja?: Prisma.EnumUnitKerjaFilter<"tbl_tendik"> | $Enums.UnitKerja
+  tugas?: Prisma.StringNullableListFilter<"tbl_tendik">
+  lokasi?: Prisma.StringFilter<"tbl_tendik"> | string
+  jam_layanan?: Prisma.StringFilter<"tbl_tendik"> | string
+  pendidikan?: Prisma.StringFilter<"tbl_tendik"> | string
+  email?: Prisma.StringFilter<"tbl_tendik"> | string
+  telepon?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
+  foto?: Prisma.StringNullableFilter<"tbl_tendik"> | string | null
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_tendik"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_tendik"> | Date | string
+}
+
+export type tbl_tendikUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_tendikUpdateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_tendikCreateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_tendikUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_tendikWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_tendikUpdateWithoutUpdated_byInput, Prisma.tbl_tendikUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_tendikUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_tendikScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_tendikUpdateManyMutationInput, Prisma.tbl_tendikUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_tendikCreateManyCreated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_tendikCreateManyUpdated_byInput = {
+  id_tendik?: bigint | number
+  slug: string
+  nama: string
+  jabatan: string
+  unit_kerja: $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikCreatetugasInput | string[]
+  lokasi: string
+  jam_layanan: string
+  pendidikan: string
+  email: string
+  telepon?: string | null
+  foto?: string | null
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_tendikUpdateWithoutCreated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutTendik_updatedNestedInput
+}
+
+export type tbl_tendikUncheckedUpdateWithoutCreated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_tendikUncheckedUpdateManyWithoutCreated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_tendikUpdateWithoutUpdated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutTendik_createdNestedInput
+}
+
+export type tbl_tendikUncheckedUpdateWithoutUpdated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_tendikUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_tendik?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan?: Prisma.StringFieldUpdateOperationsInput | string
+  unit_kerja?: Prisma.EnumUnitKerjaFieldUpdateOperationsInput | $Enums.UnitKerja
+  tugas?: Prisma.tbl_tendikUpdatetugasInput | string[]
+  lokasi?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_layanan?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  telepon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -569,8 +1001,12 @@ export type tbl_tendikSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   email?: boolean
   telepon?: boolean
   foto?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tendik"]>
 
 export type tbl_tendikSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -586,8 +1022,12 @@ export type tbl_tendikSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   email?: boolean
   telepon?: boolean
   foto?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tendik"]>
 
 export type tbl_tendikSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -603,8 +1043,12 @@ export type tbl_tendikSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   email?: boolean
   telepon?: boolean
   foto?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tendik"]>
 
 export type tbl_tendikSelectScalar = {
@@ -620,15 +1064,32 @@ export type tbl_tendikSelectScalar = {
   email?: boolean
   telepon?: boolean
   foto?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type tbl_tendikOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_tendik" | "slug" | "nama" | "jabatan" | "unit_kerja" | "tugas" | "lokasi" | "jam_layanan" | "pendidikan" | "email" | "telepon" | "foto" | "created_at" | "updated_at", ExtArgs["result"]["tbl_tendik"]>
+export type tbl_tendikOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_tendik" | "slug" | "nama" | "jabatan" | "unit_kerja" | "tugas" | "lokasi" | "jam_layanan" | "pendidikan" | "email" | "telepon" | "foto" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_tendik"]>
+export type tbl_tendikInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
+}
+export type tbl_tendikIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
+}
+export type tbl_tendikIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_tendik$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_tendik$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_tendikPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_tendik"
-  objects: {}
+  objects: {
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_tendik: bigint
     slug: string
@@ -642,6 +1103,8 @@ export type $tbl_tendikPayload<ExtArgs extends runtime.Types.Extensions.Internal
     email: string
     telepon: string | null
     foto: string | null
+    created_by_id: string | null
+    updated_by_id: string | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["tbl_tendik"]>
@@ -1038,6 +1501,8 @@ readonly fields: tbl_tendikFieldRefs;
  */
 export interface Prisma__tbl_tendikClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  created_by<T extends Prisma.tbl_tendik$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_tendik$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_tendik$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_tendik$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1079,6 +1544,8 @@ export interface tbl_tendikFieldRefs {
   readonly email: Prisma.FieldRef<"tbl_tendik", 'String'>
   readonly telepon: Prisma.FieldRef<"tbl_tendik", 'String'>
   readonly foto: Prisma.FieldRef<"tbl_tendik", 'String'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_tendik", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_tendik", 'String'>
   readonly created_at: Prisma.FieldRef<"tbl_tendik", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"tbl_tendik", 'DateTime'>
 }
@@ -1098,6 +1565,10 @@ export type tbl_tendikFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tendik to fetch.
    */
   where: Prisma.tbl_tendikWhereUniqueInput
@@ -1116,6 +1587,10 @@ export type tbl_tendikFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tendik to fetch.
    */
   where: Prisma.tbl_tendikWhereUniqueInput
@@ -1133,6 +1608,10 @@ export type tbl_tendikFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the tbl_tendik
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
   /**
    * Filter, which tbl_tendik to fetch.
    */
@@ -1182,6 +1661,10 @@ export type tbl_tendikFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tendik to fetch.
    */
   where?: Prisma.tbl_tendikWhereInput
@@ -1229,6 +1712,10 @@ export type tbl_tendikFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the tbl_tendik
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
   /**
    * Filter, which tbl_tendiks to fetch.
    */
@@ -1278,6 +1765,10 @@ export type tbl_tendikCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_tendik.
    */
   data: Prisma.XOR<Prisma.tbl_tendikCreateInput, Prisma.tbl_tendikUncheckedCreateInput>
@@ -1311,6 +1802,10 @@ export type tbl_tendikCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.tbl_tendikCreateManyInput | Prisma.tbl_tendikCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1325,6 +1820,10 @@ export type tbl_tendikUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_tendik
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_tendik.
    */
@@ -1377,6 +1876,10 @@ export type tbl_tendikUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many tbl_tendiks to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1391,6 +1894,10 @@ export type tbl_tendikUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_tendik
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_tendik to update in case it exists.
    */
@@ -1418,6 +1925,10 @@ export type tbl_tendikDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
+  /**
    * Filter which tbl_tendik to delete.
    */
   where: Prisma.tbl_tendikWhereUniqueInput
@@ -1438,6 +1949,44 @@ export type tbl_tendikDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * tbl_tendik.created_by
+ */
+export type tbl_tendik$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_tendik.updated_by
+ */
+export type tbl_tendik$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_tendik without action
  */
 export type tbl_tendikDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1449,4 +1998,8 @@ export type tbl_tendikDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_tendik
    */
   omit?: Prisma.tbl_tendikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tendikInclude<ExtArgs> | null
 }

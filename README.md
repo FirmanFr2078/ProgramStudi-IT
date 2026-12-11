@@ -104,6 +104,8 @@ web-prodi
 │  │  │  └─ migration.sql
 │  │  ├─ 20261201121455_struktur_agenda_baru
 │  │  │  └─ migration.sql
+│  │  ├─ 20261211082359_add_tendik_audit
+│  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
 │  └─ seed.ts
@@ -305,7 +307,13 @@ web-prodi
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
 │  │  │     ├─ sdm
-│  │  │     │  └─ dosen
+│  │  │     │  ├─ dosen
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  ├─ upload
+│  │  │     │  │  │  └─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ route.ts
+│  │  │     │  └─ tendik
 │  │  │     │     ├─ route.ts
 │  │  │     │     ├─ upload
 │  │  │     │     │  └─ route.ts
@@ -377,8 +385,15 @@ web-prodi
 │  │  │  │     └─ [id]
 │  │  │  │        └─ edit
 │  │  │  │           └─ page.tsx
-│  │  │  └─ struktur
-│  │  │     └─ page.tsx
+│  │  │  ├─ struktur
+│  │  │  │  └─ page.tsx
+│  │  │  └─ tendik
+│  │  │     ├─ page.tsx
+│  │  │     ├─ tambah
+│  │  │     │  └─ page.tsx
+│  │  │     └─ [id]
+│  │  │        └─ edit
+│  │  │           └─ page.tsx
 │  │  ├─ favicon.ico
 │  │  ├─ globals.css
 │  │  └─ layout.tsx
@@ -458,11 +473,14 @@ web-prodi
 │  │  │  │  ├─ resource-list.tsx
 │  │  │  │  ├─ stat-card.tsx
 │  │  │  │  └─ tag-input.tsx
-│  │  │  └─ struktur
-│  │  │     ├─ posisi-dialog.tsx
-│  │  │     ├─ struktur-board.tsx
-│  │  │     ├─ tupoksi-card.tsx
-│  │  │     └─ tupoksi-section.tsx
+│  │  │  ├─ struktur
+│  │  │  │  ├─ posisi-dialog.tsx
+│  │  │  │  ├─ struktur-board.tsx
+│  │  │  │  ├─ tupoksi-card.tsx
+│  │  │  │  └─ tupoksi-section.tsx
+│  │  │  └─ tendik
+│  │  │     ├─ tendik-form.tsx
+│  │  │     └─ tendik-list-view.tsx
 │  │  ├─ landing
 │  │  │  ├─ dokumen-list.tsx
 │  │  │  ├─ fasilitas
@@ -634,7 +652,8 @@ web-prodi
 │  │  ├─ pendaftaran.ts
 │  │  ├─ pengguna.ts
 │  │  ├─ profil.ts
-│  │  └─ struktur.ts
+│  │  ├─ struktur.ts
+│  │  └─ tendik.ts
 │  ├─ hooks
 │  │  ├─ auth
 │  │  │  ├─ use-login.ts
@@ -681,7 +700,9 @@ web-prodi
 │  │  │  │  └─ use-profil-form.ts
 │  │  │  ├─ sdm
 │  │  │  │  ├─ use-dosen-form.ts
-│  │  │  │  └─ use-dosen-list.ts
+│  │  │  │  ├─ use-dosen-list.ts
+│  │  │  │  ├─ use-tendik-form.ts
+│  │  │  │  └─ use-tendik-list.ts
 │  │  │  └─ struktur
 │  │  │     └─ use-struktur-board.ts
 │  │  ├─ use-mobile.ts

@@ -56,10 +56,10 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    label: "SDM",
+    label: "Modal Manusia",
     items: [
       { title: "Dosen", url: "/dashboard/sdm/dosen", icon: UserRoundIcon, permission: "sdm:manage" },
-      { title: "Tenaga Kependidikan", url: "/dashboard/sdm/tendik", icon: BriefcaseIcon, permission: "sdm:manage" },
+      { title: "Tenaga Kependidikan", url: "/dashboard/tendik", icon: BriefcaseIcon, permission: "sdm:manage" },
     ],
   },
   {
