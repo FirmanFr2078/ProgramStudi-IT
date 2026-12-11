@@ -198,7 +198,7 @@ export type BerkasFasilitasInput = z.infer<typeof berkasFasilitasInputSchema>
 // VIEW ADMIN
 // ============================================================
 
-export type FasilitasAttribution = { id: string; nama: string } | null
+export type FasilitasAttribution = { id: string; nama: string; foto: string | null } | null
 
 export type KategoriFasilitasRef = {
   id: string

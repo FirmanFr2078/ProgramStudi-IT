@@ -8,12 +8,12 @@ import type { FasilitasAttribution } from "@/types"
 export const toId = (value: string) => parseBigIntId(value)
 export const toIdOrNull = (value: string | null) => (value === null ? null : parseBigIntId(value))
 
-export const AUDIT_SELECT = { select: { id_profile: true, nama: true } } as const
+export const AUDIT_SELECT = { select: { id_profile: true, nama: true, foto: true } } as const
 
 export function toAttribution(
-  row: { id_profile: string; nama: string } | null,
+  row: { id_profile: string; nama: string; foto: string | null } | null,
 ): FasilitasAttribution {
-  return row ? { id: row.id_profile, nama: row.nama } : null
+  return row ? { id: row.id_profile, nama: row.nama, foto: resolveImage(row.foto) } : null
 }
 
 export function resolveImage(value: string | null): string | null {

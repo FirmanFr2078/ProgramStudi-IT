@@ -31,6 +31,10 @@ function attributionText(item: FasilitasAdmin) {
   return null;
 }
 
+function attributionPerson(item: FasilitasAdmin) {
+  return item.updatedBy ?? item.createdBy ?? null;
+}
+
 export function FasilitasListView() {
   const { data, isLoading, errorMessage, deletingId, deleteFasilitas } =
     useFasilitasList();
@@ -85,7 +89,10 @@ export function FasilitasListView() {
         emptyMessage="Belum ada fasilitas."
         onDelete={(item) => deleteFasilitas(item.id)}
         getDeleteLabel={(item) => item.nama}
-        renderCard={(item, { requestDelete }) => (
+        renderCard={(item, { requestDelete }) => {
+          const pengubah = attributionPerson(item);
+
+          return (
           <ResourceCardMedia
             image={item.foto}
             imageAlt={item.nama}
@@ -99,6 +106,7 @@ export function FasilitasListView() {
               </div>
             }
             footerLabel={attributionText(item)}
+            footerAvatar={pengubah ? { nama: pengubah.nama, foto: pengubah.foto } : undefined}
             footerActions={
               <>
                 <Link
@@ -125,7 +133,8 @@ export function FasilitasListView() {
               </>
             }
           />
-        )}
+          )
+        }}
       />
     </div>
   );
