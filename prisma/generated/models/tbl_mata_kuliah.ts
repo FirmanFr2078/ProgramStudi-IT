@@ -28,18 +28,21 @@ export type AggregateTbl_mata_kuliah = {
 
 export type Tbl_mata_kuliahAvgAggregateOutputType = {
   id_mata_kuliah: number | null
+  kurikulum_id: number | null
   sks: number | null
   semester: number | null
 }
 
 export type Tbl_mata_kuliahSumAggregateOutputType = {
   id_mata_kuliah: bigint | null
+  kurikulum_id: bigint | null
   sks: number | null
   semester: number | null
 }
 
 export type Tbl_mata_kuliahMinAggregateOutputType = {
   id_mata_kuliah: bigint | null
+  kurikulum_id: bigint | null
   kode: string | null
   nama: string | null
   sks: number | null
@@ -49,6 +52,7 @@ export type Tbl_mata_kuliahMinAggregateOutputType = {
 
 export type Tbl_mata_kuliahMaxAggregateOutputType = {
   id_mata_kuliah: bigint | null
+  kurikulum_id: bigint | null
   kode: string | null
   nama: string | null
   sks: number | null
@@ -58,6 +62,7 @@ export type Tbl_mata_kuliahMaxAggregateOutputType = {
 
 export type Tbl_mata_kuliahCountAggregateOutputType = {
   id_mata_kuliah: number
+  kurikulum_id: number
   kode: number
   nama: number
   sks: number
@@ -69,18 +74,21 @@ export type Tbl_mata_kuliahCountAggregateOutputType = {
 
 export type Tbl_mata_kuliahAvgAggregateInputType = {
   id_mata_kuliah?: true
+  kurikulum_id?: true
   sks?: true
   semester?: true
 }
 
 export type Tbl_mata_kuliahSumAggregateInputType = {
   id_mata_kuliah?: true
+  kurikulum_id?: true
   sks?: true
   semester?: true
 }
 
 export type Tbl_mata_kuliahMinAggregateInputType = {
   id_mata_kuliah?: true
+  kurikulum_id?: true
   kode?: true
   nama?: true
   sks?: true
@@ -90,6 +98,7 @@ export type Tbl_mata_kuliahMinAggregateInputType = {
 
 export type Tbl_mata_kuliahMaxAggregateInputType = {
   id_mata_kuliah?: true
+  kurikulum_id?: true
   kode?: true
   nama?: true
   sks?: true
@@ -99,6 +108,7 @@ export type Tbl_mata_kuliahMaxAggregateInputType = {
 
 export type Tbl_mata_kuliahCountAggregateInputType = {
   id_mata_kuliah?: true
+  kurikulum_id?: true
   kode?: true
   nama?: true
   sks?: true
@@ -195,6 +205,7 @@ export type tbl_mata_kuliahGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 
 export type Tbl_mata_kuliahGroupByOutputType = {
   id_mata_kuliah: bigint
+  kurikulum_id: bigint
   kode: string
   nama: string
   sks: number
@@ -227,36 +238,47 @@ export type tbl_mata_kuliahWhereInput = {
   OR?: Prisma.tbl_mata_kuliahWhereInput[]
   NOT?: Prisma.tbl_mata_kuliahWhereInput | Prisma.tbl_mata_kuliahWhereInput[]
   id_mata_kuliah?: Prisma.BigIntFilter<"tbl_mata_kuliah"> | bigint | number
+  kurikulum_id?: Prisma.BigIntFilter<"tbl_mata_kuliah"> | bigint | number
   kode?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
   nama?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
   sks?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
   jenis?: Prisma.EnumJenisMataKuliahFilter<"tbl_mata_kuliah"> | $Enums.JenisMataKuliah
   semester?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
+  kurikulum?: Prisma.XOR<Prisma.Tbl_kurikulumScalarRelationFilter, Prisma.tbl_kurikulumWhereInput>
+  jadwal?: Prisma.Tbl_jadwalListRelationFilter
 }
 
 export type tbl_mata_kuliahOrderByWithRelationInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   kode?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   semester?: Prisma.SortOrder
+  kurikulum?: Prisma.tbl_kurikulumOrderByWithRelationInput
+  jadwal?: Prisma.tbl_jadwalOrderByRelationAggregateInput
 }
 
 export type tbl_mata_kuliahWhereUniqueInput = Prisma.AtLeast<{
   id_mata_kuliah?: bigint | number
-  kode?: string
+  kurikulum_id_kode?: Prisma.tbl_mata_kuliahKurikulum_idKodeCompoundUniqueInput
   AND?: Prisma.tbl_mata_kuliahWhereInput | Prisma.tbl_mata_kuliahWhereInput[]
   OR?: Prisma.tbl_mata_kuliahWhereInput[]
   NOT?: Prisma.tbl_mata_kuliahWhereInput | Prisma.tbl_mata_kuliahWhereInput[]
+  kurikulum_id?: Prisma.BigIntFilter<"tbl_mata_kuliah"> | bigint | number
+  kode?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
   nama?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
   sks?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
   jenis?: Prisma.EnumJenisMataKuliahFilter<"tbl_mata_kuliah"> | $Enums.JenisMataKuliah
   semester?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
-}, "id_mata_kuliah" | "kode">
+  kurikulum?: Prisma.XOR<Prisma.Tbl_kurikulumScalarRelationFilter, Prisma.tbl_kurikulumWhereInput>
+  jadwal?: Prisma.Tbl_jadwalListRelationFilter
+}, "id_mata_kuliah" | "kurikulum_id_kode">
 
 export type tbl_mata_kuliahOrderByWithAggregationInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   kode?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
@@ -274,6 +296,7 @@ export type tbl_mata_kuliahScalarWhereWithAggregatesInput = {
   OR?: Prisma.tbl_mata_kuliahScalarWhereWithAggregatesInput[]
   NOT?: Prisma.tbl_mata_kuliahScalarWhereWithAggregatesInput | Prisma.tbl_mata_kuliahScalarWhereWithAggregatesInput[]
   id_mata_kuliah?: Prisma.BigIntWithAggregatesFilter<"tbl_mata_kuliah"> | bigint | number
+  kurikulum_id?: Prisma.BigIntWithAggregatesFilter<"tbl_mata_kuliah"> | bigint | number
   kode?: Prisma.StringWithAggregatesFilter<"tbl_mata_kuliah"> | string
   nama?: Prisma.StringWithAggregatesFilter<"tbl_mata_kuliah"> | string
   sks?: Prisma.IntWithAggregatesFilter<"tbl_mata_kuliah"> | number
@@ -288,15 +311,19 @@ export type tbl_mata_kuliahCreateInput = {
   sks: number
   jenis: $Enums.JenisMataKuliah
   semester: number
+  kurikulum: Prisma.tbl_kurikulumCreateNestedOneWithoutMata_kuliahInput
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutMata_kuliahInput
 }
 
 export type tbl_mata_kuliahUncheckedCreateInput = {
   id_mata_kuliah?: bigint | number
+  kurikulum_id: bigint | number
   kode: string
   nama: string
   sks: number
   jenis: $Enums.JenisMataKuliah
   semester: number
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutMata_kuliahInput
 }
 
 export type tbl_mata_kuliahUpdateInput = {
@@ -306,19 +333,24 @@ export type tbl_mata_kuliahUpdateInput = {
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
   semester?: Prisma.IntFieldUpdateOperationsInput | number
+  kurikulum?: Prisma.tbl_kurikulumUpdateOneRequiredWithoutMata_kuliahNestedInput
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutMata_kuliahNestedInput
 }
 
 export type tbl_mata_kuliahUncheckedUpdateInput = {
   id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kurikulum_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   kode?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
   semester?: Prisma.IntFieldUpdateOperationsInput | number
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutMata_kuliahNestedInput
 }
 
 export type tbl_mata_kuliahCreateManyInput = {
   id_mata_kuliah?: bigint | number
+  kurikulum_id: bigint | number
   kode: string
   nama: string
   sks: number
@@ -337,6 +369,7 @@ export type tbl_mata_kuliahUpdateManyMutationInput = {
 
 export type tbl_mata_kuliahUncheckedUpdateManyInput = {
   id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kurikulum_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   kode?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
@@ -344,8 +377,29 @@ export type tbl_mata_kuliahUncheckedUpdateManyInput = {
   semester?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
+export type Tbl_mata_kuliahListRelationFilter = {
+  every?: Prisma.tbl_mata_kuliahWhereInput
+  some?: Prisma.tbl_mata_kuliahWhereInput
+  none?: Prisma.tbl_mata_kuliahWhereInput
+}
+
+export type tbl_mata_kuliahOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type Tbl_mata_kuliahNullableScalarRelationFilter = {
+  is?: Prisma.tbl_mata_kuliahWhereInput | null
+  isNot?: Prisma.tbl_mata_kuliahWhereInput | null
+}
+
+export type tbl_mata_kuliahKurikulum_idKodeCompoundUniqueInput = {
+  kurikulum_id: bigint | number
+  kode: string
+}
+
 export type tbl_mata_kuliahCountOrderByAggregateInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   kode?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
@@ -355,12 +409,14 @@ export type tbl_mata_kuliahCountOrderByAggregateInput = {
 
 export type tbl_mata_kuliahAvgOrderByAggregateInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   semester?: Prisma.SortOrder
 }
 
 export type tbl_mata_kuliahMaxOrderByAggregateInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   kode?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
@@ -370,6 +426,7 @@ export type tbl_mata_kuliahMaxOrderByAggregateInput = {
 
 export type tbl_mata_kuliahMinOrderByAggregateInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   kode?: Prisma.SortOrder
   nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
@@ -379,45 +436,295 @@ export type tbl_mata_kuliahMinOrderByAggregateInput = {
 
 export type tbl_mata_kuliahSumOrderByAggregateInput = {
   id_mata_kuliah?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   semester?: Prisma.SortOrder
+}
+
+export type tbl_mata_kuliahCreateNestedManyWithoutKurikulumInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput[] | Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput | Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_mata_kuliahCreateManyKurikulumInputEnvelope
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+}
+
+export type tbl_mata_kuliahUncheckedCreateNestedManyWithoutKurikulumInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput[] | Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput | Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_mata_kuliahCreateManyKurikulumInputEnvelope
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+}
+
+export type tbl_mata_kuliahUpdateManyWithoutKurikulumNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput[] | Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput | Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput[]
+  upsert?: Prisma.tbl_mata_kuliahUpsertWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpsertWithWhereUniqueWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_mata_kuliahCreateManyKurikulumInputEnvelope
+  set?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  disconnect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  delete?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  update?: Prisma.tbl_mata_kuliahUpdateWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpdateWithWhereUniqueWithoutKurikulumInput[]
+  updateMany?: Prisma.tbl_mata_kuliahUpdateManyWithWhereWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpdateManyWithWhereWithoutKurikulumInput[]
+  deleteMany?: Prisma.tbl_mata_kuliahScalarWhereInput | Prisma.tbl_mata_kuliahScalarWhereInput[]
+}
+
+export type tbl_mata_kuliahUncheckedUpdateManyWithoutKurikulumNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput[] | Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput | Prisma.tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput[]
+  upsert?: Prisma.tbl_mata_kuliahUpsertWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpsertWithWhereUniqueWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_mata_kuliahCreateManyKurikulumInputEnvelope
+  set?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  disconnect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  delete?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput | Prisma.tbl_mata_kuliahWhereUniqueInput[]
+  update?: Prisma.tbl_mata_kuliahUpdateWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpdateWithWhereUniqueWithoutKurikulumInput[]
+  updateMany?: Prisma.tbl_mata_kuliahUpdateManyWithWhereWithoutKurikulumInput | Prisma.tbl_mata_kuliahUpdateManyWithWhereWithoutKurikulumInput[]
+  deleteMany?: Prisma.tbl_mata_kuliahScalarWhereInput | Prisma.tbl_mata_kuliahScalarWhereInput[]
+}
+
+export type tbl_mata_kuliahCreateNestedOneWithoutJadwalInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutJadwalInput
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput
+}
+
+export type tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_mata_kuliahCreateOrConnectWithoutJadwalInput
+  upsert?: Prisma.tbl_mata_kuliahUpsertWithoutJadwalInput
+  disconnect?: Prisma.tbl_mata_kuliahWhereInput | boolean
+  delete?: Prisma.tbl_mata_kuliahWhereInput | boolean
+  connect?: Prisma.tbl_mata_kuliahWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_mata_kuliahUpdateToOneWithWhereWithoutJadwalInput, Prisma.tbl_mata_kuliahUpdateWithoutJadwalInput>, Prisma.tbl_mata_kuliahUncheckedUpdateWithoutJadwalInput>
 }
 
 export type EnumJenisMataKuliahFieldUpdateOperationsInput = {
   set?: $Enums.JenisMataKuliah
 }
 
+export type tbl_mata_kuliahCreateWithoutKurikulumInput = {
+  id_mata_kuliah?: bigint | number
+  kode: string
+  nama: string
+  sks: number
+  jenis: $Enums.JenisMataKuliah
+  semester: number
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutMata_kuliahInput
+}
+
+export type tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput = {
+  id_mata_kuliah?: bigint | number
+  kode: string
+  nama: string
+  sks: number
+  jenis: $Enums.JenisMataKuliah
+  semester: number
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutMata_kuliahInput
+}
+
+export type tbl_mata_kuliahCreateOrConnectWithoutKurikulumInput = {
+  where: Prisma.tbl_mata_kuliahWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput>
+}
+
+export type tbl_mata_kuliahCreateManyKurikulumInputEnvelope = {
+  data: Prisma.tbl_mata_kuliahCreateManyKurikulumInput | Prisma.tbl_mata_kuliahCreateManyKurikulumInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_mata_kuliahUpsertWithWhereUniqueWithoutKurikulumInput = {
+  where: Prisma.tbl_mata_kuliahWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_mata_kuliahUpdateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedUpdateWithoutKurikulumInput>
+  create: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutKurikulumInput>
+}
+
+export type tbl_mata_kuliahUpdateWithWhereUniqueWithoutKurikulumInput = {
+  where: Prisma.tbl_mata_kuliahWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_mata_kuliahUpdateWithoutKurikulumInput, Prisma.tbl_mata_kuliahUncheckedUpdateWithoutKurikulumInput>
+}
+
+export type tbl_mata_kuliahUpdateManyWithWhereWithoutKurikulumInput = {
+  where: Prisma.tbl_mata_kuliahScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_mata_kuliahUpdateManyMutationInput, Prisma.tbl_mata_kuliahUncheckedUpdateManyWithoutKurikulumInput>
+}
+
+export type tbl_mata_kuliahScalarWhereInput = {
+  AND?: Prisma.tbl_mata_kuliahScalarWhereInput | Prisma.tbl_mata_kuliahScalarWhereInput[]
+  OR?: Prisma.tbl_mata_kuliahScalarWhereInput[]
+  NOT?: Prisma.tbl_mata_kuliahScalarWhereInput | Prisma.tbl_mata_kuliahScalarWhereInput[]
+  id_mata_kuliah?: Prisma.BigIntFilter<"tbl_mata_kuliah"> | bigint | number
+  kurikulum_id?: Prisma.BigIntFilter<"tbl_mata_kuliah"> | bigint | number
+  kode?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
+  nama?: Prisma.StringFilter<"tbl_mata_kuliah"> | string
+  sks?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
+  jenis?: Prisma.EnumJenisMataKuliahFilter<"tbl_mata_kuliah"> | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFilter<"tbl_mata_kuliah"> | number
+}
+
+export type tbl_mata_kuliahCreateWithoutJadwalInput = {
+  id_mata_kuliah?: bigint | number
+  kode: string
+  nama: string
+  sks: number
+  jenis: $Enums.JenisMataKuliah
+  semester: number
+  kurikulum: Prisma.tbl_kurikulumCreateNestedOneWithoutMata_kuliahInput
+}
+
+export type tbl_mata_kuliahUncheckedCreateWithoutJadwalInput = {
+  id_mata_kuliah?: bigint | number
+  kurikulum_id: bigint | number
+  kode: string
+  nama: string
+  sks: number
+  jenis: $Enums.JenisMataKuliah
+  semester: number
+}
+
+export type tbl_mata_kuliahCreateOrConnectWithoutJadwalInput = {
+  where: Prisma.tbl_mata_kuliahWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutJadwalInput>
+}
+
+export type tbl_mata_kuliahUpsertWithoutJadwalInput = {
+  update: Prisma.XOR<Prisma.tbl_mata_kuliahUpdateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedUpdateWithoutJadwalInput>
+  create: Prisma.XOR<Prisma.tbl_mata_kuliahCreateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedCreateWithoutJadwalInput>
+  where?: Prisma.tbl_mata_kuliahWhereInput
+}
+
+export type tbl_mata_kuliahUpdateToOneWithWhereWithoutJadwalInput = {
+  where?: Prisma.tbl_mata_kuliahWhereInput
+  data: Prisma.XOR<Prisma.tbl_mata_kuliahUpdateWithoutJadwalInput, Prisma.tbl_mata_kuliahUncheckedUpdateWithoutJadwalInput>
+}
+
+export type tbl_mata_kuliahUpdateWithoutJadwalInput = {
+  id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kode?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFieldUpdateOperationsInput | number
+  kurikulum?: Prisma.tbl_kurikulumUpdateOneRequiredWithoutMata_kuliahNestedInput
+}
+
+export type tbl_mata_kuliahUncheckedUpdateWithoutJadwalInput = {
+  id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kurikulum_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kode?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type tbl_mata_kuliahCreateManyKurikulumInput = {
+  id_mata_kuliah?: bigint | number
+  kode: string
+  nama: string
+  sks: number
+  jenis: $Enums.JenisMataKuliah
+  semester: number
+}
+
+export type tbl_mata_kuliahUpdateWithoutKurikulumInput = {
+  id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kode?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFieldUpdateOperationsInput | number
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutMata_kuliahNestedInput
+}
+
+export type tbl_mata_kuliahUncheckedUpdateWithoutKurikulumInput = {
+  id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kode?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFieldUpdateOperationsInput | number
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutMata_kuliahNestedInput
+}
+
+export type tbl_mata_kuliahUncheckedUpdateManyWithoutKurikulumInput = {
+  id_mata_kuliah?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kode?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  jenis?: Prisma.EnumJenisMataKuliahFieldUpdateOperationsInput | $Enums.JenisMataKuliah
+  semester?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+
+/**
+ * Count Type Tbl_mata_kuliahCountOutputType
+ */
+
+export type Tbl_mata_kuliahCountOutputType = {
+  jadwal: number
+}
+
+export type Tbl_mata_kuliahCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jadwal?: boolean | Tbl_mata_kuliahCountOutputTypeCountJadwalArgs
+}
+
+/**
+ * Tbl_mata_kuliahCountOutputType without action
+ */
+export type Tbl_mata_kuliahCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tbl_mata_kuliahCountOutputType
+   */
+  select?: Prisma.Tbl_mata_kuliahCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * Tbl_mata_kuliahCountOutputType without action
+ */
+export type Tbl_mata_kuliahCountOutputTypeCountJadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tbl_jadwalWhereInput
+}
 
 
 export type tbl_mata_kuliahSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_mata_kuliah?: boolean
+  kurikulum_id?: boolean
   kode?: boolean
   nama?: boolean
   sks?: boolean
   jenis?: boolean
   semester?: boolean
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
+  jadwal?: boolean | Prisma.tbl_mata_kuliah$jadwalArgs<ExtArgs>
+  _count?: boolean | Prisma.Tbl_mata_kuliahCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_mata_kuliah"]>
 
 export type tbl_mata_kuliahSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_mata_kuliah?: boolean
+  kurikulum_id?: boolean
   kode?: boolean
   nama?: boolean
   sks?: boolean
   jenis?: boolean
   semester?: boolean
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_mata_kuliah"]>
 
 export type tbl_mata_kuliahSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_mata_kuliah?: boolean
+  kurikulum_id?: boolean
   kode?: boolean
   nama?: boolean
   sks?: boolean
   jenis?: boolean
   semester?: boolean
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_mata_kuliah"]>
 
 export type tbl_mata_kuliahSelectScalar = {
   id_mata_kuliah?: boolean
+  kurikulum_id?: boolean
   kode?: boolean
   nama?: boolean
   sks?: boolean
@@ -425,13 +732,28 @@ export type tbl_mata_kuliahSelectScalar = {
   semester?: boolean
 }
 
-export type tbl_mata_kuliahOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_mata_kuliah" | "kode" | "nama" | "sks" | "jenis" | "semester", ExtArgs["result"]["tbl_mata_kuliah"]>
+export type tbl_mata_kuliahOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_mata_kuliah" | "kurikulum_id" | "kode" | "nama" | "sks" | "jenis" | "semester", ExtArgs["result"]["tbl_mata_kuliah"]>
+export type tbl_mata_kuliahInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
+  jadwal?: boolean | Prisma.tbl_mata_kuliah$jadwalArgs<ExtArgs>
+  _count?: boolean | Prisma.Tbl_mata_kuliahCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type tbl_mata_kuliahIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
+}
+export type tbl_mata_kuliahIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_kurikulumDefaultArgs<ExtArgs>
+}
 
 export type $tbl_mata_kuliahPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_mata_kuliah"
-  objects: {}
+  objects: {
+    kurikulum: Prisma.$tbl_kurikulumPayload<ExtArgs>
+    jadwal: Prisma.$tbl_jadwalPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_mata_kuliah: bigint
+    kurikulum_id: bigint
     kode: string
     nama: string
     sks: number
@@ -831,6 +1153,8 @@ readonly fields: tbl_mata_kuliahFieldRefs;
  */
 export interface Prisma__tbl_mata_kuliahClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  kurikulum<T extends Prisma.tbl_kurikulumDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_kurikulumDefaultArgs<ExtArgs>>): Prisma.Prisma__tbl_kurikulumClient<runtime.Types.Result.GetResult<Prisma.$tbl_kurikulumPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  jadwal<T extends Prisma.tbl_mata_kuliah$jadwalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_mata_kuliah$jadwalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_jadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -861,6 +1185,7 @@ export interface Prisma__tbl_mata_kuliahClient<T, Null = never, ExtArgs extends 
  */
 export interface tbl_mata_kuliahFieldRefs {
   readonly id_mata_kuliah: Prisma.FieldRef<"tbl_mata_kuliah", 'BigInt'>
+  readonly kurikulum_id: Prisma.FieldRef<"tbl_mata_kuliah", 'BigInt'>
   readonly kode: Prisma.FieldRef<"tbl_mata_kuliah", 'String'>
   readonly nama: Prisma.FieldRef<"tbl_mata_kuliah", 'String'>
   readonly sks: Prisma.FieldRef<"tbl_mata_kuliah", 'Int'>
@@ -883,6 +1208,10 @@ export type tbl_mata_kuliahFindUniqueArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_mata_kuliah to fetch.
    */
   where: Prisma.tbl_mata_kuliahWhereUniqueInput
@@ -901,6 +1230,10 @@ export type tbl_mata_kuliahFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.E
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_mata_kuliah to fetch.
    */
   where: Prisma.tbl_mata_kuliahWhereUniqueInput
@@ -918,6 +1251,10 @@ export type tbl_mata_kuliahFindFirstArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the tbl_mata_kuliah
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
   /**
    * Filter, which tbl_mata_kuliah to fetch.
    */
@@ -967,6 +1304,10 @@ export type tbl_mata_kuliahFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_mata_kuliah to fetch.
    */
   where?: Prisma.tbl_mata_kuliahWhereInput
@@ -1014,6 +1355,10 @@ export type tbl_mata_kuliahFindManyArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the tbl_mata_kuliah
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
   /**
    * Filter, which tbl_mata_kuliahs to fetch.
    */
@@ -1063,6 +1408,10 @@ export type tbl_mata_kuliahCreateArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_mata_kuliah.
    */
   data: Prisma.XOR<Prisma.tbl_mata_kuliahCreateInput, Prisma.tbl_mata_kuliahUncheckedCreateInput>
@@ -1096,6 +1445,10 @@ export type tbl_mata_kuliahCreateManyAndReturnArgs<ExtArgs extends runtime.Types
    */
   data: Prisma.tbl_mata_kuliahCreateManyInput | Prisma.tbl_mata_kuliahCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1110,6 +1463,10 @@ export type tbl_mata_kuliahUpdateArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the tbl_mata_kuliah
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_mata_kuliah.
    */
@@ -1162,6 +1519,10 @@ export type tbl_mata_kuliahUpdateManyAndReturnArgs<ExtArgs extends runtime.Types
    * Limit how many tbl_mata_kuliahs to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1176,6 +1537,10 @@ export type tbl_mata_kuliahUpsertArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the tbl_mata_kuliah
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_mata_kuliah to update in case it exists.
    */
@@ -1203,6 +1568,10 @@ export type tbl_mata_kuliahDeleteArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  /**
    * Filter which tbl_mata_kuliah to delete.
    */
   where: Prisma.tbl_mata_kuliahWhereUniqueInput
@@ -1223,6 +1592,30 @@ export type tbl_mata_kuliahDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
+ * tbl_mata_kuliah.jadwal
+ */
+export type tbl_mata_kuliah$jadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_jadwal
+   */
+  select?: Prisma.tbl_jadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_jadwal
+   */
+  omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  where?: Prisma.tbl_jadwalWhereInput
+  orderBy?: Prisma.tbl_jadwalOrderByWithRelationInput | Prisma.tbl_jadwalOrderByWithRelationInput[]
+  cursor?: Prisma.tbl_jadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tbl_jadwalScalarFieldEnum | Prisma.Tbl_jadwalScalarFieldEnum[]
+}
+
+/**
  * tbl_mata_kuliah without action
  */
 export type tbl_mata_kuliahDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1234,4 +1627,8 @@ export type tbl_mata_kuliahDefaultArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the tbl_mata_kuliah
    */
   omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
 }

@@ -70,6 +70,8 @@ export const ModelName = {
   tbl_kerja_sama_kode_gagal: 'tbl_kerja_sama_kode_gagal',
   tbl_riset: 'tbl_riset',
   tbl_hki: 'tbl_hki',
+  tbl_periode_akademik: 'tbl_periode_akademik',
+  tbl_kurikulum: 'tbl_kurikulum',
   tbl_jadwal: 'tbl_jadwal',
   tbl_tanggal_penting: 'tbl_tanggal_penting',
   tbl_mata_kuliah: 'tbl_mata_kuliah',
@@ -450,16 +452,51 @@ export const Tbl_hkiScalarFieldEnum = {
 export type Tbl_hkiScalarFieldEnum = (typeof Tbl_hkiScalarFieldEnum)[keyof typeof Tbl_hkiScalarFieldEnum]
 
 
+export const Tbl_periode_akademikScalarFieldEnum = {
+  id_periode: 'id_periode',
+  tahun_ajaran: 'tahun_ajaran',
+  semester: 'semester',
+  aktif: 'aktif',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Tbl_periode_akademikScalarFieldEnum = (typeof Tbl_periode_akademikScalarFieldEnum)[keyof typeof Tbl_periode_akademikScalarFieldEnum]
+
+
+export const Tbl_kurikulumScalarFieldEnum = {
+  id_kurikulum: 'id_kurikulum',
+  nama: 'nama',
+  angkatan_mulai: 'angkatan_mulai',
+  angkatan_selesai: 'angkatan_selesai',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Tbl_kurikulumScalarFieldEnum = (typeof Tbl_kurikulumScalarFieldEnum)[keyof typeof Tbl_kurikulumScalarFieldEnum]
+
+
 export const Tbl_jadwalScalarFieldEnum = {
   id_jadwal: 'id_jadwal',
+  periode_id: 'periode_id',
   hari: 'hari',
   jam_mulai: 'jam_mulai',
   jam_selesai: 'jam_selesai',
-  mata_kuliah: 'mata_kuliah',
+  mata_kuliah_id: 'mata_kuliah_id',
+  mata_kuliah_nama: 'mata_kuliah_nama',
   sks: 'sks',
   kelas: 'kelas',
-  dosen: 'dosen',
-  ruang: 'ruang'
+  dosen_id: 'dosen_id',
+  dosen_nama: 'dosen_nama',
+  ruang: 'ruang',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_jadwalScalarFieldEnum = (typeof Tbl_jadwalScalarFieldEnum)[keyof typeof Tbl_jadwalScalarFieldEnum]
@@ -467,6 +504,8 @@ export type Tbl_jadwalScalarFieldEnum = (typeof Tbl_jadwalScalarFieldEnum)[keyof
 
 export const Tbl_tanggal_pentingScalarFieldEnum = {
   id_tanggal: 'id_tanggal',
+  periode_id: 'periode_id',
+  kategori: 'kategori',
   mulai: 'mulai',
   selesai: 'selesai',
   keterangan: 'keterangan'
@@ -477,6 +516,7 @@ export type Tbl_tanggal_pentingScalarFieldEnum = (typeof Tbl_tanggal_pentingScal
 
 export const Tbl_mata_kuliahScalarFieldEnum = {
   id_mata_kuliah: 'id_mata_kuliah',
+  kurikulum_id: 'kurikulum_id',
   kode: 'kode',
   nama: 'nama',
   sks: 'sks',
@@ -511,7 +551,9 @@ export const Tbl_dokumenScalarFieldEnum = {
   modul: 'modul',
   label: 'label',
   url: 'url',
-  aktif: 'aktif'
+  aktif: 'aktif',
+  kurikulum_id: 'kurikulum_id',
+  periode_id: 'periode_id'
 } as const
 
 export type Tbl_dokumenScalarFieldEnum = (typeof Tbl_dokumenScalarFieldEnum)[keyof typeof Tbl_dokumenScalarFieldEnum]

@@ -28,10 +28,14 @@ export type AggregateTbl_dokumen = {
 
 export type Tbl_dokumenAvgAggregateOutputType = {
   id_dokumen: number | null
+  kurikulum_id: number | null
+  periode_id: number | null
 }
 
 export type Tbl_dokumenSumAggregateOutputType = {
   id_dokumen: bigint | null
+  kurikulum_id: bigint | null
+  periode_id: bigint | null
 }
 
 export type Tbl_dokumenMinAggregateOutputType = {
@@ -40,6 +44,8 @@ export type Tbl_dokumenMinAggregateOutputType = {
   label: string | null
   url: string | null
   aktif: boolean | null
+  kurikulum_id: bigint | null
+  periode_id: bigint | null
 }
 
 export type Tbl_dokumenMaxAggregateOutputType = {
@@ -48,6 +54,8 @@ export type Tbl_dokumenMaxAggregateOutputType = {
   label: string | null
   url: string | null
   aktif: boolean | null
+  kurikulum_id: bigint | null
+  periode_id: bigint | null
 }
 
 export type Tbl_dokumenCountAggregateOutputType = {
@@ -56,16 +64,22 @@ export type Tbl_dokumenCountAggregateOutputType = {
   label: number
   url: number
   aktif: number
+  kurikulum_id: number
+  periode_id: number
   _all: number
 }
 
 
 export type Tbl_dokumenAvgAggregateInputType = {
   id_dokumen?: true
+  kurikulum_id?: true
+  periode_id?: true
 }
 
 export type Tbl_dokumenSumAggregateInputType = {
   id_dokumen?: true
+  kurikulum_id?: true
+  periode_id?: true
 }
 
 export type Tbl_dokumenMinAggregateInputType = {
@@ -74,6 +88,8 @@ export type Tbl_dokumenMinAggregateInputType = {
   label?: true
   url?: true
   aktif?: true
+  kurikulum_id?: true
+  periode_id?: true
 }
 
 export type Tbl_dokumenMaxAggregateInputType = {
@@ -82,6 +98,8 @@ export type Tbl_dokumenMaxAggregateInputType = {
   label?: true
   url?: true
   aktif?: true
+  kurikulum_id?: true
+  periode_id?: true
 }
 
 export type Tbl_dokumenCountAggregateInputType = {
@@ -90,6 +108,8 @@ export type Tbl_dokumenCountAggregateInputType = {
   label?: true
   url?: true
   aktif?: true
+  kurikulum_id?: true
+  periode_id?: true
   _all?: true
 }
 
@@ -185,6 +205,8 @@ export type Tbl_dokumenGroupByOutputType = {
   label: string
   url: string
   aktif: boolean
+  kurikulum_id: bigint | null
+  periode_id: bigint | null
   _count: Tbl_dokumenCountAggregateOutputType | null
   _avg: Tbl_dokumenAvgAggregateOutputType | null
   _sum: Tbl_dokumenSumAggregateOutputType | null
@@ -216,6 +238,10 @@ export type tbl_dokumenWhereInput = {
   label?: Prisma.StringFilter<"tbl_dokumen"> | string
   url?: Prisma.StringFilter<"tbl_dokumen"> | string
   aktif?: Prisma.BoolFilter<"tbl_dokumen"> | boolean
+  kurikulum_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+  periode_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+  kurikulum?: Prisma.XOR<Prisma.Tbl_kurikulumNullableScalarRelationFilter, Prisma.tbl_kurikulumWhereInput> | null
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikNullableScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput> | null
 }
 
 export type tbl_dokumenOrderByWithRelationInput = {
@@ -224,6 +250,10 @@ export type tbl_dokumenOrderByWithRelationInput = {
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
   aktif?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  periode_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  kurikulum?: Prisma.tbl_kurikulumOrderByWithRelationInput
+  periode?: Prisma.tbl_periode_akademikOrderByWithRelationInput
 }
 
 export type tbl_dokumenWhereUniqueInput = Prisma.AtLeast<{
@@ -235,6 +265,10 @@ export type tbl_dokumenWhereUniqueInput = Prisma.AtLeast<{
   label?: Prisma.StringFilter<"tbl_dokumen"> | string
   url?: Prisma.StringFilter<"tbl_dokumen"> | string
   aktif?: Prisma.BoolFilter<"tbl_dokumen"> | boolean
+  kurikulum_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+  periode_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+  kurikulum?: Prisma.XOR<Prisma.Tbl_kurikulumNullableScalarRelationFilter, Prisma.tbl_kurikulumWhereInput> | null
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikNullableScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput> | null
 }, "id_dokumen">
 
 export type tbl_dokumenOrderByWithAggregationInput = {
@@ -243,6 +277,8 @@ export type tbl_dokumenOrderByWithAggregationInput = {
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
   aktif?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  periode_id?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.tbl_dokumenCountOrderByAggregateInput
   _avg?: Prisma.tbl_dokumenAvgOrderByAggregateInput
   _max?: Prisma.tbl_dokumenMaxOrderByAggregateInput
@@ -259,6 +295,8 @@ export type tbl_dokumenScalarWhereWithAggregatesInput = {
   label?: Prisma.StringWithAggregatesFilter<"tbl_dokumen"> | string
   url?: Prisma.StringWithAggregatesFilter<"tbl_dokumen"> | string
   aktif?: Prisma.BoolWithAggregatesFilter<"tbl_dokumen"> | boolean
+  kurikulum_id?: Prisma.BigIntNullableWithAggregatesFilter<"tbl_dokumen"> | bigint | number | null
+  periode_id?: Prisma.BigIntNullableWithAggregatesFilter<"tbl_dokumen"> | bigint | number | null
 }
 
 export type tbl_dokumenCreateInput = {
@@ -267,6 +305,8 @@ export type tbl_dokumenCreateInput = {
   label: string
   url: string
   aktif?: boolean
+  kurikulum?: Prisma.tbl_kurikulumCreateNestedOneWithoutDokumenInput
+  periode?: Prisma.tbl_periode_akademikCreateNestedOneWithoutDokumenInput
 }
 
 export type tbl_dokumenUncheckedCreateInput = {
@@ -275,6 +315,8 @@ export type tbl_dokumenUncheckedCreateInput = {
   label: string
   url: string
   aktif?: boolean
+  kurikulum_id?: bigint | number | null
+  periode_id?: bigint | number | null
 }
 
 export type tbl_dokumenUpdateInput = {
@@ -283,6 +325,8 @@ export type tbl_dokumenUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum?: Prisma.tbl_kurikulumUpdateOneWithoutDokumenNestedInput
+  periode?: Prisma.tbl_periode_akademikUpdateOneWithoutDokumenNestedInput
 }
 
 export type tbl_dokumenUncheckedUpdateInput = {
@@ -291,6 +335,8 @@ export type tbl_dokumenUncheckedUpdateInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  periode_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type tbl_dokumenCreateManyInput = {
@@ -299,6 +345,8 @@ export type tbl_dokumenCreateManyInput = {
   label: string
   url: string
   aktif?: boolean
+  kurikulum_id?: bigint | number | null
+  periode_id?: bigint | number | null
 }
 
 export type tbl_dokumenUpdateManyMutationInput = {
@@ -315,6 +363,18 @@ export type tbl_dokumenUncheckedUpdateManyInput = {
   label?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  periode_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type Tbl_dokumenListRelationFilter = {
+  every?: Prisma.tbl_dokumenWhereInput
+  some?: Prisma.tbl_dokumenWhereInput
+  none?: Prisma.tbl_dokumenWhereInput
+}
+
+export type tbl_dokumenOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_dokumenCountOrderByAggregateInput = {
@@ -323,10 +383,14 @@ export type tbl_dokumenCountOrderByAggregateInput = {
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
   aktif?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
 }
 
 export type tbl_dokumenAvgOrderByAggregateInput = {
   id_dokumen?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
 }
 
 export type tbl_dokumenMaxOrderByAggregateInput = {
@@ -335,6 +399,8 @@ export type tbl_dokumenMaxOrderByAggregateInput = {
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
   aktif?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
 }
 
 export type tbl_dokumenMinOrderByAggregateInput = {
@@ -343,14 +409,275 @@ export type tbl_dokumenMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   url?: Prisma.SortOrder
   aktif?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
 }
 
 export type tbl_dokumenSumOrderByAggregateInput = {
   id_dokumen?: Prisma.SortOrder
+  kurikulum_id?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+}
+
+export type tbl_dokumenCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_dokumenCreateWithoutPeriodeInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput | Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+}
+
+export type tbl_dokumenUncheckedCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_dokumenCreateWithoutPeriodeInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput | Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+}
+
+export type tbl_dokumenUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_dokumenCreateWithoutPeriodeInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput | Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  disconnect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  delete?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  update?: Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_dokumenUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_dokumenUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
+}
+
+export type tbl_dokumenUncheckedUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_dokumenCreateWithoutPeriodeInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput | Prisma.tbl_dokumenCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  disconnect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  delete?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  update?: Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_dokumenUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_dokumenUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
+}
+
+export type tbl_dokumenCreateNestedManyWithoutKurikulumInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_dokumenCreateWithoutKurikulumInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput | Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyKurikulumInputEnvelope
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+}
+
+export type tbl_dokumenUncheckedCreateNestedManyWithoutKurikulumInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_dokumenCreateWithoutKurikulumInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput | Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyKurikulumInputEnvelope
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+}
+
+export type tbl_dokumenUpdateManyWithoutKurikulumNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_dokumenCreateWithoutKurikulumInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput | Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput[]
+  upsert?: Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyKurikulumInputEnvelope
+  set?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  disconnect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  delete?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  update?: Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutKurikulumInput[]
+  updateMany?: Prisma.tbl_dokumenUpdateManyWithWhereWithoutKurikulumInput | Prisma.tbl_dokumenUpdateManyWithWhereWithoutKurikulumInput[]
+  deleteMany?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
+}
+
+export type tbl_dokumenUncheckedUpdateManyWithoutKurikulumNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput> | Prisma.tbl_dokumenCreateWithoutKurikulumInput[] | Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput[]
+  connectOrCreate?: Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput | Prisma.tbl_dokumenCreateOrConnectWithoutKurikulumInput[]
+  upsert?: Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_dokumenUpsertWithWhereUniqueWithoutKurikulumInput[]
+  createMany?: Prisma.tbl_dokumenCreateManyKurikulumInputEnvelope
+  set?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  disconnect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  delete?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  connect?: Prisma.tbl_dokumenWhereUniqueInput | Prisma.tbl_dokumenWhereUniqueInput[]
+  update?: Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutKurikulumInput | Prisma.tbl_dokumenUpdateWithWhereUniqueWithoutKurikulumInput[]
+  updateMany?: Prisma.tbl_dokumenUpdateManyWithWhereWithoutKurikulumInput | Prisma.tbl_dokumenUpdateManyWithWhereWithoutKurikulumInput[]
+  deleteMany?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
 }
 
 export type EnumModulDokumenFieldUpdateOperationsInput = {
   set?: $Enums.ModulDokumen
+}
+
+export type tbl_dokumenCreateWithoutPeriodeInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  kurikulum?: Prisma.tbl_kurikulumCreateNestedOneWithoutDokumenInput
+}
+
+export type tbl_dokumenUncheckedCreateWithoutPeriodeInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  kurikulum_id?: bigint | number | null
+}
+
+export type tbl_dokumenCreateOrConnectWithoutPeriodeInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_dokumenCreateManyPeriodeInputEnvelope = {
+  data: Prisma.tbl_dokumenCreateManyPeriodeInput | Prisma.tbl_dokumenCreateManyPeriodeInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_dokumenUpsertWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_dokumenUpdateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedUpdateWithoutPeriodeInput>
+  create: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_dokumenUpdateWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_dokumenUpdateWithoutPeriodeInput, Prisma.tbl_dokumenUncheckedUpdateWithoutPeriodeInput>
+}
+
+export type tbl_dokumenUpdateManyWithWhereWithoutPeriodeInput = {
+  where: Prisma.tbl_dokumenScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_dokumenUpdateManyMutationInput, Prisma.tbl_dokumenUncheckedUpdateManyWithoutPeriodeInput>
+}
+
+export type tbl_dokumenScalarWhereInput = {
+  AND?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
+  OR?: Prisma.tbl_dokumenScalarWhereInput[]
+  NOT?: Prisma.tbl_dokumenScalarWhereInput | Prisma.tbl_dokumenScalarWhereInput[]
+  id_dokumen?: Prisma.BigIntFilter<"tbl_dokumen"> | bigint | number
+  modul?: Prisma.EnumModulDokumenFilter<"tbl_dokumen"> | $Enums.ModulDokumen
+  label?: Prisma.StringFilter<"tbl_dokumen"> | string
+  url?: Prisma.StringFilter<"tbl_dokumen"> | string
+  aktif?: Prisma.BoolFilter<"tbl_dokumen"> | boolean
+  kurikulum_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+  periode_id?: Prisma.BigIntNullableFilter<"tbl_dokumen"> | bigint | number | null
+}
+
+export type tbl_dokumenCreateWithoutKurikulumInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  periode?: Prisma.tbl_periode_akademikCreateNestedOneWithoutDokumenInput
+}
+
+export type tbl_dokumenUncheckedCreateWithoutKurikulumInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  periode_id?: bigint | number | null
+}
+
+export type tbl_dokumenCreateOrConnectWithoutKurikulumInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput>
+}
+
+export type tbl_dokumenCreateManyKurikulumInputEnvelope = {
+  data: Prisma.tbl_dokumenCreateManyKurikulumInput | Prisma.tbl_dokumenCreateManyKurikulumInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_dokumenUpsertWithWhereUniqueWithoutKurikulumInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_dokumenUpdateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedUpdateWithoutKurikulumInput>
+  create: Prisma.XOR<Prisma.tbl_dokumenCreateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedCreateWithoutKurikulumInput>
+}
+
+export type tbl_dokumenUpdateWithWhereUniqueWithoutKurikulumInput = {
+  where: Prisma.tbl_dokumenWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_dokumenUpdateWithoutKurikulumInput, Prisma.tbl_dokumenUncheckedUpdateWithoutKurikulumInput>
+}
+
+export type tbl_dokumenUpdateManyWithWhereWithoutKurikulumInput = {
+  where: Prisma.tbl_dokumenScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_dokumenUpdateManyMutationInput, Prisma.tbl_dokumenUncheckedUpdateManyWithoutKurikulumInput>
+}
+
+export type tbl_dokumenCreateManyPeriodeInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  kurikulum_id?: bigint | number | null
+}
+
+export type tbl_dokumenUpdateWithoutPeriodeInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum?: Prisma.tbl_kurikulumUpdateOneWithoutDokumenNestedInput
+}
+
+export type tbl_dokumenUncheckedUpdateWithoutPeriodeInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type tbl_dokumenUncheckedUpdateManyWithoutPeriodeInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  kurikulum_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type tbl_dokumenCreateManyKurikulumInput = {
+  id_dokumen?: bigint | number
+  modul: $Enums.ModulDokumen
+  label: string
+  url: string
+  aktif?: boolean
+  periode_id?: bigint | number | null
+}
+
+export type tbl_dokumenUpdateWithoutKurikulumInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  periode?: Prisma.tbl_periode_akademikUpdateOneWithoutDokumenNestedInput
+}
+
+export type tbl_dokumenUncheckedUpdateWithoutKurikulumInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  periode_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type tbl_dokumenUncheckedUpdateManyWithoutKurikulumInput = {
+  id_dokumen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  modul?: Prisma.EnumModulDokumenFieldUpdateOperationsInput | $Enums.ModulDokumen
+  label?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  aktif?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  periode_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 
@@ -361,6 +688,10 @@ export type tbl_dokumenSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   label?: boolean
   url?: boolean
   aktif?: boolean
+  kurikulum_id?: boolean
+  periode_id?: boolean
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_dokumen"]>
 
 export type tbl_dokumenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -369,6 +700,10 @@ export type tbl_dokumenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   label?: boolean
   url?: boolean
   aktif?: boolean
+  kurikulum_id?: boolean
+  periode_id?: boolean
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_dokumen"]>
 
 export type tbl_dokumenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -377,6 +712,10 @@ export type tbl_dokumenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   label?: boolean
   url?: boolean
   aktif?: boolean
+  kurikulum_id?: boolean
+  periode_id?: boolean
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_dokumen"]>
 
 export type tbl_dokumenSelectScalar = {
@@ -385,19 +724,38 @@ export type tbl_dokumenSelectScalar = {
   label?: boolean
   url?: boolean
   aktif?: boolean
+  kurikulum_id?: boolean
+  periode_id?: boolean
 }
 
-export type tbl_dokumenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_dokumen" | "modul" | "label" | "url" | "aktif", ExtArgs["result"]["tbl_dokumen"]>
+export type tbl_dokumenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_dokumen" | "modul" | "label" | "url" | "aktif" | "kurikulum_id" | "periode_id", ExtArgs["result"]["tbl_dokumen"]>
+export type tbl_dokumenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
+}
+export type tbl_dokumenIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
+}
+export type tbl_dokumenIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  kurikulum?: boolean | Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>
+  periode?: boolean | Prisma.tbl_dokumen$periodeArgs<ExtArgs>
+}
 
 export type $tbl_dokumenPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_dokumen"
-  objects: {}
+  objects: {
+    kurikulum: Prisma.$tbl_kurikulumPayload<ExtArgs> | null
+    periode: Prisma.$tbl_periode_akademikPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_dokumen: bigint
     modul: $Enums.ModulDokumen
     label: string
     url: string
     aktif: boolean
+    kurikulum_id: bigint | null
+    periode_id: bigint | null
   }, ExtArgs["result"]["tbl_dokumen"]>
   composites: {}
 }
@@ -792,6 +1150,8 @@ readonly fields: tbl_dokumenFieldRefs;
  */
 export interface Prisma__tbl_dokumenClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  kurikulum<T extends Prisma.tbl_dokumen$kurikulumArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dokumen$kurikulumArgs<ExtArgs>>): Prisma.Prisma__tbl_kurikulumClient<runtime.Types.Result.GetResult<Prisma.$tbl_kurikulumPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  periode<T extends Prisma.tbl_dokumen$periodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dokumen$periodeArgs<ExtArgs>>): Prisma.Prisma__tbl_periode_akademikClient<runtime.Types.Result.GetResult<Prisma.$tbl_periode_akademikPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -826,6 +1186,8 @@ export interface tbl_dokumenFieldRefs {
   readonly label: Prisma.FieldRef<"tbl_dokumen", 'String'>
   readonly url: Prisma.FieldRef<"tbl_dokumen", 'String'>
   readonly aktif: Prisma.FieldRef<"tbl_dokumen", 'Boolean'>
+  readonly kurikulum_id: Prisma.FieldRef<"tbl_dokumen", 'BigInt'>
+  readonly periode_id: Prisma.FieldRef<"tbl_dokumen", 'BigInt'>
 }
     
 
@@ -842,6 +1204,10 @@ export type tbl_dokumenFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
   /**
    * Filter, which tbl_dokumen to fetch.
    */
@@ -861,6 +1227,10 @@ export type tbl_dokumenFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Exten
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_dokumen to fetch.
    */
   where: Prisma.tbl_dokumenWhereUniqueInput
@@ -878,6 +1248,10 @@ export type tbl_dokumenFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
   /**
    * Filter, which tbl_dokumen to fetch.
    */
@@ -927,6 +1301,10 @@ export type tbl_dokumenFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_dokumen to fetch.
    */
   where?: Prisma.tbl_dokumenWhereInput
@@ -974,6 +1352,10 @@ export type tbl_dokumenFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
   /**
    * Filter, which tbl_dokumen to fetch.
    */
@@ -1023,6 +1405,10 @@ export type tbl_dokumenCreateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_dokumen.
    */
   data: Prisma.XOR<Prisma.tbl_dokumenCreateInput, Prisma.tbl_dokumenUncheckedCreateInput>
@@ -1056,6 +1442,10 @@ export type tbl_dokumenCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.tbl_dokumenCreateManyInput | Prisma.tbl_dokumenCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1070,6 +1460,10 @@ export type tbl_dokumenUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_dokumen.
    */
@@ -1122,6 +1516,10 @@ export type tbl_dokumenUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many tbl_dokumen to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1136,6 +1534,10 @@ export type tbl_dokumenUpsertArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_dokumen to update in case it exists.
    */
@@ -1163,6 +1565,10 @@ export type tbl_dokumenDeleteArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
+  /**
    * Filter which tbl_dokumen to delete.
    */
   where: Prisma.tbl_dokumenWhereUniqueInput
@@ -1183,6 +1589,44 @@ export type tbl_dokumenDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * tbl_dokumen.kurikulum
+ */
+export type tbl_dokumen$kurikulumArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_kurikulum
+   */
+  select?: Prisma.tbl_kurikulumSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_kurikulum
+   */
+  omit?: Prisma.tbl_kurikulumOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_kurikulumInclude<ExtArgs> | null
+  where?: Prisma.tbl_kurikulumWhereInput
+}
+
+/**
+ * tbl_dokumen.periode
+ */
+export type tbl_dokumen$periodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_periode_akademik
+   */
+  select?: Prisma.tbl_periode_akademikSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_periode_akademik
+   */
+  omit?: Prisma.tbl_periode_akademikOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_periode_akademikInclude<ExtArgs> | null
+  where?: Prisma.tbl_periode_akademikWhereInput
+}
+
+/**
  * tbl_dokumen without action
  */
 export type tbl_dokumenDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1194,4 +1638,8 @@ export type tbl_dokumenDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the tbl_dokumen
    */
   omit?: Prisma.tbl_dokumenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dokumenInclude<ExtArgs> | null
 }

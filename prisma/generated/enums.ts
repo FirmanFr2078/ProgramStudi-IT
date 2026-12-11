@@ -192,6 +192,23 @@ export const Hari = {
 export type Hari = (typeof Hari)[keyof typeof Hari]
 
 
+export const SemesterPeriode = {
+  Ganjil: 'Ganjil',
+  Genap: 'Genap'
+} as const
+
+export type SemesterPeriode = (typeof SemesterPeriode)[keyof typeof SemesterPeriode]
+
+
+export const KategoriTanggalPenting = {
+  LiburNasional: 'LiburNasional',
+  LiburAkademik: 'LiburAkademik',
+  Akademik: 'Akademik'
+} as const
+
+export type KategoriTanggalPenting = (typeof KategoriTanggalPenting)[keyof typeof KategoriTanggalPenting]
+
+
 export const JenisMataKuliah = {
   Wajib: 'Wajib',
   Pilihan: 'Pilihan'

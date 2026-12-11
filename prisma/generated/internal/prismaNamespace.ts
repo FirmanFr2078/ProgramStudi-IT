@@ -416,6 +416,8 @@ export const ModelName = {
   tbl_kerja_sama_kode_gagal: 'tbl_kerja_sama_kode_gagal',
   tbl_riset: 'tbl_riset',
   tbl_hki: 'tbl_hki',
+  tbl_periode_akademik: 'tbl_periode_akademik',
+  tbl_kurikulum: 'tbl_kurikulum',
   tbl_jadwal: 'tbl_jadwal',
   tbl_tanggal_penting: 'tbl_tanggal_penting',
   tbl_mata_kuliah: 'tbl_mata_kuliah',
@@ -447,7 +449,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_agenda" | "tbl_agenda_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_langkah_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
+    modelProps: "tbl_profiles" | "tbl_activity_log" | "tbl_kabar" | "tbl_agenda" | "tbl_agenda_jadwal" | "tbl_dosen" | "tbl_tendik" | "tbl_alumni" | "tbl_prestasi" | "tbl_ref_kategori_mitra" | "tbl_ref_bentuk" | "tbl_mitra" | "tbl_kerja_sama" | "tbl_kerja_sama_kegiatan" | "tbl_kerja_sama_berkas" | "tbl_kerja_sama_kode_unduh" | "tbl_kerja_sama_kode_gagal" | "tbl_riset" | "tbl_hki" | "tbl_periode_akademik" | "tbl_kurikulum" | "tbl_jadwal" | "tbl_tanggal_penting" | "tbl_mata_kuliah" | "tbl_bentuk_kegiatan" | "tbl_langkah_mbkm" | "tbl_dokumen" | "tbl_pengaturan_halaman" | "tbl_profil_prodi" | "tbl_jalur_pendaftaran" | "tbl_langkah_pendaftaran" | "tbl_struktur_posisi" | "tbl_struktur_tupoksi" | "tbl_ref_kategori_fasilitas" | "tbl_fasilitas" | "tbl_fasilitas_alat" | "tbl_fasilitas_berkas"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1854,6 +1856,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.tbl_hkiCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.Tbl_hkiCountAggregateOutputType> | number
+        }
+      }
+    }
+    tbl_periode_akademik: {
+      payload: Prisma.$tbl_periode_akademikPayload<ExtArgs>
+      fields: Prisma.tbl_periode_akademikFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.tbl_periode_akademikFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.tbl_periode_akademikFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        findFirst: {
+          args: Prisma.tbl_periode_akademikFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.tbl_periode_akademikFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        findMany: {
+          args: Prisma.tbl_periode_akademikFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>[]
+        }
+        create: {
+          args: Prisma.tbl_periode_akademikCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        createMany: {
+          args: Prisma.tbl_periode_akademikCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.tbl_periode_akademikCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>[]
+        }
+        delete: {
+          args: Prisma.tbl_periode_akademikDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        update: {
+          args: Prisma.tbl_periode_akademikUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        deleteMany: {
+          args: Prisma.tbl_periode_akademikDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.tbl_periode_akademikUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.tbl_periode_akademikUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>[]
+        }
+        upsert: {
+          args: Prisma.tbl_periode_akademikUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_periode_akademikPayload>
+        }
+        aggregate: {
+          args: Prisma.Tbl_periode_akademikAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_periode_akademik>
+        }
+        groupBy: {
+          args: Prisma.tbl_periode_akademikGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_periode_akademikGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.tbl_periode_akademikCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_periode_akademikCountAggregateOutputType> | number
+        }
+      }
+    }
+    tbl_kurikulum: {
+      payload: Prisma.$tbl_kurikulumPayload<ExtArgs>
+      fields: Prisma.tbl_kurikulumFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.tbl_kurikulumFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.tbl_kurikulumFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        findFirst: {
+          args: Prisma.tbl_kurikulumFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.tbl_kurikulumFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        findMany: {
+          args: Prisma.tbl_kurikulumFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>[]
+        }
+        create: {
+          args: Prisma.tbl_kurikulumCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        createMany: {
+          args: Prisma.tbl_kurikulumCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.tbl_kurikulumCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>[]
+        }
+        delete: {
+          args: Prisma.tbl_kurikulumDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        update: {
+          args: Prisma.tbl_kurikulumUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        deleteMany: {
+          args: Prisma.tbl_kurikulumDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.tbl_kurikulumUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.tbl_kurikulumUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>[]
+        }
+        upsert: {
+          args: Prisma.tbl_kurikulumUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$tbl_kurikulumPayload>
+        }
+        aggregate: {
+          args: Prisma.Tbl_kurikulumAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTbl_kurikulum>
+        }
+        groupBy: {
+          args: Prisma.tbl_kurikulumGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_kurikulumGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.tbl_kurikulumCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Tbl_kurikulumCountAggregateOutputType> | number
         }
       }
     }
@@ -3426,16 +3576,51 @@ export const Tbl_hkiScalarFieldEnum = {
 export type Tbl_hkiScalarFieldEnum = (typeof Tbl_hkiScalarFieldEnum)[keyof typeof Tbl_hkiScalarFieldEnum]
 
 
+export const Tbl_periode_akademikScalarFieldEnum = {
+  id_periode: 'id_periode',
+  tahun_ajaran: 'tahun_ajaran',
+  semester: 'semester',
+  aktif: 'aktif',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Tbl_periode_akademikScalarFieldEnum = (typeof Tbl_periode_akademikScalarFieldEnum)[keyof typeof Tbl_periode_akademikScalarFieldEnum]
+
+
+export const Tbl_kurikulumScalarFieldEnum = {
+  id_kurikulum: 'id_kurikulum',
+  nama: 'nama',
+  angkatan_mulai: 'angkatan_mulai',
+  angkatan_selesai: 'angkatan_selesai',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Tbl_kurikulumScalarFieldEnum = (typeof Tbl_kurikulumScalarFieldEnum)[keyof typeof Tbl_kurikulumScalarFieldEnum]
+
+
 export const Tbl_jadwalScalarFieldEnum = {
   id_jadwal: 'id_jadwal',
+  periode_id: 'periode_id',
   hari: 'hari',
   jam_mulai: 'jam_mulai',
   jam_selesai: 'jam_selesai',
-  mata_kuliah: 'mata_kuliah',
+  mata_kuliah_id: 'mata_kuliah_id',
+  mata_kuliah_nama: 'mata_kuliah_nama',
   sks: 'sks',
   kelas: 'kelas',
-  dosen: 'dosen',
-  ruang: 'ruang'
+  dosen_id: 'dosen_id',
+  dosen_nama: 'dosen_nama',
+  ruang: 'ruang',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_jadwalScalarFieldEnum = (typeof Tbl_jadwalScalarFieldEnum)[keyof typeof Tbl_jadwalScalarFieldEnum]
@@ -3443,6 +3628,8 @@ export type Tbl_jadwalScalarFieldEnum = (typeof Tbl_jadwalScalarFieldEnum)[keyof
 
 export const Tbl_tanggal_pentingScalarFieldEnum = {
   id_tanggal: 'id_tanggal',
+  periode_id: 'periode_id',
+  kategori: 'kategori',
   mulai: 'mulai',
   selesai: 'selesai',
   keterangan: 'keterangan'
@@ -3453,6 +3640,7 @@ export type Tbl_tanggal_pentingScalarFieldEnum = (typeof Tbl_tanggal_pentingScal
 
 export const Tbl_mata_kuliahScalarFieldEnum = {
   id_mata_kuliah: 'id_mata_kuliah',
+  kurikulum_id: 'kurikulum_id',
   kode: 'kode',
   nama: 'nama',
   sks: 'sks',
@@ -3487,7 +3675,9 @@ export const Tbl_dokumenScalarFieldEnum = {
   modul: 'modul',
   label: 'label',
   url: 'url',
-  aktif: 'aktif'
+  aktif: 'aktif',
+  kurikulum_id: 'kurikulum_id',
+  periode_id: 'periode_id'
 } as const
 
 export type Tbl_dokumenScalarFieldEnum = (typeof Tbl_dokumenScalarFieldEnum)[keyof typeof Tbl_dokumenScalarFieldEnum]
@@ -4018,6 +4208,20 @@ export type ListEnumStatusHkiFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'SemesterPeriode'
+ */
+export type EnumSemesterPeriodeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SemesterPeriode'>
+    
+
+
+/**
+ * Reference to a field of type 'SemesterPeriode[]'
+ */
+export type ListEnumSemesterPeriodeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SemesterPeriode[]'>
+    
+
+
+/**
  * Reference to a field of type 'Hari'
  */
 export type EnumHariFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Hari'>
@@ -4028,6 +4232,20 @@ export type EnumHariFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'Hari[]'
  */
 export type ListEnumHariFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Hari[]'>
+    
+
+
+/**
+ * Reference to a field of type 'KategoriTanggalPenting'
+ */
+export type EnumKategoriTanggalPentingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriTanggalPenting'>
+    
+
+
+/**
+ * Reference to a field of type 'KategoriTanggalPenting[]'
+ */
+export type ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KategoriTanggalPenting[]'>
     
 
 
@@ -4326,6 +4544,8 @@ export type GlobalOmitConfig = {
   tbl_kerja_sama_kode_gagal?: Prisma.tbl_kerja_sama_kode_gagalOmit
   tbl_riset?: Prisma.tbl_risetOmit
   tbl_hki?: Prisma.tbl_hkiOmit
+  tbl_periode_akademik?: Prisma.tbl_periode_akademikOmit
+  tbl_kurikulum?: Prisma.tbl_kurikulumOmit
   tbl_jadwal?: Prisma.tbl_jadwalOmit
   tbl_tanggal_penting?: Prisma.tbl_tanggal_pentingOmit
   tbl_mata_kuliah?: Prisma.tbl_mata_kuliahOmit

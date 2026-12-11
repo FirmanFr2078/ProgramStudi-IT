@@ -54,6 +54,12 @@ model tbl_profiles {
   agenda_updated    tbl_agenda[]                @relation("AgendaUpdatedBy")
   jalur_created     tbl_jalur_pendaftaran[]     @relation("JalurCreatedBy")
   jalur_updated     tbl_jalur_pendaftaran[]     @relation("JalurUpdatedBy")
+  periode_created   tbl_periode_akademik[]      @relation("PeriodeCreatedBy")
+  periode_updated   tbl_periode_akademik[]      @relation("PeriodeUpdatedBy")
+  kurikulum_created tbl_kurikulum[]             @relation("KurikulumCreatedBy")
+  kurikulum_updated tbl_kurikulum[]             @relation("KurikulumUpdatedBy")
+  jadwal_created    tbl_jadwal[]                @relation("JadwalCreatedBy")
+  jadwal_updated    tbl_jadwal[]                @relation("JadwalUpdatedBy")
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
   updated_at DateTime @updatedAt @db.Timestamptz(6)
@@ -135,17 +141,17 @@ enum KategoriAgenda {
 model tbl_agenda {
   id_agenda BigInt @id @default(autoincrement())
 
-  slug            String        @unique @db.VarChar(150)
-  judul           String        @db.VarChar(200)
-  ringkasan       String        @db.VarChar(300)
+  slug            String         @unique @db.VarChar(150)
+  judul           String         @db.VarChar(200)
+  ringkasan       String         @db.VarChar(300)
   konten          String[]
   kategori        KategoriAgenda
   status          StatusKegiatan @default(Direncanakan)
-  tanggal_mulai   DateTime      @db.Date
-  tanggal_selesai DateTime?     @db.Date
-  lokasi          String        @db.VarChar(200)
-  tautan_daftar   String?       @db.VarChar(255)
-  gambar          String?       @db.VarChar(255)
+  tanggal_mulai   DateTime       @db.Date
+  tanggal_selesai DateTime?      @db.Date
+  lokasi          String         @db.VarChar(200)
+  tautan_daftar   String?        @db.VarChar(255)
+  gambar          String?        @db.VarChar(255)
 
   tampil_publik Boolean @default(false)
   unggulan      Boolean @default(false)
@@ -214,6 +220,7 @@ model tbl_dosen {
   bidang_keahlian String[]
   mata_kuliah     String[] // nama mata kuliah yg diampu, bukan FK -- lihat catatan di atas
   struktur_posisi tbl_struktur_posisi[]
+  jadwal          tbl_jadwal[]          @relation("JadwalDosen")
 
   email          String  @unique @db.VarChar(150)
   foto           String? @db.VarChar(255)
@@ -618,23 +625,110 @@ enum Hari {
   Jumat
 }
 
+enum SemesterPeriode {
+  Ganjil
+  Genap
+}
+
+// Payung arsip: jadwal & tanggal penting selalu nempel ke 1 periode,
+// jadi semester lama tetap tersimpan (bukan ditimpa) dan bisa dilihat kembali.
+model tbl_periode_akademik {
+  id_periode   BigInt          @id @default(autoincrement())
+  tahun_ajaran String          @db.VarChar(9) // "2025/2026"
+  semester     SemesterPeriode
+
+  // Toggle manual di dashboard -- bukan dihitung otomatis dari tanggal,
+  // karena semester kampus ga pas sama kalender real-time (ada jeda libur dkk).
+  // Idealnya cuma 1 baris True, dijaga di server action (bukan DB constraint).
+  aktif Boolean @default(false)
+
+  jadwal          tbl_jadwal[]
+  tanggal_penting tbl_tanggal_penting[]
+  dokumen         tbl_dokumen[]
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("PeriodeCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("PeriodeUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@unique([tahun_ajaran, semester])
+}
+
+// Bisa ada lebih dari 1 kurikulum "berlaku" bersamaan -- mahasiswa angkatan
+// lama tetap pakai kurikulum lamanya sampai lulus, angkatan baru pakai yang
+// terbaru. Makanya dipetakan ke rentang angkatan, bukan 1 flag aktif tunggal.
+model tbl_kurikulum {
+  id_kurikulum     BigInt @id @default(autoincrement())
+  nama             String @db.VarChar(100) // "Kurikulum 2022", "Kurikulum OBE"
+  angkatan_mulai   Int // tahun masuk mahasiswa pertama yang pakai kurikulum ini
+  angkatan_selesai Int? // null = masih berlaku utk angkatan baru (kurikulum paling baru)
+
+  mata_kuliah tbl_mata_kuliah[]
+  dokumen     tbl_dokumen[]
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("KurikulumCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("KurikulumUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+}
+
 model tbl_jadwal {
-  id_jadwal   BigInt @id @default(autoincrement())
+  id_jadwal BigInt @id @default(autoincrement())
+
+  periode_id BigInt
+  periode    tbl_periode_akademik @relation(fields: [periode_id], references: [id_periode], onDelete: Restrict)
+
   hari        Hari
   jam_mulai   String @db.VarChar(5) // "07:00"
   jam_selesai String @db.VarChar(5)
-  mata_kuliah String @db.VarChar(150) // teks bebas, bukan FK -- lihat catatan di atas
-  sks         Int
-  kelas       String @db.VarChar(20) // "TI 4A"
-  dosen       String @db.VarChar(150) // teks bebas, bukan FK -- lihat catatan di atas
-  ruang       String @db.VarChar(50)
+
+  mata_kuliah_id   BigInt?
+  mata_kuliah      tbl_mata_kuliah? @relation(fields: [mata_kuliah_id], references: [id_mata_kuliah], onDelete: SetNull)
+  mata_kuliah_nama String           @db.VarChar(150) // snapshot -- tetap kebaca walau data MK berubah/dihapus
+  sks              Int // snapshot dari mata_kuliah.sks saat baris jadwal dibuat
+
+  kelas String @db.VarChar(20) // "TI 4A"
+
+  dosen_id   BigInt?
+  dosen      tbl_dosen? @relation("JadwalDosen", fields: [dosen_id], references: [id_dosen], onDelete: SetNull)
+  dosen_nama String?    @db.VarChar(150) // snapshot; null = memang belum/tanpa dosen pengampu (mis. Skripsi, KKN)
+
+  ruang String @db.VarChar(50)
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("JadwalCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("JadwalUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@index([periode_id])
+  @@index([mata_kuliah_id])
+  @@index([dosen_id])
+}
+
+enum KategoriTanggalPenting {
+  LiburNasional @map("Libur Nasional")
+  LiburAkademik @map("Libur Akademik")
+  Akademik
 }
 
 model tbl_tanggal_penting {
-  id_tanggal BigInt    @id @default(autoincrement())
-  mulai      DateTime  @db.Date
-  selesai    DateTime? @db.Date // kalau berupa rentang
-  keterangan String    @db.VarChar(255)
+  id_tanggal BigInt @id @default(autoincrement())
+
+  periode_id BigInt
+  periode    tbl_periode_akademik @relation(fields: [periode_id], references: [id_periode], onDelete: Restrict)
+
+  kategori   KategoriTanggalPenting
+  mulai      DateTime               @db.Date
+  selesai    DateTime?              @db.Date // kalau berupa rentang
+  keterangan String                 @db.VarChar(255)
+
+  @@index([periode_id])
 }
 
 enum JenisMataKuliah {
@@ -643,12 +737,21 @@ enum JenisMataKuliah {
 }
 
 model tbl_mata_kuliah {
-  id_mata_kuliah BigInt          @id @default(autoincrement())
-  kode           String          @unique @db.VarChar(20)
-  nama           String          @db.VarChar(150)
-  sks            Int
-  jenis          JenisMataKuliah
-  semester       Int // 1-8
+  id_mata_kuliah BigInt @id @default(autoincrement())
+
+  kurikulum_id BigInt
+  kurikulum    tbl_kurikulum @relation(fields: [kurikulum_id], references: [id_kurikulum], onDelete: Restrict)
+
+  kode     String          @db.VarChar(20) // persis seperti rekap SIAKAD, tidak divalidasi/diparsing polanya
+  nama     String          @db.VarChar(150)
+  sks      Int
+  jenis    JenisMataKuliah
+  semester Int // 1-8
+
+  jadwal tbl_jadwal[]
+
+  @@unique([kurikulum_id, kode])
+  @@index([kurikulum_id])
 }
 
 model tbl_bentuk_kegiatan {
@@ -683,6 +786,18 @@ model tbl_dokumen {
   label      String       @db.VarChar(150)
   url        String       @db.VarChar(255) // path bucket "documents"
   aktif      Boolean      @default(true)
+
+  // Opsional, isi sesuai modul: dokumen Kurikulum nempel ke kurikulum_id,
+  // dokumen Jadwal/Kalender nempel ke periode_id, KerjaSama/Mbkm cukup `modul`.
+  // Boleh kosong dua-duanya -- baris kurikulum/periode tanpa PDF ter-upload
+  // tetap valid, landing tinggal nampilin daftar kosong, bukan error.
+  kurikulum_id BigInt?
+  kurikulum    tbl_kurikulum?        @relation(fields: [kurikulum_id], references: [id_kurikulum], onDelete: Cascade)
+  periode_id   BigInt?
+  periode      tbl_periode_akademik? @relation(fields: [periode_id], references: [id_periode], onDelete: Cascade)
+
+  @@index([kurikulum_id])
+  @@index([periode_id])
 }
 
 //  PENGATURAN HALAMAN LANDING
@@ -693,7 +808,7 @@ model tbl_pengaturan_halaman {
   judul         String   @db.VarChar(150)
   deskripsi     String?  @db.VarChar(400)
   pembuka       String[] // paragraf pengantar
-  opsi          Json     @default("{}") // mis. {"tampilkanStatistik": true}
+  opsi          Json     @default("{}") // mis. {"tampilkanStatistik": true, "tampilkanTabel": true}
   updated_at    DateTime @updatedAt @db.Timestamptz(6)
 }
 

@@ -701,6 +701,23 @@ export type EnumStatusHkiWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStatusHkiFilter<$PrismaModel>
 }
 
+export type EnumSemesterPeriodeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SemesterPeriode | Prisma.EnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  in?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel> | $Enums.SemesterPeriode
+}
+
+export type EnumSemesterPeriodeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SemesterPeriode | Prisma.EnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  in?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSemesterPeriodeWithAggregatesFilter<$PrismaModel> | $Enums.SemesterPeriode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel>
+}
+
 export type EnumHariFilter<$PrismaModel = never> = {
   equals?: $Enums.Hari | Prisma.EnumHariFieldRefInput<$PrismaModel>
   in?: $Enums.Hari[] | Prisma.ListEnumHariFieldRefInput<$PrismaModel>
@@ -716,6 +733,23 @@ export type EnumHariWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumHariFilter<$PrismaModel>
   _max?: Prisma.NestedEnumHariFilter<$PrismaModel>
+}
+
+export type EnumKategoriTanggalPentingFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriTanggalPenting | Prisma.EnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel> | $Enums.KategoriTanggalPenting
+}
+
+export type EnumKategoriTanggalPentingWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriTanggalPenting | Prisma.EnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriTanggalPentingWithAggregatesFilter<$PrismaModel> | $Enums.KategoriTanggalPenting
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel>
 }
 
 export type EnumJenisMataKuliahFilter<$PrismaModel = never> = {
@@ -1506,6 +1540,23 @@ export type NestedEnumStatusHkiWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStatusHkiFilter<$PrismaModel>
 }
 
+export type NestedEnumSemesterPeriodeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SemesterPeriode | Prisma.EnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  in?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel> | $Enums.SemesterPeriode
+}
+
+export type NestedEnumSemesterPeriodeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SemesterPeriode | Prisma.EnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  in?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SemesterPeriode[] | Prisma.ListEnumSemesterPeriodeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSemesterPeriodeWithAggregatesFilter<$PrismaModel> | $Enums.SemesterPeriode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSemesterPeriodeFilter<$PrismaModel>
+}
+
 export type NestedEnumHariFilter<$PrismaModel = never> = {
   equals?: $Enums.Hari | Prisma.EnumHariFieldRefInput<$PrismaModel>
   in?: $Enums.Hari[] | Prisma.ListEnumHariFieldRefInput<$PrismaModel>
@@ -1521,6 +1572,23 @@ export type NestedEnumHariWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumHariFilter<$PrismaModel>
   _max?: Prisma.NestedEnumHariFilter<$PrismaModel>
+}
+
+export type NestedEnumKategoriTanggalPentingFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriTanggalPenting | Prisma.EnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel> | $Enums.KategoriTanggalPenting
+}
+
+export type NestedEnumKategoriTanggalPentingWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KategoriTanggalPenting | Prisma.EnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  in?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KategoriTanggalPenting[] | Prisma.ListEnumKategoriTanggalPentingFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKategoriTanggalPentingWithAggregatesFilter<$PrismaModel> | $Enums.KategoriTanggalPenting
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKategoriTanggalPentingFilter<$PrismaModel>
 }
 
 export type NestedEnumJenisMataKuliahFilter<$PrismaModel = never> = {

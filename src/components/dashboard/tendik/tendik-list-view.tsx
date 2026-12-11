@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { MailIcon, PencilIcon, PhoneIcon, PlusIcon, SearchIcon, Trash2Icon } from "lucide-react"
+import { MailIcon, PencilIcon, PhoneIcon, PlusIcon, SearchIcon, Trash2Icon, UserIcon } from "lucide-react"
 
 import {
   AlertDialog,
@@ -36,6 +36,10 @@ function attributionText(item: TendikAdmin) {
   if (item.updatedBy) return `Diubah terakhir oleh ${item.updatedBy.nama}`
   if (item.createdBy) return `Dibuat oleh ${item.createdBy.nama}`
   return "Belum ada riwayat"
+}
+
+function attributionPerson(item: TendikAdmin) {
+  return item.updatedBy ?? item.createdBy ?? null
 }
 
 export function TendikListView() {
@@ -110,7 +114,10 @@ export function TendikListView() {
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
+          {items.map((item) => {
+            const pengubah = attributionPerson(item)
+
+            return (
             <Card key={item.id} size="sm" className="h-full gap-0">
               <div className="flex items-start gap-3 px-(--card-spacing) pt-1 pb-3">
                 <Avatar className="size-14 shrink-0">
@@ -146,7 +153,15 @@ export function TendikListView() {
               </div>
 
               <div className="flex items-center justify-between gap-2 border-t px-(--card-spacing) py-2.5">
-                <span className="truncate text-xs text-muted-foreground">{attributionText(item)}</span>
+                <div className="flex min-w-0 items-center gap-2">
+                  <Avatar className="size-5 shrink-0">
+                    {pengubah?.foto && <AvatarImage src={pengubah.foto} alt={pengubah.nama} />}
+                    <AvatarFallback className="text-[9px]">
+                      {pengubah ? getInitials(pengubah.nama) : <UserIcon className="size-3" />}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="truncate text-xs text-muted-foreground">{attributionText(item)}</span>
+                </div>
                 <div className="flex shrink-0 items-center">
                   <Link
                     href={`/dashboard/tendik/${item.id}/edit`}
@@ -167,7 +182,8 @@ export function TendikListView() {
                 </div>
               </div>
             </Card>
-          ))}
+            )
+          })}
         </div>
       )}
 

@@ -345,6 +345,7 @@ export type tbl_dosenWhereInput = {
   created_at?: Prisma.DateTimeFilter<"tbl_dosen"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_dosen"> | Date | string
   struktur_posisi?: Prisma.Tbl_struktur_posisiListRelationFilter
+  jadwal?: Prisma.Tbl_jadwalListRelationFilter
   created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   kerja_sama?: Prisma.Tbl_kerja_samaListRelationFilter
@@ -374,6 +375,7 @@ export type tbl_dosenOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   struktur_posisi?: Prisma.tbl_struktur_posisiOrderByRelationAggregateInput
+  jadwal?: Prisma.tbl_jadwalOrderByRelationAggregateInput
   created_by?: Prisma.tbl_profilesOrderByWithRelationInput
   updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
   kerja_sama?: Prisma.tbl_kerja_samaOrderByRelationAggregateInput
@@ -406,6 +408,7 @@ export type tbl_dosenWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"tbl_dosen"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"tbl_dosen"> | Date | string
   struktur_posisi?: Prisma.Tbl_struktur_posisiListRelationFilter
+  jadwal?: Prisma.Tbl_jadwalListRelationFilter
   created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   kerja_sama?: Prisma.Tbl_kerja_samaListRelationFilter
@@ -491,6 +494,7 @@ export type tbl_dosenCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutDosenInput
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_createdInput
   updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_updatedInput
   kerja_sama?: Prisma.tbl_kerja_samaCreateNestedManyWithoutPj_dosenInput
@@ -520,6 +524,7 @@ export type tbl_dosenUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutPj_dosenInput
 }
 
@@ -545,6 +550,7 @@ export type tbl_dosenUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutDosenNestedInput
   created_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_createdNestedInput
   updated_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_updatedNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUpdateManyWithoutPj_dosenNestedInput
@@ -574,6 +580,7 @@ export type tbl_dosenUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutPj_dosenNestedInput
 }
 
@@ -866,6 +873,22 @@ export type tbl_dosenUpdateOneWithoutKerja_samaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_dosenUpdateToOneWithWhereWithoutKerja_samaInput, Prisma.tbl_dosenUpdateWithoutKerja_samaInput>, Prisma.tbl_dosenUncheckedUpdateWithoutKerja_samaInput>
 }
 
+export type tbl_dosenCreateNestedOneWithoutJadwalInput = {
+  create?: Prisma.XOR<Prisma.tbl_dosenCreateWithoutJadwalInput, Prisma.tbl_dosenUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_dosenCreateOrConnectWithoutJadwalInput
+  connect?: Prisma.tbl_dosenWhereUniqueInput
+}
+
+export type tbl_dosenUpdateOneWithoutJadwalNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_dosenCreateWithoutJadwalInput, Prisma.tbl_dosenUncheckedCreateWithoutJadwalInput>
+  connectOrCreate?: Prisma.tbl_dosenCreateOrConnectWithoutJadwalInput
+  upsert?: Prisma.tbl_dosenUpsertWithoutJadwalInput
+  disconnect?: Prisma.tbl_dosenWhereInput | boolean
+  delete?: Prisma.tbl_dosenWhereInput | boolean
+  connect?: Prisma.tbl_dosenWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tbl_dosenUpdateToOneWithWhereWithoutJadwalInput, Prisma.tbl_dosenUpdateWithoutJadwalInput>, Prisma.tbl_dosenUncheckedUpdateWithoutJadwalInput>
+}
+
 export type tbl_dosenCreateNestedOneWithoutStruktur_posisiInput = {
   create?: Prisma.XOR<Prisma.tbl_dosenCreateWithoutStruktur_posisiInput, Prisma.tbl_dosenUncheckedCreateWithoutStruktur_posisiInput>
   connectOrCreate?: Prisma.tbl_dosenCreateOrConnectWithoutStruktur_posisiInput
@@ -904,6 +927,7 @@ export type tbl_dosenCreateWithoutCreated_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutDosenInput
   updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_updatedInput
   kerja_sama?: Prisma.tbl_kerja_samaCreateNestedManyWithoutPj_dosenInput
 }
@@ -931,6 +955,7 @@ export type tbl_dosenUncheckedCreateWithoutCreated_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutPj_dosenInput
 }
 
@@ -966,6 +991,7 @@ export type tbl_dosenCreateWithoutUpdated_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutDosenInput
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_createdInput
   kerja_sama?: Prisma.tbl_kerja_samaCreateNestedManyWithoutPj_dosenInput
 }
@@ -993,6 +1019,7 @@ export type tbl_dosenUncheckedCreateWithoutUpdated_byInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutPj_dosenInput
 }
 
@@ -1088,6 +1115,7 @@ export type tbl_dosenCreateWithoutKerja_samaInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutDosenInput
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_createdInput
   updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_updatedInput
 }
@@ -1116,6 +1144,7 @@ export type tbl_dosenUncheckedCreateWithoutKerja_samaInput = {
   created_at?: Date | string
   updated_at?: Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedCreateNestedManyWithoutDosenInput
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput
 }
 
 export type tbl_dosenCreateOrConnectWithoutKerja_samaInput = {
@@ -1156,6 +1185,7 @@ export type tbl_dosenUpdateWithoutKerja_samaInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutDosenNestedInput
   created_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_createdNestedInput
   updated_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_updatedNestedInput
 }
@@ -1184,6 +1214,131 @@ export type tbl_dosenUncheckedUpdateWithoutKerja_samaInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput
+}
+
+export type tbl_dosenCreateWithoutJadwalInput = {
+  id_dosen?: bigint | number
+  slug: string
+  nama: string
+  nidn: string
+  jabatan_struktural?: string | null
+  jabatan_fungsional: $Enums.JabatanFungsional
+  pendidikan_s1_bidang: string
+  pendidikan_s1_kampus: string
+  pendidikan_s2_bidang?: string | null
+  pendidikan_s2_kampus?: string | null
+  pendidikan_s3_bidang?: string | null
+  pendidikan_s3_kampus?: string | null
+  bidang_keahlian?: Prisma.tbl_dosenCreatebidang_keahlianInput | string[]
+  mata_kuliah?: Prisma.tbl_dosenCreatemata_kuliahInput | string[]
+  email: string
+  foto?: string | null
+  sinta?: string | null
+  google_scholar?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  struktur_posisi?: Prisma.tbl_struktur_posisiCreateNestedManyWithoutDosenInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_updatedInput
+  kerja_sama?: Prisma.tbl_kerja_samaCreateNestedManyWithoutPj_dosenInput
+}
+
+export type tbl_dosenUncheckedCreateWithoutJadwalInput = {
+  id_dosen?: bigint | number
+  slug: string
+  nama: string
+  nidn: string
+  jabatan_struktural?: string | null
+  jabatan_fungsional: $Enums.JabatanFungsional
+  pendidikan_s1_bidang: string
+  pendidikan_s1_kampus: string
+  pendidikan_s2_bidang?: string | null
+  pendidikan_s2_kampus?: string | null
+  pendidikan_s3_bidang?: string | null
+  pendidikan_s3_kampus?: string | null
+  bidang_keahlian?: Prisma.tbl_dosenCreatebidang_keahlianInput | string[]
+  mata_kuliah?: Prisma.tbl_dosenCreatemata_kuliahInput | string[]
+  email: string
+  foto?: string | null
+  sinta?: string | null
+  google_scholar?: string | null
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedCreateNestedManyWithoutDosenInput
+  kerja_sama?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutPj_dosenInput
+}
+
+export type tbl_dosenCreateOrConnectWithoutJadwalInput = {
+  where: Prisma.tbl_dosenWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_dosenCreateWithoutJadwalInput, Prisma.tbl_dosenUncheckedCreateWithoutJadwalInput>
+}
+
+export type tbl_dosenUpsertWithoutJadwalInput = {
+  update: Prisma.XOR<Prisma.tbl_dosenUpdateWithoutJadwalInput, Prisma.tbl_dosenUncheckedUpdateWithoutJadwalInput>
+  create: Prisma.XOR<Prisma.tbl_dosenCreateWithoutJadwalInput, Prisma.tbl_dosenUncheckedCreateWithoutJadwalInput>
+  where?: Prisma.tbl_dosenWhereInput
+}
+
+export type tbl_dosenUpdateToOneWithWhereWithoutJadwalInput = {
+  where?: Prisma.tbl_dosenWhereInput
+  data: Prisma.XOR<Prisma.tbl_dosenUpdateWithoutJadwalInput, Prisma.tbl_dosenUncheckedUpdateWithoutJadwalInput>
+}
+
+export type tbl_dosenUpdateWithoutJadwalInput = {
+  id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
+  pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan_s1_kampus?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan_s2_bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s2_kampus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s3_bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s3_kampus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bidang_keahlian?: Prisma.tbl_dosenUpdatebidang_keahlianInput | string[]
+  mata_kuliah?: Prisma.tbl_dosenUpdatemata_kuliahInput | string[]
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sinta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_scholar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  struktur_posisi?: Prisma.tbl_struktur_posisiUpdateManyWithoutDosenNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_updatedNestedInput
+  kerja_sama?: Prisma.tbl_kerja_samaUpdateManyWithoutPj_dosenNestedInput
+}
+
+export type tbl_dosenUncheckedUpdateWithoutJadwalInput = {
+  id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  nama?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
+  pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan_s1_kampus?: Prisma.StringFieldUpdateOperationsInput | string
+  pendidikan_s2_bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s2_kampus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s3_bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pendidikan_s3_kampus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bidang_keahlian?: Prisma.tbl_dosenUpdatebidang_keahlianInput | string[]
+  mata_kuliah?: Prisma.tbl_dosenUpdatemata_kuliahInput | string[]
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  foto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sinta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_scholar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedUpdateManyWithoutDosenNestedInput
+  kerja_sama?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutPj_dosenNestedInput
 }
 
 export type tbl_dosenCreateWithoutStruktur_posisiInput = {
@@ -1207,6 +1362,7 @@ export type tbl_dosenCreateWithoutStruktur_posisiInput = {
   google_scholar?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  jadwal?: Prisma.tbl_jadwalCreateNestedManyWithoutDosenInput
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_createdInput
   updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutDosen_updatedInput
   kerja_sama?: Prisma.tbl_kerja_samaCreateNestedManyWithoutPj_dosenInput
@@ -1235,6 +1391,7 @@ export type tbl_dosenUncheckedCreateWithoutStruktur_posisiInput = {
   updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
+  jadwal?: Prisma.tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedCreateNestedManyWithoutPj_dosenInput
 }
 
@@ -1275,6 +1432,7 @@ export type tbl_dosenUpdateWithoutStruktur_posisiInput = {
   google_scholar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutDosenNestedInput
   created_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_createdNestedInput
   updated_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_updatedNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUpdateManyWithoutPj_dosenNestedInput
@@ -1303,6 +1461,7 @@ export type tbl_dosenUncheckedUpdateWithoutStruktur_posisiInput = {
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutPj_dosenNestedInput
 }
 
@@ -1376,6 +1535,7 @@ export type tbl_dosenUpdateWithoutCreated_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutDosenNestedInput
   updated_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_updatedNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUpdateManyWithoutPj_dosenNestedInput
 }
@@ -1403,6 +1563,7 @@ export type tbl_dosenUncheckedUpdateWithoutCreated_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutPj_dosenNestedInput
 }
 
@@ -1452,6 +1613,7 @@ export type tbl_dosenUpdateWithoutUpdated_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUpdateManyWithoutDosenNestedInput
   created_by?: Prisma.tbl_profilesUpdateOneWithoutDosen_createdNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUpdateManyWithoutPj_dosenNestedInput
 }
@@ -1479,6 +1641,7 @@ export type tbl_dosenUncheckedUpdateWithoutUpdated_byInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   struktur_posisi?: Prisma.tbl_struktur_posisiUncheckedUpdateManyWithoutDosenNestedInput
+  jadwal?: Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput
   kerja_sama?: Prisma.tbl_kerja_samaUncheckedUpdateManyWithoutPj_dosenNestedInput
 }
 
@@ -1513,11 +1676,13 @@ export type tbl_dosenUncheckedUpdateManyWithoutUpdated_byInput = {
 
 export type Tbl_dosenCountOutputType = {
   struktur_posisi: number
+  jadwal: number
   kerja_sama: number
 }
 
 export type Tbl_dosenCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   struktur_posisi?: boolean | Tbl_dosenCountOutputTypeCountStruktur_posisiArgs
+  jadwal?: boolean | Tbl_dosenCountOutputTypeCountJadwalArgs
   kerja_sama?: boolean | Tbl_dosenCountOutputTypeCountKerja_samaArgs
 }
 
@@ -1536,6 +1701,13 @@ export type Tbl_dosenCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type Tbl_dosenCountOutputTypeCountStruktur_posisiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.tbl_struktur_posisiWhereInput
+}
+
+/**
+ * Tbl_dosenCountOutputType without action
+ */
+export type Tbl_dosenCountOutputTypeCountJadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.tbl_jadwalWhereInput
 }
 
 /**
@@ -1570,6 +1742,7 @@ export type tbl_dosenSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   created_at?: boolean
   updated_at?: boolean
   struktur_posisi?: boolean | Prisma.tbl_dosen$struktur_posisiArgs<ExtArgs>
+  jadwal?: boolean | Prisma.tbl_dosen$jadwalArgs<ExtArgs>
   created_by?: boolean | Prisma.tbl_dosen$created_byArgs<ExtArgs>
   updated_by?: boolean | Prisma.tbl_dosen$updated_byArgs<ExtArgs>
   kerja_sama?: boolean | Prisma.tbl_dosen$kerja_samaArgs<ExtArgs>
@@ -1658,6 +1831,7 @@ export type tbl_dosenSelectScalar = {
 export type tbl_dosenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_dosen" | "slug" | "nama" | "nidn" | "jabatan_struktural" | "jabatan_fungsional" | "pendidikan_s1_bidang" | "pendidikan_s1_kampus" | "pendidikan_s2_bidang" | "pendidikan_s2_kampus" | "pendidikan_s3_bidang" | "pendidikan_s3_kampus" | "bidang_keahlian" | "mata_kuliah" | "email" | "foto" | "sinta" | "google_scholar" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_dosen"]>
 export type tbl_dosenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   struktur_posisi?: boolean | Prisma.tbl_dosen$struktur_posisiArgs<ExtArgs>
+  jadwal?: boolean | Prisma.tbl_dosen$jadwalArgs<ExtArgs>
   created_by?: boolean | Prisma.tbl_dosen$created_byArgs<ExtArgs>
   updated_by?: boolean | Prisma.tbl_dosen$updated_byArgs<ExtArgs>
   kerja_sama?: boolean | Prisma.tbl_dosen$kerja_samaArgs<ExtArgs>
@@ -1676,6 +1850,7 @@ export type $tbl_dosenPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "tbl_dosen"
   objects: {
     struktur_posisi: Prisma.$tbl_struktur_posisiPayload<ExtArgs>[]
+    jadwal: Prisma.$tbl_jadwalPayload<ExtArgs>[]
     created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
     updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
     kerja_sama: Prisma.$tbl_kerja_samaPayload<ExtArgs>[]
@@ -2098,6 +2273,7 @@ readonly fields: tbl_dosenFieldRefs;
 export interface Prisma__tbl_dosenClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   struktur_posisi<T extends Prisma.tbl_dosen$struktur_posisiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dosen$struktur_posisiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_struktur_posisiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jadwal<T extends Prisma.tbl_dosen$jadwalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dosen$jadwalArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_jadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   created_by<T extends Prisma.tbl_dosen$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dosen$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   updated_by<T extends Prisma.tbl_dosen$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dosen$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   kerja_sama<T extends Prisma.tbl_dosen$kerja_samaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_dosen$kerja_samaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$tbl_kerja_samaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2574,6 +2750,30 @@ export type tbl_dosen$struktur_posisiArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.Tbl_struktur_posisiScalarFieldEnum | Prisma.Tbl_struktur_posisiScalarFieldEnum[]
+}
+
+/**
+ * tbl_dosen.jadwal
+ */
+export type tbl_dosen$jadwalArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_jadwal
+   */
+  select?: Prisma.tbl_jadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_jadwal
+   */
+  omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  where?: Prisma.tbl_jadwalWhereInput
+  orderBy?: Prisma.tbl_jadwalOrderByWithRelationInput | Prisma.tbl_jadwalOrderByWithRelationInput[]
+  cursor?: Prisma.tbl_jadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Tbl_jadwalScalarFieldEnum | Prisma.Tbl_jadwalScalarFieldEnum[]
 }
 
 /**

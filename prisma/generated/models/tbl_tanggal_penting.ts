@@ -28,14 +28,18 @@ export type AggregateTbl_tanggal_penting = {
 
 export type Tbl_tanggal_pentingAvgAggregateOutputType = {
   id_tanggal: number | null
+  periode_id: number | null
 }
 
 export type Tbl_tanggal_pentingSumAggregateOutputType = {
   id_tanggal: bigint | null
+  periode_id: bigint | null
 }
 
 export type Tbl_tanggal_pentingMinAggregateOutputType = {
   id_tanggal: bigint | null
+  periode_id: bigint | null
+  kategori: $Enums.KategoriTanggalPenting | null
   mulai: Date | null
   selesai: Date | null
   keterangan: string | null
@@ -43,6 +47,8 @@ export type Tbl_tanggal_pentingMinAggregateOutputType = {
 
 export type Tbl_tanggal_pentingMaxAggregateOutputType = {
   id_tanggal: bigint | null
+  periode_id: bigint | null
+  kategori: $Enums.KategoriTanggalPenting | null
   mulai: Date | null
   selesai: Date | null
   keterangan: string | null
@@ -50,6 +56,8 @@ export type Tbl_tanggal_pentingMaxAggregateOutputType = {
 
 export type Tbl_tanggal_pentingCountAggregateOutputType = {
   id_tanggal: number
+  periode_id: number
+  kategori: number
   mulai: number
   selesai: number
   keterangan: number
@@ -59,14 +67,18 @@ export type Tbl_tanggal_pentingCountAggregateOutputType = {
 
 export type Tbl_tanggal_pentingAvgAggregateInputType = {
   id_tanggal?: true
+  periode_id?: true
 }
 
 export type Tbl_tanggal_pentingSumAggregateInputType = {
   id_tanggal?: true
+  periode_id?: true
 }
 
 export type Tbl_tanggal_pentingMinAggregateInputType = {
   id_tanggal?: true
+  periode_id?: true
+  kategori?: true
   mulai?: true
   selesai?: true
   keterangan?: true
@@ -74,6 +86,8 @@ export type Tbl_tanggal_pentingMinAggregateInputType = {
 
 export type Tbl_tanggal_pentingMaxAggregateInputType = {
   id_tanggal?: true
+  periode_id?: true
+  kategori?: true
   mulai?: true
   selesai?: true
   keterangan?: true
@@ -81,6 +95,8 @@ export type Tbl_tanggal_pentingMaxAggregateInputType = {
 
 export type Tbl_tanggal_pentingCountAggregateInputType = {
   id_tanggal?: true
+  periode_id?: true
+  kategori?: true
   mulai?: true
   selesai?: true
   keterangan?: true
@@ -175,6 +191,8 @@ export type tbl_tanggal_pentingGroupByArgs<ExtArgs extends runtime.Types.Extensi
 
 export type Tbl_tanggal_pentingGroupByOutputType = {
   id_tanggal: bigint
+  periode_id: bigint
+  kategori: $Enums.KategoriTanggalPenting
   mulai: Date
   selesai: Date | null
   keterangan: string
@@ -205,16 +223,22 @@ export type tbl_tanggal_pentingWhereInput = {
   OR?: Prisma.tbl_tanggal_pentingWhereInput[]
   NOT?: Prisma.tbl_tanggal_pentingWhereInput | Prisma.tbl_tanggal_pentingWhereInput[]
   id_tanggal?: Prisma.BigIntFilter<"tbl_tanggal_penting"> | bigint | number
+  periode_id?: Prisma.BigIntFilter<"tbl_tanggal_penting"> | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFilter<"tbl_tanggal_penting"> | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFilter<"tbl_tanggal_penting"> | Date | string
   selesai?: Prisma.DateTimeNullableFilter<"tbl_tanggal_penting"> | Date | string | null
   keterangan?: Prisma.StringFilter<"tbl_tanggal_penting"> | string
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput>
 }
 
 export type tbl_tanggal_pentingOrderByWithRelationInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  kategori?: Prisma.SortOrder
   mulai?: Prisma.SortOrder
   selesai?: Prisma.SortOrderInput | Prisma.SortOrder
   keterangan?: Prisma.SortOrder
+  periode?: Prisma.tbl_periode_akademikOrderByWithRelationInput
 }
 
 export type tbl_tanggal_pentingWhereUniqueInput = Prisma.AtLeast<{
@@ -222,13 +246,18 @@ export type tbl_tanggal_pentingWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.tbl_tanggal_pentingWhereInput | Prisma.tbl_tanggal_pentingWhereInput[]
   OR?: Prisma.tbl_tanggal_pentingWhereInput[]
   NOT?: Prisma.tbl_tanggal_pentingWhereInput | Prisma.tbl_tanggal_pentingWhereInput[]
+  periode_id?: Prisma.BigIntFilter<"tbl_tanggal_penting"> | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFilter<"tbl_tanggal_penting"> | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFilter<"tbl_tanggal_penting"> | Date | string
   selesai?: Prisma.DateTimeNullableFilter<"tbl_tanggal_penting"> | Date | string | null
   keterangan?: Prisma.StringFilter<"tbl_tanggal_penting"> | string
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput>
 }, "id_tanggal">
 
 export type tbl_tanggal_pentingOrderByWithAggregationInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  kategori?: Prisma.SortOrder
   mulai?: Prisma.SortOrder
   selesai?: Prisma.SortOrderInput | Prisma.SortOrder
   keterangan?: Prisma.SortOrder
@@ -244,6 +273,8 @@ export type tbl_tanggal_pentingScalarWhereWithAggregatesInput = {
   OR?: Prisma.tbl_tanggal_pentingScalarWhereWithAggregatesInput[]
   NOT?: Prisma.tbl_tanggal_pentingScalarWhereWithAggregatesInput | Prisma.tbl_tanggal_pentingScalarWhereWithAggregatesInput[]
   id_tanggal?: Prisma.BigIntWithAggregatesFilter<"tbl_tanggal_penting"> | bigint | number
+  periode_id?: Prisma.BigIntWithAggregatesFilter<"tbl_tanggal_penting"> | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingWithAggregatesFilter<"tbl_tanggal_penting"> | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeWithAggregatesFilter<"tbl_tanggal_penting"> | Date | string
   selesai?: Prisma.DateTimeNullableWithAggregatesFilter<"tbl_tanggal_penting"> | Date | string | null
   keterangan?: Prisma.StringWithAggregatesFilter<"tbl_tanggal_penting"> | string
@@ -251,13 +282,17 @@ export type tbl_tanggal_pentingScalarWhereWithAggregatesInput = {
 
 export type tbl_tanggal_pentingCreateInput = {
   id_tanggal?: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
   mulai: Date | string
   selesai?: Date | string | null
   keterangan: string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutTanggal_pentingInput
 }
 
 export type tbl_tanggal_pentingUncheckedCreateInput = {
   id_tanggal?: bigint | number
+  periode_id: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
   mulai: Date | string
   selesai?: Date | string | null
   keterangan: string
@@ -265,13 +300,17 @@ export type tbl_tanggal_pentingUncheckedCreateInput = {
 
 export type tbl_tanggal_pentingUpdateInput = {
   id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutTanggal_pentingNestedInput
 }
 
 export type tbl_tanggal_pentingUncheckedUpdateInput = {
   id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
@@ -279,6 +318,8 @@ export type tbl_tanggal_pentingUncheckedUpdateInput = {
 
 export type tbl_tanggal_pentingCreateManyInput = {
   id_tanggal?: bigint | number
+  periode_id: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
   mulai: Date | string
   selesai?: Date | string | null
   keterangan: string
@@ -286,6 +327,7 @@ export type tbl_tanggal_pentingCreateManyInput = {
 
 export type tbl_tanggal_pentingUpdateManyMutationInput = {
   id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
@@ -293,13 +335,27 @@ export type tbl_tanggal_pentingUpdateManyMutationInput = {
 
 export type tbl_tanggal_pentingUncheckedUpdateManyInput = {
   id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
   mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   keterangan?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+export type Tbl_tanggal_pentingListRelationFilter = {
+  every?: Prisma.tbl_tanggal_pentingWhereInput
+  some?: Prisma.tbl_tanggal_pentingWhereInput
+  none?: Prisma.tbl_tanggal_pentingWhereInput
+}
+
+export type tbl_tanggal_pentingOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type tbl_tanggal_pentingCountOrderByAggregateInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  kategori?: Prisma.SortOrder
   mulai?: Prisma.SortOrder
   selesai?: Prisma.SortOrder
   keterangan?: Prisma.SortOrder
@@ -307,10 +363,13 @@ export type tbl_tanggal_pentingCountOrderByAggregateInput = {
 
 export type tbl_tanggal_pentingAvgOrderByAggregateInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
 }
 
 export type tbl_tanggal_pentingMaxOrderByAggregateInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  kategori?: Prisma.SortOrder
   mulai?: Prisma.SortOrder
   selesai?: Prisma.SortOrder
   keterangan?: Prisma.SortOrder
@@ -318,6 +377,8 @@ export type tbl_tanggal_pentingMaxOrderByAggregateInput = {
 
 export type tbl_tanggal_pentingMinOrderByAggregateInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  kategori?: Prisma.SortOrder
   mulai?: Prisma.SortOrder
   selesai?: Prisma.SortOrder
   keterangan?: Prisma.SortOrder
@@ -325,45 +386,202 @@ export type tbl_tanggal_pentingMinOrderByAggregateInput = {
 
 export type tbl_tanggal_pentingSumOrderByAggregateInput = {
   id_tanggal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+}
+
+export type tbl_tanggal_pentingCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput[] | Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput | Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_tanggal_pentingCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+}
+
+export type tbl_tanggal_pentingUncheckedCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput[] | Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput | Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_tanggal_pentingCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+}
+
+export type tbl_tanggal_pentingUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput[] | Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput | Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_tanggal_pentingUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_tanggal_pentingCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  delete?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  connect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  update?: Prisma.tbl_tanggal_pentingUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_tanggal_pentingUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_tanggal_pentingScalarWhereInput | Prisma.tbl_tanggal_pentingScalarWhereInput[]
+}
+
+export type tbl_tanggal_pentingUncheckedUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput[] | Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput | Prisma.tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_tanggal_pentingUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_tanggal_pentingCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  disconnect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  delete?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  connect?: Prisma.tbl_tanggal_pentingWhereUniqueInput | Prisma.tbl_tanggal_pentingWhereUniqueInput[]
+  update?: Prisma.tbl_tanggal_pentingUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_tanggal_pentingUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_tanggal_pentingUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_tanggal_pentingScalarWhereInput | Prisma.tbl_tanggal_pentingScalarWhereInput[]
+}
+
+export type EnumKategoriTanggalPentingFieldUpdateOperationsInput = {
+  set?: $Enums.KategoriTanggalPenting
+}
+
+export type tbl_tanggal_pentingCreateWithoutPeriodeInput = {
+  id_tanggal?: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
+  mulai: Date | string
+  selesai?: Date | string | null
+  keterangan: string
+}
+
+export type tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput = {
+  id_tanggal?: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
+  mulai: Date | string
+  selesai?: Date | string | null
+  keterangan: string
+}
+
+export type tbl_tanggal_pentingCreateOrConnectWithoutPeriodeInput = {
+  where: Prisma.tbl_tanggal_pentingWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_tanggal_pentingCreateManyPeriodeInputEnvelope = {
+  data: Prisma.tbl_tanggal_pentingCreateManyPeriodeInput | Prisma.tbl_tanggal_pentingCreateManyPeriodeInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_tanggal_pentingUpsertWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_tanggal_pentingWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_tanggal_pentingUpdateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedUpdateWithoutPeriodeInput>
+  create: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_tanggal_pentingUpdateWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_tanggal_pentingWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_tanggal_pentingUpdateWithoutPeriodeInput, Prisma.tbl_tanggal_pentingUncheckedUpdateWithoutPeriodeInput>
+}
+
+export type tbl_tanggal_pentingUpdateManyWithWhereWithoutPeriodeInput = {
+  where: Prisma.tbl_tanggal_pentingScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_tanggal_pentingUpdateManyMutationInput, Prisma.tbl_tanggal_pentingUncheckedUpdateManyWithoutPeriodeInput>
+}
+
+export type tbl_tanggal_pentingScalarWhereInput = {
+  AND?: Prisma.tbl_tanggal_pentingScalarWhereInput | Prisma.tbl_tanggal_pentingScalarWhereInput[]
+  OR?: Prisma.tbl_tanggal_pentingScalarWhereInput[]
+  NOT?: Prisma.tbl_tanggal_pentingScalarWhereInput | Prisma.tbl_tanggal_pentingScalarWhereInput[]
+  id_tanggal?: Prisma.BigIntFilter<"tbl_tanggal_penting"> | bigint | number
+  periode_id?: Prisma.BigIntFilter<"tbl_tanggal_penting"> | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFilter<"tbl_tanggal_penting"> | $Enums.KategoriTanggalPenting
+  mulai?: Prisma.DateTimeFilter<"tbl_tanggal_penting"> | Date | string
+  selesai?: Prisma.DateTimeNullableFilter<"tbl_tanggal_penting"> | Date | string | null
+  keterangan?: Prisma.StringFilter<"tbl_tanggal_penting"> | string
+}
+
+export type tbl_tanggal_pentingCreateManyPeriodeInput = {
+  id_tanggal?: bigint | number
+  kategori: $Enums.KategoriTanggalPenting
+  mulai: Date | string
+  selesai?: Date | string | null
+  keterangan: string
+}
+
+export type tbl_tanggal_pentingUpdateWithoutPeriodeInput = {
+  id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
+  mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type tbl_tanggal_pentingUncheckedUpdateWithoutPeriodeInput = {
+  id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
+  mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  keterangan?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type tbl_tanggal_pentingUncheckedUpdateManyWithoutPeriodeInput = {
+  id_tanggal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  kategori?: Prisma.EnumKategoriTanggalPentingFieldUpdateOperationsInput | $Enums.KategoriTanggalPenting
+  mulai?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  selesai?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  keterangan?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
 
 export type tbl_tanggal_pentingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_tanggal?: boolean
+  periode_id?: boolean
+  kategori?: boolean
   mulai?: boolean
   selesai?: boolean
   keterangan?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tanggal_penting"]>
 
 export type tbl_tanggal_pentingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_tanggal?: boolean
+  periode_id?: boolean
+  kategori?: boolean
   mulai?: boolean
   selesai?: boolean
   keterangan?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tanggal_penting"]>
 
 export type tbl_tanggal_pentingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_tanggal?: boolean
+  periode_id?: boolean
+  kategori?: boolean
   mulai?: boolean
   selesai?: boolean
   keterangan?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_tanggal_penting"]>
 
 export type tbl_tanggal_pentingSelectScalar = {
   id_tanggal?: boolean
+  periode_id?: boolean
+  kategori?: boolean
   mulai?: boolean
   selesai?: boolean
   keterangan?: boolean
 }
 
-export type tbl_tanggal_pentingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_tanggal" | "mulai" | "selesai" | "keterangan", ExtArgs["result"]["tbl_tanggal_penting"]>
+export type tbl_tanggal_pentingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_tanggal" | "periode_id" | "kategori" | "mulai" | "selesai" | "keterangan", ExtArgs["result"]["tbl_tanggal_penting"]>
+export type tbl_tanggal_pentingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+}
+export type tbl_tanggal_pentingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+}
+export type tbl_tanggal_pentingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+}
 
 export type $tbl_tanggal_pentingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_tanggal_penting"
-  objects: {}
+  objects: {
+    periode: Prisma.$tbl_periode_akademikPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_tanggal: bigint
+    periode_id: bigint
+    kategori: $Enums.KategoriTanggalPenting
     mulai: Date
     selesai: Date | null
     keterangan: string
@@ -761,6 +979,7 @@ readonly fields: tbl_tanggal_pentingFieldRefs;
  */
 export interface Prisma__tbl_tanggal_pentingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  periode<T extends Prisma.tbl_periode_akademikDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>>): Prisma.Prisma__tbl_periode_akademikClient<runtime.Types.Result.GetResult<Prisma.$tbl_periode_akademikPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -791,6 +1010,8 @@ export interface Prisma__tbl_tanggal_pentingClient<T, Null = never, ExtArgs exte
  */
 export interface tbl_tanggal_pentingFieldRefs {
   readonly id_tanggal: Prisma.FieldRef<"tbl_tanggal_penting", 'BigInt'>
+  readonly periode_id: Prisma.FieldRef<"tbl_tanggal_penting", 'BigInt'>
+  readonly kategori: Prisma.FieldRef<"tbl_tanggal_penting", 'KategoriTanggalPenting'>
   readonly mulai: Prisma.FieldRef<"tbl_tanggal_penting", 'DateTime'>
   readonly selesai: Prisma.FieldRef<"tbl_tanggal_penting", 'DateTime'>
   readonly keterangan: Prisma.FieldRef<"tbl_tanggal_penting", 'String'>
@@ -811,6 +1032,10 @@ export type tbl_tanggal_pentingFindUniqueArgs<ExtArgs extends runtime.Types.Exte
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tanggal_penting to fetch.
    */
   where: Prisma.tbl_tanggal_pentingWhereUniqueInput
@@ -829,6 +1054,10 @@ export type tbl_tanggal_pentingFindUniqueOrThrowArgs<ExtArgs extends runtime.Typ
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tanggal_penting to fetch.
    */
   where: Prisma.tbl_tanggal_pentingWhereUniqueInput
@@ -846,6 +1075,10 @@ export type tbl_tanggal_pentingFindFirstArgs<ExtArgs extends runtime.Types.Exten
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
   /**
    * Filter, which tbl_tanggal_penting to fetch.
    */
@@ -895,6 +1128,10 @@ export type tbl_tanggal_pentingFindFirstOrThrowArgs<ExtArgs extends runtime.Type
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_tanggal_penting to fetch.
    */
   where?: Prisma.tbl_tanggal_pentingWhereInput
@@ -942,6 +1179,10 @@ export type tbl_tanggal_pentingFindManyArgs<ExtArgs extends runtime.Types.Extens
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
   /**
    * Filter, which tbl_tanggal_pentings to fetch.
    */
@@ -991,6 +1232,10 @@ export type tbl_tanggal_pentingCreateArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_tanggal_penting.
    */
   data: Prisma.XOR<Prisma.tbl_tanggal_pentingCreateInput, Prisma.tbl_tanggal_pentingUncheckedCreateInput>
@@ -1024,6 +1269,10 @@ export type tbl_tanggal_pentingCreateManyAndReturnArgs<ExtArgs extends runtime.T
    */
   data: Prisma.tbl_tanggal_pentingCreateManyInput | Prisma.tbl_tanggal_pentingCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1038,6 +1287,10 @@ export type tbl_tanggal_pentingUpdateArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_tanggal_penting.
    */
@@ -1090,6 +1343,10 @@ export type tbl_tanggal_pentingUpdateManyAndReturnArgs<ExtArgs extends runtime.T
    * Limit how many tbl_tanggal_pentings to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1104,6 +1361,10 @@ export type tbl_tanggal_pentingUpsertArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_tanggal_penting to update in case it exists.
    */
@@ -1130,6 +1391,10 @@ export type tbl_tanggal_pentingDeleteArgs<ExtArgs extends runtime.Types.Extensio
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
   /**
    * Filter which tbl_tanggal_penting to delete.
    */
@@ -1162,4 +1427,8 @@ export type tbl_tanggal_pentingDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Omit specific fields from the tbl_tanggal_penting
    */
   omit?: Prisma.tbl_tanggal_pentingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_tanggal_pentingInclude<ExtArgs> | null
 }

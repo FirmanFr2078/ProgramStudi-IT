@@ -102,7 +102,7 @@ export type TendikInput = z.infer<typeof tendikInputSchema>
 // VIEW ADMIN
 // ============================================================
 
-export type TendikAttribution = { id: string; nama: string } | null
+export type TendikAttribution = { id: string; nama: string; foto: string | null } | null
 
 export type TendikAdmin = {
   id: string

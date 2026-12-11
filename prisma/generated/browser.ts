@@ -113,6 +113,16 @@ export type tbl_riset = Prisma.tbl_risetModel
  */
 export type tbl_hki = Prisma.tbl_hkiModel
 /**
+ * Model tbl_periode_akademik
+ * 
+ */
+export type tbl_periode_akademik = Prisma.tbl_periode_akademikModel
+/**
+ * Model tbl_kurikulum
+ * 
+ */
+export type tbl_kurikulum = Prisma.tbl_kurikulumModel
+/**
  * Model tbl_jadwal
  * 
  */

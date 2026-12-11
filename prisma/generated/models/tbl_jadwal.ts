@@ -28,96 +28,150 @@ export type AggregateTbl_jadwal = {
 
 export type Tbl_jadwalAvgAggregateOutputType = {
   id_jadwal: number | null
+  periode_id: number | null
+  mata_kuliah_id: number | null
   sks: number | null
+  dosen_id: number | null
 }
 
 export type Tbl_jadwalSumAggregateOutputType = {
   id_jadwal: bigint | null
+  periode_id: bigint | null
+  mata_kuliah_id: bigint | null
   sks: number | null
+  dosen_id: bigint | null
 }
 
 export type Tbl_jadwalMinAggregateOutputType = {
   id_jadwal: bigint | null
+  periode_id: bigint | null
   hari: $Enums.Hari | null
   jam_mulai: string | null
   jam_selesai: string | null
-  mata_kuliah: string | null
+  mata_kuliah_id: bigint | null
+  mata_kuliah_nama: string | null
   sks: number | null
   kelas: string | null
-  dosen: string | null
+  dosen_id: bigint | null
+  dosen_nama: string | null
   ruang: string | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_jadwalMaxAggregateOutputType = {
   id_jadwal: bigint | null
+  periode_id: bigint | null
   hari: $Enums.Hari | null
   jam_mulai: string | null
   jam_selesai: string | null
-  mata_kuliah: string | null
+  mata_kuliah_id: bigint | null
+  mata_kuliah_nama: string | null
   sks: number | null
   kelas: string | null
-  dosen: string | null
+  dosen_id: bigint | null
+  dosen_nama: string | null
   ruang: string | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_jadwalCountAggregateOutputType = {
   id_jadwal: number
+  periode_id: number
   hari: number
   jam_mulai: number
   jam_selesai: number
-  mata_kuliah: number
+  mata_kuliah_id: number
+  mata_kuliah_nama: number
   sks: number
   kelas: number
-  dosen: number
+  dosen_id: number
+  dosen_nama: number
   ruang: number
+  created_by_id: number
+  updated_by_id: number
+  created_at: number
+  updated_at: number
   _all: number
 }
 
 
 export type Tbl_jadwalAvgAggregateInputType = {
   id_jadwal?: true
+  periode_id?: true
+  mata_kuliah_id?: true
   sks?: true
+  dosen_id?: true
 }
 
 export type Tbl_jadwalSumAggregateInputType = {
   id_jadwal?: true
+  periode_id?: true
+  mata_kuliah_id?: true
   sks?: true
+  dosen_id?: true
 }
 
 export type Tbl_jadwalMinAggregateInputType = {
   id_jadwal?: true
+  periode_id?: true
   hari?: true
   jam_mulai?: true
   jam_selesai?: true
-  mata_kuliah?: true
+  mata_kuliah_id?: true
+  mata_kuliah_nama?: true
   sks?: true
   kelas?: true
-  dosen?: true
+  dosen_id?: true
+  dosen_nama?: true
   ruang?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_jadwalMaxAggregateInputType = {
   id_jadwal?: true
+  periode_id?: true
   hari?: true
   jam_mulai?: true
   jam_selesai?: true
-  mata_kuliah?: true
+  mata_kuliah_id?: true
+  mata_kuliah_nama?: true
   sks?: true
   kelas?: true
-  dosen?: true
+  dosen_id?: true
+  dosen_nama?: true
   ruang?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_jadwalCountAggregateInputType = {
   id_jadwal?: true
+  periode_id?: true
   hari?: true
   jam_mulai?: true
   jam_selesai?: true
-  mata_kuliah?: true
+  mata_kuliah_id?: true
+  mata_kuliah_nama?: true
   sks?: true
   kelas?: true
-  dosen?: true
+  dosen_id?: true
+  dosen_nama?: true
   ruang?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
   _all?: true
 }
 
@@ -209,14 +263,21 @@ export type tbl_jadwalGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type Tbl_jadwalGroupByOutputType = {
   id_jadwal: bigint
+  periode_id: bigint
   hari: $Enums.Hari
   jam_mulai: string
   jam_selesai: string
-  mata_kuliah: string
+  mata_kuliah_id: bigint | null
+  mata_kuliah_nama: string
   sks: number
   kelas: string
-  dosen: string
+  dosen_id: bigint | null
+  dosen_nama: string | null
   ruang: string
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date
+  updated_at: Date
   _count: Tbl_jadwalCountAggregateOutputType | null
   _avg: Tbl_jadwalAvgAggregateOutputType | null
   _sum: Tbl_jadwalSumAggregateOutputType | null
@@ -244,26 +305,50 @@ export type tbl_jadwalWhereInput = {
   OR?: Prisma.tbl_jadwalWhereInput[]
   NOT?: Prisma.tbl_jadwalWhereInput | Prisma.tbl_jadwalWhereInput[]
   id_jadwal?: Prisma.BigIntFilter<"tbl_jadwal"> | bigint | number
+  periode_id?: Prisma.BigIntFilter<"tbl_jadwal"> | bigint | number
   hari?: Prisma.EnumHariFilter<"tbl_jadwal"> | $Enums.Hari
   jam_mulai?: Prisma.StringFilter<"tbl_jadwal"> | string
   jam_selesai?: Prisma.StringFilter<"tbl_jadwal"> | string
-  mata_kuliah?: Prisma.StringFilter<"tbl_jadwal"> | string
+  mata_kuliah_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFilter<"tbl_jadwal"> | string
   sks?: Prisma.IntFilter<"tbl_jadwal"> | number
   kelas?: Prisma.StringFilter<"tbl_jadwal"> | string
-  dosen?: Prisma.StringFilter<"tbl_jadwal"> | string
+  dosen_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  dosen_nama?: Prisma.StringNullableFilter<"tbl_jadwal"> | string | null
   ruang?: Prisma.StringFilter<"tbl_jadwal"> | string
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput>
+  mata_kuliah?: Prisma.XOR<Prisma.Tbl_mata_kuliahNullableScalarRelationFilter, Prisma.tbl_mata_kuliahWhereInput> | null
+  dosen?: Prisma.XOR<Prisma.Tbl_dosenNullableScalarRelationFilter, Prisma.tbl_dosenWhereInput> | null
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_jadwalOrderByWithRelationInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
   hari?: Prisma.SortOrder
   jam_mulai?: Prisma.SortOrder
   jam_selesai?: Prisma.SortOrder
-  mata_kuliah?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  mata_kuliah_nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   kelas?: Prisma.SortOrder
-  dosen?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  dosen_nama?: Prisma.SortOrderInput | Prisma.SortOrder
   ruang?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
+  periode?: Prisma.tbl_periode_akademikOrderByWithRelationInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahOrderByWithRelationInput
+  dosen?: Prisma.tbl_dosenOrderByWithRelationInput
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_jadwalWhereUniqueInput = Prisma.AtLeast<{
@@ -271,26 +356,45 @@ export type tbl_jadwalWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.tbl_jadwalWhereInput | Prisma.tbl_jadwalWhereInput[]
   OR?: Prisma.tbl_jadwalWhereInput[]
   NOT?: Prisma.tbl_jadwalWhereInput | Prisma.tbl_jadwalWhereInput[]
+  periode_id?: Prisma.BigIntFilter<"tbl_jadwal"> | bigint | number
   hari?: Prisma.EnumHariFilter<"tbl_jadwal"> | $Enums.Hari
   jam_mulai?: Prisma.StringFilter<"tbl_jadwal"> | string
   jam_selesai?: Prisma.StringFilter<"tbl_jadwal"> | string
-  mata_kuliah?: Prisma.StringFilter<"tbl_jadwal"> | string
+  mata_kuliah_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFilter<"tbl_jadwal"> | string
   sks?: Prisma.IntFilter<"tbl_jadwal"> | number
   kelas?: Prisma.StringFilter<"tbl_jadwal"> | string
-  dosen?: Prisma.StringFilter<"tbl_jadwal"> | string
+  dosen_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  dosen_nama?: Prisma.StringNullableFilter<"tbl_jadwal"> | string | null
   ruang?: Prisma.StringFilter<"tbl_jadwal"> | string
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+  periode?: Prisma.XOR<Prisma.Tbl_periode_akademikScalarRelationFilter, Prisma.tbl_periode_akademikWhereInput>
+  mata_kuliah?: Prisma.XOR<Prisma.Tbl_mata_kuliahNullableScalarRelationFilter, Prisma.tbl_mata_kuliahWhereInput> | null
+  dosen?: Prisma.XOR<Prisma.Tbl_dosenNullableScalarRelationFilter, Prisma.tbl_dosenWhereInput> | null
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_jadwal">
 
 export type tbl_jadwalOrderByWithAggregationInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
   hari?: Prisma.SortOrder
   jam_mulai?: Prisma.SortOrder
   jam_selesai?: Prisma.SortOrder
-  mata_kuliah?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  mata_kuliah_nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   kelas?: Prisma.SortOrder
-  dosen?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  dosen_nama?: Prisma.SortOrderInput | Prisma.SortOrder
   ruang?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_jadwalCountOrderByAggregateInput
   _avg?: Prisma.tbl_jadwalAvgOrderByAggregateInput
   _max?: Prisma.tbl_jadwalMaxOrderByAggregateInput
@@ -303,14 +407,21 @@ export type tbl_jadwalScalarWhereWithAggregatesInput = {
   OR?: Prisma.tbl_jadwalScalarWhereWithAggregatesInput[]
   NOT?: Prisma.tbl_jadwalScalarWhereWithAggregatesInput | Prisma.tbl_jadwalScalarWhereWithAggregatesInput[]
   id_jadwal?: Prisma.BigIntWithAggregatesFilter<"tbl_jadwal"> | bigint | number
+  periode_id?: Prisma.BigIntWithAggregatesFilter<"tbl_jadwal"> | bigint | number
   hari?: Prisma.EnumHariWithAggregatesFilter<"tbl_jadwal"> | $Enums.Hari
   jam_mulai?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
   jam_selesai?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
-  mata_kuliah?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
+  mata_kuliah_id?: Prisma.BigIntNullableWithAggregatesFilter<"tbl_jadwal"> | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
   sks?: Prisma.IntWithAggregatesFilter<"tbl_jadwal"> | number
   kelas?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
-  dosen?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
+  dosen_id?: Prisma.BigIntNullableWithAggregatesFilter<"tbl_jadwal"> | bigint | number | null
+  dosen_nama?: Prisma.StringNullableWithAggregatesFilter<"tbl_jadwal"> | string | null
   ruang?: Prisma.StringWithAggregatesFilter<"tbl_jadwal"> | string
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_jadwal"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_jadwal"> | string | null
+  created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_jadwal"> | Date | string
+  updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_jadwal"> | Date | string
 }
 
 export type tbl_jadwalCreateInput = {
@@ -318,23 +429,37 @@ export type tbl_jadwalCreateInput = {
   hari: $Enums.Hari
   jam_mulai: string
   jam_selesai: string
-  mata_kuliah: string
+  mata_kuliah_nama: string
   sks: number
   kelas: string
-  dosen: string
+  dosen_nama?: string | null
   ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutJadwalInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahCreateNestedOneWithoutJadwalInput
+  dosen?: Prisma.tbl_dosenCreateNestedOneWithoutJadwalInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_updatedInput
 }
 
 export type tbl_jadwalUncheckedCreateInput = {
   id_jadwal?: bigint | number
+  periode_id: bigint | number
   hari: $Enums.Hari
   jam_mulai: string
   jam_selesai: string
-  mata_kuliah: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
   sks: number
   kelas: string
-  dosen: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
   ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_jadwalUpdateInput = {
@@ -342,35 +467,56 @@ export type tbl_jadwalUpdateInput = {
   hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
   jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
   jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
-  mata_kuliah?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   kelas?: Prisma.StringFieldUpdateOperationsInput | string
-  dosen?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutJadwalNestedInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput
+  dosen?: Prisma.tbl_dosenUpdateOneWithoutJadwalNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_updatedNestedInput
 }
 
 export type tbl_jadwalUncheckedUpdateInput = {
   id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
   jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
   jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
-  mata_kuliah?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   kelas?: Prisma.StringFieldUpdateOperationsInput | string
-  dosen?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_jadwalCreateManyInput = {
   id_jadwal?: bigint | number
+  periode_id: bigint | number
   hari: $Enums.Hari
   jam_mulai: string
   jam_selesai: string
-  mata_kuliah: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
   sks: number
   kelas: string
-  dosen: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
   ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_jadwalUpdateManyMutationInput = {
@@ -378,140 +524,1165 @@ export type tbl_jadwalUpdateManyMutationInput = {
   hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
   jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
   jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
-  mata_kuliah?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   kelas?: Prisma.StringFieldUpdateOperationsInput | string
-  dosen?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_jadwalUncheckedUpdateManyInput = {
   id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
   jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
   jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
-  mata_kuliah?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
   sks?: Prisma.IntFieldUpdateOperationsInput | number
   kelas?: Prisma.StringFieldUpdateOperationsInput | string
-  dosen?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_jadwalListRelationFilter = {
+  every?: Prisma.tbl_jadwalWhereInput
+  some?: Prisma.tbl_jadwalWhereInput
+  none?: Prisma.tbl_jadwalWhereInput
+}
+
+export type tbl_jadwalOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_jadwalCountOrderByAggregateInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
   hari?: Prisma.SortOrder
   jam_mulai?: Prisma.SortOrder
   jam_selesai?: Prisma.SortOrder
-  mata_kuliah?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrder
+  mata_kuliah_nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   kelas?: Prisma.SortOrder
-  dosen?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrder
+  dosen_nama?: Prisma.SortOrder
   ruang?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jadwalAvgOrderByAggregateInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrder
   sks?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrder
 }
 
 export type tbl_jadwalMaxOrderByAggregateInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
   hari?: Prisma.SortOrder
   jam_mulai?: Prisma.SortOrder
   jam_selesai?: Prisma.SortOrder
-  mata_kuliah?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrder
+  mata_kuliah_nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   kelas?: Prisma.SortOrder
-  dosen?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrder
+  dosen_nama?: Prisma.SortOrder
   ruang?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jadwalMinOrderByAggregateInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
   hari?: Prisma.SortOrder
   jam_mulai?: Prisma.SortOrder
   jam_selesai?: Prisma.SortOrder
-  mata_kuliah?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrder
+  mata_kuliah_nama?: Prisma.SortOrder
   sks?: Prisma.SortOrder
   kelas?: Prisma.SortOrder
-  dosen?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrder
+  dosen_nama?: Prisma.SortOrder
   ruang?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_jadwalSumOrderByAggregateInput = {
   id_jadwal?: Prisma.SortOrder
+  periode_id?: Prisma.SortOrder
+  mata_kuliah_id?: Prisma.SortOrder
   sks?: Prisma.SortOrder
+  dosen_id?: Prisma.SortOrder
+}
+
+export type tbl_jadwalCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jadwalCreateWithoutCreated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jadwalCreateWithoutUpdated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jadwalCreateWithoutCreated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jadwalCreateWithoutUpdated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jadwalCreateWithoutCreated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jadwalCreateWithoutUpdated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_jadwalCreateWithoutCreated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_jadwalCreateWithoutUpdated_byInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_jadwalCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalCreateNestedManyWithoutDosenInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput> | Prisma.tbl_jadwalCreateWithoutDosenInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput | Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyDosenInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUncheckedCreateNestedManyWithoutDosenInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput> | Prisma.tbl_jadwalCreateWithoutDosenInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput | Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyDosenInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUpdateManyWithoutDosenNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput> | Prisma.tbl_jadwalCreateWithoutDosenInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput | Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutDosenInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutDosenInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyDosenInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutDosenInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutDosenInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutDosenInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutDosenInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutDosenNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput> | Prisma.tbl_jadwalCreateWithoutDosenInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput | Prisma.tbl_jadwalCreateOrConnectWithoutDosenInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutDosenInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutDosenInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyDosenInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutDosenInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutDosenInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutDosenInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutDosenInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_jadwalCreateWithoutPeriodeInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput | Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUncheckedCreateNestedManyWithoutPeriodeInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_jadwalCreateWithoutPeriodeInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput | Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyPeriodeInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_jadwalCreateWithoutPeriodeInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput | Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutPeriodeNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput> | Prisma.tbl_jadwalCreateWithoutPeriodeInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput | Prisma.tbl_jadwalCreateOrConnectWithoutPeriodeInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutPeriodeInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyPeriodeInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutPeriodeInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutPeriodeInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutPeriodeInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutPeriodeInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
 }
 
 export type EnumHariFieldUpdateOperationsInput = {
   set?: $Enums.Hari
 }
 
+export type tbl_jadwalCreateNestedManyWithoutMata_kuliahInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput> | Prisma.tbl_jadwalCreateWithoutMata_kuliahInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput | Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyMata_kuliahInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUncheckedCreateNestedManyWithoutMata_kuliahInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput> | Prisma.tbl_jadwalCreateWithoutMata_kuliahInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput | Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyMata_kuliahInputEnvelope
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+}
+
+export type tbl_jadwalUpdateManyWithoutMata_kuliahNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput> | Prisma.tbl_jadwalCreateWithoutMata_kuliahInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput | Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutMata_kuliahInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutMata_kuliahInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyMata_kuliahInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutMata_kuliahInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutMata_kuliahInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutMata_kuliahInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutMata_kuliahInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutMata_kuliahNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput> | Prisma.tbl_jadwalCreateWithoutMata_kuliahInput[] | Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput[]
+  connectOrCreate?: Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput | Prisma.tbl_jadwalCreateOrConnectWithoutMata_kuliahInput[]
+  upsert?: Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutMata_kuliahInput | Prisma.tbl_jadwalUpsertWithWhereUniqueWithoutMata_kuliahInput[]
+  createMany?: Prisma.tbl_jadwalCreateManyMata_kuliahInputEnvelope
+  set?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  disconnect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  delete?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  connect?: Prisma.tbl_jadwalWhereUniqueInput | Prisma.tbl_jadwalWhereUniqueInput[]
+  update?: Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutMata_kuliahInput | Prisma.tbl_jadwalUpdateWithWhereUniqueWithoutMata_kuliahInput[]
+  updateMany?: Prisma.tbl_jadwalUpdateManyWithWhereWithoutMata_kuliahInput | Prisma.tbl_jadwalUpdateManyWithWhereWithoutMata_kuliahInput[]
+  deleteMany?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+}
+
+export type tbl_jadwalCreateWithoutCreated_byInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutJadwalInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahCreateNestedOneWithoutJadwalInput
+  dosen?: Prisma.tbl_dosenCreateNestedOneWithoutJadwalInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_updatedInput
+}
+
+export type tbl_jadwalUncheckedCreateWithoutCreated_byInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_jadwalCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_jadwalCreateManyCreated_byInput | Prisma.tbl_jadwalCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jadwalCreateWithoutUpdated_byInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutJadwalInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahCreateNestedOneWithoutJadwalInput
+  dosen?: Prisma.tbl_dosenCreateNestedOneWithoutJadwalInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_createdInput
+}
+
+export type tbl_jadwalUncheckedCreateWithoutUpdated_byInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_jadwalCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_jadwalCreateManyUpdated_byInput | Prisma.tbl_jadwalCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jadwalUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_jadwalUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutCreated_byInput, Prisma.tbl_jadwalUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_jadwalUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_jadwalScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateManyMutationInput, Prisma.tbl_jadwalUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_jadwalScalarWhereInput = {
+  AND?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+  OR?: Prisma.tbl_jadwalScalarWhereInput[]
+  NOT?: Prisma.tbl_jadwalScalarWhereInput | Prisma.tbl_jadwalScalarWhereInput[]
+  id_jadwal?: Prisma.BigIntFilter<"tbl_jadwal"> | bigint | number
+  periode_id?: Prisma.BigIntFilter<"tbl_jadwal"> | bigint | number
+  hari?: Prisma.EnumHariFilter<"tbl_jadwal"> | $Enums.Hari
+  jam_mulai?: Prisma.StringFilter<"tbl_jadwal"> | string
+  jam_selesai?: Prisma.StringFilter<"tbl_jadwal"> | string
+  mata_kuliah_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFilter<"tbl_jadwal"> | string
+  sks?: Prisma.IntFilter<"tbl_jadwal"> | number
+  kelas?: Prisma.StringFilter<"tbl_jadwal"> | string
+  dosen_id?: Prisma.BigIntNullableFilter<"tbl_jadwal"> | bigint | number | null
+  dosen_nama?: Prisma.StringNullableFilter<"tbl_jadwal"> | string | null
+  ruang?: Prisma.StringFilter<"tbl_jadwal"> | string
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_jadwal"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_jadwal"> | Date | string
+}
+
+export type tbl_jadwalUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_jadwalUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutUpdated_byInput, Prisma.tbl_jadwalUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_jadwalUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_jadwalScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateManyMutationInput, Prisma.tbl_jadwalUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_jadwalCreateWithoutDosenInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutJadwalInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahCreateNestedOneWithoutJadwalInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_updatedInput
+}
+
+export type tbl_jadwalUncheckedCreateWithoutDosenInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateOrConnectWithoutDosenInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput>
+}
+
+export type tbl_jadwalCreateManyDosenInputEnvelope = {
+  data: Prisma.tbl_jadwalCreateManyDosenInput | Prisma.tbl_jadwalCreateManyDosenInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jadwalUpsertWithWhereUniqueWithoutDosenInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutDosenInput, Prisma.tbl_jadwalUncheckedUpdateWithoutDosenInput>
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutDosenInput, Prisma.tbl_jadwalUncheckedCreateWithoutDosenInput>
+}
+
+export type tbl_jadwalUpdateWithWhereUniqueWithoutDosenInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutDosenInput, Prisma.tbl_jadwalUncheckedUpdateWithoutDosenInput>
+}
+
+export type tbl_jadwalUpdateManyWithWhereWithoutDosenInput = {
+  where: Prisma.tbl_jadwalScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateManyMutationInput, Prisma.tbl_jadwalUncheckedUpdateManyWithoutDosenInput>
+}
+
+export type tbl_jadwalCreateWithoutPeriodeInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  mata_kuliah?: Prisma.tbl_mata_kuliahCreateNestedOneWithoutJadwalInput
+  dosen?: Prisma.tbl_dosenCreateNestedOneWithoutJadwalInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_updatedInput
+}
+
+export type tbl_jadwalUncheckedCreateWithoutPeriodeInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateOrConnectWithoutPeriodeInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_jadwalCreateManyPeriodeInputEnvelope = {
+  data: Prisma.tbl_jadwalCreateManyPeriodeInput | Prisma.tbl_jadwalCreateManyPeriodeInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jadwalUpsertWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedUpdateWithoutPeriodeInput>
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedCreateWithoutPeriodeInput>
+}
+
+export type tbl_jadwalUpdateWithWhereUniqueWithoutPeriodeInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutPeriodeInput, Prisma.tbl_jadwalUncheckedUpdateWithoutPeriodeInput>
+}
+
+export type tbl_jadwalUpdateManyWithWhereWithoutPeriodeInput = {
+  where: Prisma.tbl_jadwalScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateManyMutationInput, Prisma.tbl_jadwalUncheckedUpdateManyWithoutPeriodeInput>
+}
+
+export type tbl_jadwalCreateWithoutMata_kuliahInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  periode: Prisma.tbl_periode_akademikCreateNestedOneWithoutJadwalInput
+  dosen?: Prisma.tbl_dosenCreateNestedOneWithoutJadwalInput
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutJadwal_updatedInput
+}
+
+export type tbl_jadwalUncheckedCreateWithoutMata_kuliahInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateOrConnectWithoutMata_kuliahInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput>
+}
+
+export type tbl_jadwalCreateManyMata_kuliahInputEnvelope = {
+  data: Prisma.tbl_jadwalCreateManyMata_kuliahInput | Prisma.tbl_jadwalCreateManyMata_kuliahInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_jadwalUpsertWithWhereUniqueWithoutMata_kuliahInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedUpdateWithoutMata_kuliahInput>
+  create: Prisma.XOR<Prisma.tbl_jadwalCreateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedCreateWithoutMata_kuliahInput>
+}
+
+export type tbl_jadwalUpdateWithWhereUniqueWithoutMata_kuliahInput = {
+  where: Prisma.tbl_jadwalWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateWithoutMata_kuliahInput, Prisma.tbl_jadwalUncheckedUpdateWithoutMata_kuliahInput>
+}
+
+export type tbl_jadwalUpdateManyWithWhereWithoutMata_kuliahInput = {
+  where: Prisma.tbl_jadwalScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_jadwalUpdateManyMutationInput, Prisma.tbl_jadwalUncheckedUpdateManyWithoutMata_kuliahInput>
+}
+
+export type tbl_jadwalCreateManyCreated_byInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalCreateManyUpdated_byInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalUpdateWithoutCreated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutJadwalNestedInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput
+  dosen?: Prisma.tbl_dosenUpdateOneWithoutJadwalNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_updatedNestedInput
+}
+
+export type tbl_jadwalUncheckedUpdateWithoutCreated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutCreated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUpdateWithoutUpdated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutJadwalNestedInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput
+  dosen?: Prisma.tbl_dosenUpdateOneWithoutJadwalNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_createdNestedInput
+}
+
+export type tbl_jadwalUncheckedUpdateWithoutUpdated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalCreateManyDosenInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalUpdateWithoutDosenInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutJadwalNestedInput
+  mata_kuliah?: Prisma.tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_updatedNestedInput
+}
+
+export type tbl_jadwalUncheckedUpdateWithoutDosenInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutDosenInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalCreateManyPeriodeInput = {
+  id_jadwal?: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_id?: bigint | number | null
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalUpdateWithoutPeriodeInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mata_kuliah?: Prisma.tbl_mata_kuliahUpdateOneWithoutJadwalNestedInput
+  dosen?: Prisma.tbl_dosenUpdateOneWithoutJadwalNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_updatedNestedInput
+}
+
+export type tbl_jadwalUncheckedUpdateWithoutPeriodeInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutPeriodeInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalCreateManyMata_kuliahInput = {
+  id_jadwal?: bigint | number
+  periode_id: bigint | number
+  hari: $Enums.Hari
+  jam_mulai: string
+  jam_selesai: string
+  mata_kuliah_nama: string
+  sks: number
+  kelas: string
+  dosen_id?: bigint | number | null
+  dosen_nama?: string | null
+  ruang: string
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_jadwalUpdateWithoutMata_kuliahInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  periode?: Prisma.tbl_periode_akademikUpdateOneRequiredWithoutJadwalNestedInput
+  dosen?: Prisma.tbl_dosenUpdateOneWithoutJadwalNestedInput
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutJadwal_updatedNestedInput
+}
+
+export type tbl_jadwalUncheckedUpdateWithoutMata_kuliahInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_jadwalUncheckedUpdateManyWithoutMata_kuliahInput = {
+  id_jadwal?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  periode_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  hari?: Prisma.EnumHariFieldUpdateOperationsInput | $Enums.Hari
+  jam_mulai?: Prisma.StringFieldUpdateOperationsInput | string
+  jam_selesai?: Prisma.StringFieldUpdateOperationsInput | string
+  mata_kuliah_nama?: Prisma.StringFieldUpdateOperationsInput | string
+  sks?: Prisma.IntFieldUpdateOperationsInput | number
+  kelas?: Prisma.StringFieldUpdateOperationsInput | string
+  dosen_id?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  dosen_nama?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruang?: Prisma.StringFieldUpdateOperationsInput | string
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type tbl_jadwalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_jadwal?: boolean
+  periode_id?: boolean
   hari?: boolean
   jam_mulai?: boolean
   jam_selesai?: boolean
-  mata_kuliah?: boolean
+  mata_kuliah_id?: boolean
+  mata_kuliah_nama?: boolean
   sks?: boolean
   kelas?: boolean
-  dosen?: boolean
+  dosen_id?: boolean
+  dosen_nama?: boolean
   ruang?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jadwal"]>
 
 export type tbl_jadwalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_jadwal?: boolean
+  periode_id?: boolean
   hari?: boolean
   jam_mulai?: boolean
   jam_selesai?: boolean
-  mata_kuliah?: boolean
+  mata_kuliah_id?: boolean
+  mata_kuliah_nama?: boolean
   sks?: boolean
   kelas?: boolean
-  dosen?: boolean
+  dosen_id?: boolean
+  dosen_nama?: boolean
   ruang?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jadwal"]>
 
 export type tbl_jadwalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_jadwal?: boolean
+  periode_id?: boolean
   hari?: boolean
   jam_mulai?: boolean
   jam_selesai?: boolean
-  mata_kuliah?: boolean
+  mata_kuliah_id?: boolean
+  mata_kuliah_nama?: boolean
   sks?: boolean
   kelas?: boolean
-  dosen?: boolean
+  dosen_id?: boolean
+  dosen_nama?: boolean
   ruang?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_jadwal"]>
 
 export type tbl_jadwalSelectScalar = {
   id_jadwal?: boolean
+  periode_id?: boolean
   hari?: boolean
   jam_mulai?: boolean
   jam_selesai?: boolean
-  mata_kuliah?: boolean
+  mata_kuliah_id?: boolean
+  mata_kuliah_nama?: boolean
   sks?: boolean
   kelas?: boolean
-  dosen?: boolean
+  dosen_id?: boolean
+  dosen_nama?: boolean
   ruang?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
 }
 
-export type tbl_jadwalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_jadwal" | "hari" | "jam_mulai" | "jam_selesai" | "mata_kuliah" | "sks" | "kelas" | "dosen" | "ruang", ExtArgs["result"]["tbl_jadwal"]>
+export type tbl_jadwalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_jadwal" | "periode_id" | "hari" | "jam_mulai" | "jam_selesai" | "mata_kuliah_id" | "mata_kuliah_nama" | "sks" | "kelas" | "dosen_id" | "dosen_nama" | "ruang" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_jadwal"]>
+export type tbl_jadwalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
+}
+export type tbl_jadwalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
+}
+export type tbl_jadwalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  periode?: boolean | Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>
+  mata_kuliah?: boolean | Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>
+  dosen?: boolean | Prisma.tbl_jadwal$dosenArgs<ExtArgs>
+  created_by?: boolean | Prisma.tbl_jadwal$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_jadwal$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_jadwalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_jadwal"
-  objects: {}
+  objects: {
+    periode: Prisma.$tbl_periode_akademikPayload<ExtArgs>
+    mata_kuliah: Prisma.$tbl_mata_kuliahPayload<ExtArgs> | null
+    dosen: Prisma.$tbl_dosenPayload<ExtArgs> | null
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_jadwal: bigint
+    periode_id: bigint
     hari: $Enums.Hari
     jam_mulai: string
     jam_selesai: string
-    mata_kuliah: string
+    mata_kuliah_id: bigint | null
+    mata_kuliah_nama: string
     sks: number
     kelas: string
-    dosen: string
+    dosen_id: bigint | null
+    dosen_nama: string | null
     ruang: string
+    created_by_id: string | null
+    updated_by_id: string | null
+    created_at: Date
+    updated_at: Date
   }, ExtArgs["result"]["tbl_jadwal"]>
   composites: {}
 }
@@ -906,6 +2077,11 @@ readonly fields: tbl_jadwalFieldRefs;
  */
 export interface Prisma__tbl_jadwalClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  periode<T extends Prisma.tbl_periode_akademikDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_periode_akademikDefaultArgs<ExtArgs>>): Prisma.Prisma__tbl_periode_akademikClient<runtime.Types.Result.GetResult<Prisma.$tbl_periode_akademikPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  mata_kuliah<T extends Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jadwal$mata_kuliahArgs<ExtArgs>>): Prisma.Prisma__tbl_mata_kuliahClient<runtime.Types.Result.GetResult<Prisma.$tbl_mata_kuliahPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  dosen<T extends Prisma.tbl_jadwal$dosenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jadwal$dosenArgs<ExtArgs>>): Prisma.Prisma__tbl_dosenClient<runtime.Types.Result.GetResult<Prisma.$tbl_dosenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  created_by<T extends Prisma.tbl_jadwal$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jadwal$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_jadwal$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_jadwal$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -936,14 +2112,21 @@ export interface Prisma__tbl_jadwalClient<T, Null = never, ExtArgs extends runti
  */
 export interface tbl_jadwalFieldRefs {
   readonly id_jadwal: Prisma.FieldRef<"tbl_jadwal", 'BigInt'>
+  readonly periode_id: Prisma.FieldRef<"tbl_jadwal", 'BigInt'>
   readonly hari: Prisma.FieldRef<"tbl_jadwal", 'Hari'>
   readonly jam_mulai: Prisma.FieldRef<"tbl_jadwal", 'String'>
   readonly jam_selesai: Prisma.FieldRef<"tbl_jadwal", 'String'>
-  readonly mata_kuliah: Prisma.FieldRef<"tbl_jadwal", 'String'>
+  readonly mata_kuliah_id: Prisma.FieldRef<"tbl_jadwal", 'BigInt'>
+  readonly mata_kuliah_nama: Prisma.FieldRef<"tbl_jadwal", 'String'>
   readonly sks: Prisma.FieldRef<"tbl_jadwal", 'Int'>
   readonly kelas: Prisma.FieldRef<"tbl_jadwal", 'String'>
-  readonly dosen: Prisma.FieldRef<"tbl_jadwal", 'String'>
+  readonly dosen_id: Prisma.FieldRef<"tbl_jadwal", 'BigInt'>
+  readonly dosen_nama: Prisma.FieldRef<"tbl_jadwal", 'String'>
   readonly ruang: Prisma.FieldRef<"tbl_jadwal", 'String'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_jadwal", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_jadwal", 'String'>
+  readonly created_at: Prisma.FieldRef<"tbl_jadwal", 'DateTime'>
+  readonly updated_at: Prisma.FieldRef<"tbl_jadwal", 'DateTime'>
 }
     
 
@@ -960,6 +2143,10 @@ export type tbl_jadwalFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jadwal to fetch.
    */
@@ -979,6 +2166,10 @@ export type tbl_jadwalFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_jadwal to fetch.
    */
   where: Prisma.tbl_jadwalWhereUniqueInput
@@ -996,6 +2187,10 @@ export type tbl_jadwalFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jadwal to fetch.
    */
@@ -1045,6 +2240,10 @@ export type tbl_jadwalFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_jadwal to fetch.
    */
   where?: Prisma.tbl_jadwalWhereInput
@@ -1092,6 +2291,10 @@ export type tbl_jadwalFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
   /**
    * Filter, which tbl_jadwals to fetch.
    */
@@ -1141,6 +2344,10 @@ export type tbl_jadwalCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_jadwal.
    */
   data: Prisma.XOR<Prisma.tbl_jadwalCreateInput, Prisma.tbl_jadwalUncheckedCreateInput>
@@ -1174,6 +2381,10 @@ export type tbl_jadwalCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.tbl_jadwalCreateManyInput | Prisma.tbl_jadwalCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1188,6 +2399,10 @@ export type tbl_jadwalUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_jadwal.
    */
@@ -1240,6 +2455,10 @@ export type tbl_jadwalUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many tbl_jadwals to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1254,6 +2473,10 @@ export type tbl_jadwalUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_jadwal to update in case it exists.
    */
@@ -1281,6 +2504,10 @@ export type tbl_jadwalDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
+  /**
    * Filter which tbl_jadwal to delete.
    */
   where: Prisma.tbl_jadwalWhereUniqueInput
@@ -1301,6 +2528,82 @@ export type tbl_jadwalDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * tbl_jadwal.mata_kuliah
+ */
+export type tbl_jadwal$mata_kuliahArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_mata_kuliah
+   */
+  select?: Prisma.tbl_mata_kuliahSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_mata_kuliah
+   */
+  omit?: Prisma.tbl_mata_kuliahOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_mata_kuliahInclude<ExtArgs> | null
+  where?: Prisma.tbl_mata_kuliahWhereInput
+}
+
+/**
+ * tbl_jadwal.dosen
+ */
+export type tbl_jadwal$dosenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_dosen
+   */
+  select?: Prisma.tbl_dosenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_dosen
+   */
+  omit?: Prisma.tbl_dosenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_dosenInclude<ExtArgs> | null
+  where?: Prisma.tbl_dosenWhereInput
+}
+
+/**
+ * tbl_jadwal.created_by
+ */
+export type tbl_jadwal$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_jadwal.updated_by
+ */
+export type tbl_jadwal$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_jadwal without action
  */
 export type tbl_jadwalDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1312,4 +2615,8 @@ export type tbl_jadwalDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_jadwal
    */
   omit?: Prisma.tbl_jadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_jadwalInclude<ExtArgs> | null
 }
