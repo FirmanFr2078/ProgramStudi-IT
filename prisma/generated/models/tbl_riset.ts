@@ -29,11 +29,13 @@ export type AggregateTbl_riset = {
 export type Tbl_risetAvgAggregateOutputType = {
   id_riset: number | null
   tahun: number | null
+  urutan: number | null
 }
 
 export type Tbl_risetSumAggregateOutputType = {
   id_riset: bigint | null
   tahun: number | null
+  urutan: number | null
 }
 
 export type Tbl_risetMinAggregateOutputType = {
@@ -45,6 +47,7 @@ export type Tbl_risetMinAggregateOutputType = {
   tahun: number | null
   sumber_dana: string | null
   tampil_publik: boolean | null
+  urutan: number | null
   created_by_id: string | null
   updated_by_id: string | null
   created_at: Date | null
@@ -60,6 +63,7 @@ export type Tbl_risetMaxAggregateOutputType = {
   tahun: number | null
   sumber_dana: string | null
   tampil_publik: boolean | null
+  urutan: number | null
   created_by_id: string | null
   updated_by_id: string | null
   created_at: Date | null
@@ -77,6 +81,7 @@ export type Tbl_risetCountAggregateOutputType = {
   sumber_dana: number
   luaran: number
   tampil_publik: number
+  urutan: number
   created_by_id: number
   updated_by_id: number
   created_at: number
@@ -88,11 +93,13 @@ export type Tbl_risetCountAggregateOutputType = {
 export type Tbl_risetAvgAggregateInputType = {
   id_riset?: true
   tahun?: true
+  urutan?: true
 }
 
 export type Tbl_risetSumAggregateInputType = {
   id_riset?: true
   tahun?: true
+  urutan?: true
 }
 
 export type Tbl_risetMinAggregateInputType = {
@@ -104,6 +111,7 @@ export type Tbl_risetMinAggregateInputType = {
   tahun?: true
   sumber_dana?: true
   tampil_publik?: true
+  urutan?: true
   created_by_id?: true
   updated_by_id?: true
   created_at?: true
@@ -119,6 +127,7 @@ export type Tbl_risetMaxAggregateInputType = {
   tahun?: true
   sumber_dana?: true
   tampil_publik?: true
+  urutan?: true
   created_by_id?: true
   updated_by_id?: true
   created_at?: true
@@ -136,6 +145,7 @@ export type Tbl_risetCountAggregateInputType = {
   sumber_dana?: true
   luaran?: true
   tampil_publik?: true
+  urutan?: true
   created_by_id?: true
   updated_by_id?: true
   created_at?: true
@@ -240,6 +250,7 @@ export type Tbl_risetGroupByOutputType = {
   sumber_dana: string
   luaran: string[]
   tampil_publik: boolean
+  urutan: number
   created_by_id: string | null
   updated_by_id: string | null
   created_at: Date
@@ -280,6 +291,7 @@ export type tbl_risetWhereInput = {
   sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
   luaran?: Prisma.StringNullableListFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
@@ -299,6 +311,7 @@ export type tbl_risetOrderByWithRelationInput = {
   sumber_dana?: Prisma.SortOrder
   luaran?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
   created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -321,6 +334,7 @@ export type tbl_risetWhereUniqueInput = Prisma.AtLeast<{
   sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
   luaran?: Prisma.StringNullableListFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
@@ -340,6 +354,7 @@ export type tbl_risetOrderByWithAggregationInput = {
   sumber_dana?: Prisma.SortOrder
   luaran?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
   created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -365,6 +380,7 @@ export type tbl_risetScalarWhereWithAggregatesInput = {
   sumber_dana?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
   luaran?: Prisma.StringNullableListFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_riset"> | boolean
+  urutan?: Prisma.IntWithAggregatesFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_riset"> | string | null
   updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_riset"> | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_riset"> | Date | string
@@ -382,6 +398,7 @@ export type tbl_risetCreateInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_at?: Date | string
   updated_at?: Date | string
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_createdInput
@@ -399,6 +416,7 @@ export type tbl_risetUncheckedCreateInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_by_id?: string | null
   updated_by_id?: string | null
   created_at?: Date | string
@@ -416,6 +434,7 @@ export type tbl_risetUpdateInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_createdNestedInput
@@ -433,6 +452,7 @@ export type tbl_risetUncheckedUpdateInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -450,6 +470,7 @@ export type tbl_risetCreateManyInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_by_id?: string | null
   updated_by_id?: string | null
   created_at?: Date | string
@@ -467,6 +488,7 @@ export type tbl_risetUpdateManyMutationInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -482,6 +504,7 @@ export type tbl_risetUncheckedUpdateManyInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,6 +532,7 @@ export type tbl_risetCountOrderByAggregateInput = {
   sumber_dana?: Prisma.SortOrder
   luaran?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
   created_by_id?: Prisma.SortOrder
   updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -518,6 +542,7 @@ export type tbl_risetCountOrderByAggregateInput = {
 export type tbl_risetAvgOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
 }
 
 export type tbl_risetMaxOrderByAggregateInput = {
@@ -529,6 +554,7 @@ export type tbl_risetMaxOrderByAggregateInput = {
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
   created_by_id?: Prisma.SortOrder
   updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -544,6 +570,7 @@ export type tbl_risetMinOrderByAggregateInput = {
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
   created_by_id?: Prisma.SortOrder
   updated_by_id?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
@@ -553,6 +580,7 @@ export type tbl_risetMinOrderByAggregateInput = {
 export type tbl_risetSumOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
+  urutan?: Prisma.SortOrder
 }
 
 export type tbl_risetCreateNestedManyWithoutCreated_byInput = {
@@ -672,6 +700,7 @@ export type tbl_risetCreateWithoutCreated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_at?: Date | string
   updated_at?: Date | string
   updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_updatedInput
@@ -688,6 +717,7 @@ export type tbl_risetUncheckedCreateWithoutCreated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
@@ -714,6 +744,7 @@ export type tbl_risetCreateWithoutUpdated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_at?: Date | string
   updated_at?: Date | string
   created_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_createdInput
@@ -730,6 +761,7 @@ export type tbl_risetUncheckedCreateWithoutUpdated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
@@ -775,6 +807,7 @@ export type tbl_risetScalarWhereInput = {
   sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
   luaran?: Prisma.StringNullableListFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
   created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
@@ -808,6 +841,7 @@ export type tbl_risetCreateManyCreated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   updated_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
@@ -824,6 +858,7 @@ export type tbl_risetCreateManyUpdated_byInput = {
   sumber_dana: string
   luaran?: Prisma.tbl_risetCreateluaranInput | string[]
   tampil_publik?: boolean
+  urutan?: number
   created_by_id?: string | null
   created_at?: Date | string
   updated_at?: Date | string
@@ -840,6 +875,7 @@ export type tbl_risetUpdateWithoutCreated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_updatedNestedInput
@@ -856,6 +892,7 @@ export type tbl_risetUncheckedUpdateWithoutCreated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -872,6 +909,7 @@ export type tbl_risetUncheckedUpdateManyWithoutCreated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -888,6 +926,7 @@ export type tbl_risetUpdateWithoutUpdated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   created_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_createdNestedInput
@@ -904,6 +943,7 @@ export type tbl_risetUncheckedUpdateWithoutUpdated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -920,6 +960,7 @@ export type tbl_risetUncheckedUpdateManyWithoutUpdated_byInput = {
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
   luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -938,6 +979,7 @@ export type tbl_risetSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   sumber_dana?: boolean
   luaran?: boolean
   tampil_publik?: boolean
+  urutan?: boolean
   created_by_id?: boolean
   updated_by_id?: boolean
   created_at?: boolean
@@ -957,6 +999,7 @@ export type tbl_risetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   sumber_dana?: boolean
   luaran?: boolean
   tampil_publik?: boolean
+  urutan?: boolean
   created_by_id?: boolean
   updated_by_id?: boolean
   created_at?: boolean
@@ -976,6 +1019,7 @@ export type tbl_risetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   sumber_dana?: boolean
   luaran?: boolean
   tampil_publik?: boolean
+  urutan?: boolean
   created_by_id?: boolean
   updated_by_id?: boolean
   created_at?: boolean
@@ -995,13 +1039,14 @@ export type tbl_risetSelectScalar = {
   sumber_dana?: boolean
   luaran?: boolean
   tampil_publik?: boolean
+  urutan?: boolean
   created_by_id?: boolean
   updated_by_id?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "skema" | "ketua" | "anggota" | "tahun" | "sumber_dana" | "luaran" | "tampil_publik" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_riset"]>
+export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "skema" | "ketua" | "anggota" | "tahun" | "sumber_dana" | "luaran" | "tampil_publik" | "urutan" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_riset"]>
 export type tbl_risetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
   updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
@@ -1032,6 +1077,7 @@ export type $tbl_risetPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     sumber_dana: string
     luaran: string[]
     tampil_publik: boolean
+    urutan: number
     created_by_id: string | null
     updated_by_id: string | null
     created_at: Date
@@ -1471,6 +1517,7 @@ export interface tbl_risetFieldRefs {
   readonly sumber_dana: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly luaran: Prisma.FieldRef<"tbl_riset", 'String[]'>
   readonly tampil_publik: Prisma.FieldRef<"tbl_riset", 'Boolean'>
+  readonly urutan: Prisma.FieldRef<"tbl_riset", 'Int'>
   readonly created_by_id: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly updated_by_id: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly created_at: Prisma.FieldRef<"tbl_riset", 'DateTime'>

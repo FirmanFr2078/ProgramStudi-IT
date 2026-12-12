@@ -3562,6 +3562,7 @@ export const Tbl_risetScalarFieldEnum = {
   sumber_dana: 'sumber_dana',
   luaran: 'luaran',
   tampil_publik: 'tampil_publik',
+  urutan: 'urutan',
   created_by_id: 'created_by_id',
   updated_by_id: 'updated_by_id',
   created_at: 'created_at',

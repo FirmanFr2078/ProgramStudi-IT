@@ -59,11 +59,14 @@ async function parseResponse<T>(response: Response): Promise<ApiResponse<T>> {
 }
 
 function resolveDosenFields(dosenId: string | null, dosenOptions: DosenAdmin[]) {
-  if (!dosenId) return { dosenId: null, dosenNama: null, dosenNidn: null, dosenFoto: null }
+  if (!dosenId) {
+    return { dosenId: null, dosenNama: null, dosenNuptk: null, dosenNidn: null, dosenFoto: null }
+  }
   const dosen = dosenOptions.find((item) => item.id === dosenId)
   return {
     dosenId,
     dosenNama: dosen?.nama ?? null,
+    dosenNuptk: dosen?.nuptk ?? null,
     dosenNidn: dosen?.nidn ?? null,
     dosenFoto: dosen?.foto ?? null,
   }

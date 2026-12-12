@@ -47,5 +47,28 @@ export function usePenelitianList() {
     return true
   }
 
-  return { data, isLoading, errorMessage, deletingId, deletePenelitian, refresh }
+  /**
+   * Dipanggil tiap drag selesai. Tampilan diupdate DULUAN (optimistic) biar
+   * kerasa instan; kalau server nolak (mis. ada id nyasar), urutan lama
+   * dikembalikan + pesan error ditampilkan.
+   */
+  async function reorderPenelitian(newOrder: RisetAdmin[]) {
+    const sebelumnya = data
+    setData(newOrder)
+    setErrorMessage(null)
+
+    const result = await risetFetch(`${RISET_API}/penelitian/urutan`, {
+      method: "PATCH",
+      json: { ids: newOrder.map((item) => item.id) },
+    })
+
+    if (!result.ok) {
+      setData(sebelumnya)
+      setErrorMessage(result.message)
+      return false
+    }
+    return true
+  }
+
+  return { data, isLoading, errorMessage, deletingId, deletePenelitian, reorderPenelitian, refresh }
 }

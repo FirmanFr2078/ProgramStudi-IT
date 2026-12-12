@@ -597,6 +597,7 @@ model tbl_riset {
   luaran      String[] // bukti hasil, teks bebas (mis. "Jurnal SINTA 2 - JOIN Vol 5 No 1, https://...")
 
   tampil_publik Boolean @default(false)
+  urutan        Int     @default(0) // posisi tampil (hasil drag di dashboard)
 
   created_by_id String?       @db.Uuid
   created_by    tbl_profiles? @relation("RisetCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)

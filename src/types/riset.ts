@@ -55,8 +55,14 @@ export type RisetAdmin = {
   sumberDana: string
   luaran: string[]
   tampilPublik: boolean
+  urutan: number
   createdAt: string
   updatedAt: string
   createdBy: RisetAttribution
   updatedBy: RisetAttribution
 }
+
+export const risetReorderSchema = z.object({
+  ids: z.array(z.string().regex(/^\d+$/, "Id tidak valid")).min(1, "Minimal 1 id"),
+})
+export type RisetReorderInput = z.infer<typeof risetReorderSchema>

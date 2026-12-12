@@ -40,6 +40,7 @@ function toRisetAdmin(row: RisetRow): RisetAdmin {
     sumberDana: row.sumber_dana,
     luaran: row.luaran,
     tampilPublik: row.tampil_publik,
+    urutan: row.urutan,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
     createdBy: toAttribution(row.created_by),
@@ -64,7 +65,7 @@ export async function listRisetAdmin(jenis: JenisRiset): Promise<RisetAdmin[]> {
   const rows = await prisma.tbl_riset.findMany({
     where: { jenis },
     include: RISET_ADMIN_INCLUDE,
-    orderBy: [{ tahun: "desc" }, { id_riset: "desc" }],
+    orderBy: [{ urutan: "asc" }, { id_riset: "asc" }],
   })
   return rows.map(toRisetAdmin)
 }
@@ -83,10 +84,18 @@ export async function createRiset(
   input: RisetInput,
   actor: Actor,
 ): Promise<RisetAdmin> {
+  // Data baru selalu ditaruh paling akhir -- admin tinggal drag kalau mau
+  // dipindah ke posisi lain, bukan nebak angka urutan manual.
+  const terakhir = await prisma.tbl_riset.aggregate({
+    where: { jenis },
+    _max: { urutan: true },
+  })
+
   const row = await prisma.tbl_riset.create({
     data: {
       jenis,
       ...toRisetRowData(input),
+      urutan: (terakhir._max.urutan ?? -1) + 1,
       ...stampCreatedBy(actor),
     },
     include: RISET_ADMIN_INCLUDE,
@@ -143,5 +152,44 @@ export async function deleteRiset(id: bigint, actor: Actor): Promise<void> {
     entityId: id,
     deskripsi: `${actor.nama} menghapus data ${before.jenis.toLowerCase()} "${before.judul}".`,
     dataLama: before,
+  })
+}
+
+/** Dilempar kalau ada id di `orderedIds` yang ternyata bukan milik `jenis` ini. */
+export class RisetJenisMismatchError extends Error {}
+
+/**
+ * `orderedIds` = daftar id SETELAH di-drag di client; urutan array = urutan
+ * tampil baru. Divalidasi dulu semua id memang milik `jenis` ini, supaya drag
+ * di halaman Penelitian nggak bisa dipakai diam-diam mengubah urutan data
+ * Pengabdian (beda jenis, walau satu tabel).
+ */
+export async function reorderRiset(
+  jenis: JenisRiset,
+  orderedIds: bigint[],
+  actor: Actor,
+): Promise<void> {
+  const milikJenisIni = await prisma.tbl_riset.findMany({
+    where: { jenis, id_riset: { in: orderedIds } },
+    select: { id_riset: true },
+  })
+
+  if (milikJenisIni.length !== orderedIds.length) {
+    throw new RisetJenisMismatchError("Ada id yang bukan milik jenis riset ini.")
+  }
+
+  await prisma.$transaction(
+    orderedIds.map((id, index) =>
+      prisma.tbl_riset.update({ where: { id_riset: id }, data: { urutan: index } }),
+    ),
+  )
+
+  await logEntityMutation({
+    actor,
+    action: "update",
+    entity: ENTITY,
+    entityId: "bulk",
+    deskripsi: `${actor.nama} mengubah urutan tampil ${jenis.toLowerCase()} (${orderedIds.length} data).`,
+    dataBaru: { urutan: orderedIds.map(String) },
   })
 }

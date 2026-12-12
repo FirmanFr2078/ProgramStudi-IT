@@ -114,6 +114,8 @@ web-prodi
 │  │  │  └─ migration.sql
 │  │  ├─ 20261212103923_add_nuptk_make_nidn_optional
 │  │  │  └─ migration.sql
+│  │  ├─ 20261212141719_tambah_urutan_riset
+│  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
 │  └─ seed.ts
@@ -331,10 +333,14 @@ web-prodi
 │  │  │     ├─ riset
 │  │  │     │  ├─ penelitian
 │  │  │     │  │  ├─ route.ts
+│  │  │     │  │  ├─ urutan
+│  │  │     │  │  │  └─ route.ts
 │  │  │     │  │  └─ [id]
 │  │  │     │  │     └─ route.ts
 │  │  │     │  └─ pengabdian
 │  │  │     │     ├─ route.ts
+│  │  │     │     ├─ urutan
+│  │  │     │     │  └─ route.ts
 │  │  │     │     └─ [id]
 │  │  │     │        └─ route.ts
 │  │  │     ├─ sdm
