@@ -16,6 +16,7 @@ const API_URL = "/api/dashboard/sdm/dosen"
 // Konversi ke bentuk payload API ada di buildPayload().
 export type DosenFormValues = {
   nama: string
+  nuptk: string
   nidn: string
   email: string
   jabatanStruktural: string
@@ -50,6 +51,7 @@ type UploadResponse = {
 
 const EMPTY_VALUES: DosenFormValues = {
   nama: "",
+  nuptk: "",
   nidn: "",
   email: "",
   jabatanStruktural: "",
@@ -70,7 +72,8 @@ const EMPTY_VALUES: DosenFormValues = {
 function toFormValues(dosen: DosenAdmin): DosenFormValues {
   return {
     nama: dosen.nama,
-    nidn: dosen.nidn,
+    nuptk: dosen.nuptk,
+    nidn: dosen.nidn ?? "",
     email: dosen.email,
     jabatanStruktural: dosen.jabatanStruktural ?? "",
     jabatanFungsional: dosen.jabatanFungsional,
@@ -92,7 +95,8 @@ function buildPayload(values: DosenFormValues, slug: string, foto: string | null
   return {
     slug,
     nama: values.nama.trim(),
-    nidn: values.nidn.trim(),
+    nuptk: values.nuptk.trim(),
+    nidn: values.nidn.trim() || null,
     email: values.email.trim(),
     jabatanStruktural: values.jabatanStruktural.trim() || null,
     jabatanFungsional: values.jabatanFungsional,

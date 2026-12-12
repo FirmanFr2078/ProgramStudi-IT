@@ -203,6 +203,7 @@ export const Tbl_dosenScalarFieldEnum = {
   id_dosen: 'id_dosen',
   slug: 'slug',
   nama: 'nama',
+  nuptk: 'nuptk',
   nidn: 'nidn',
   jabatan_struktural: 'jabatan_struktural',
   jabatan_fungsional: 'jabatan_fungsional',

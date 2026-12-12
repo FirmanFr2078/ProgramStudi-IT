@@ -38,6 +38,7 @@ export type Tbl_dosenMinAggregateOutputType = {
   id_dosen: bigint | null
   slug: string | null
   nama: string | null
+  nuptk: string | null
   nidn: string | null
   jabatan_struktural: string | null
   jabatan_fungsional: $Enums.JabatanFungsional | null
@@ -61,6 +62,7 @@ export type Tbl_dosenMaxAggregateOutputType = {
   id_dosen: bigint | null
   slug: string | null
   nama: string | null
+  nuptk: string | null
   nidn: string | null
   jabatan_struktural: string | null
   jabatan_fungsional: $Enums.JabatanFungsional | null
@@ -84,6 +86,7 @@ export type Tbl_dosenCountAggregateOutputType = {
   id_dosen: number
   slug: number
   nama: number
+  nuptk: number
   nidn: number
   jabatan_struktural: number
   jabatan_fungsional: number
@@ -119,6 +122,7 @@ export type Tbl_dosenMinAggregateInputType = {
   id_dosen?: true
   slug?: true
   nama?: true
+  nuptk?: true
   nidn?: true
   jabatan_struktural?: true
   jabatan_fungsional?: true
@@ -142,6 +146,7 @@ export type Tbl_dosenMaxAggregateInputType = {
   id_dosen?: true
   slug?: true
   nama?: true
+  nuptk?: true
   nidn?: true
   jabatan_struktural?: true
   jabatan_fungsional?: true
@@ -165,6 +170,7 @@ export type Tbl_dosenCountAggregateInputType = {
   id_dosen?: true
   slug?: true
   nama?: true
+  nuptk?: true
   nidn?: true
   jabatan_struktural?: true
   jabatan_fungsional?: true
@@ -277,7 +283,8 @@ export type Tbl_dosenGroupByOutputType = {
   id_dosen: bigint
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn: string | null
   jabatan_struktural: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -325,7 +332,8 @@ export type tbl_dosenWhereInput = {
   id_dosen?: Prisma.BigIntFilter<"tbl_dosen"> | bigint | number
   slug?: Prisma.StringFilter<"tbl_dosen"> | string
   nama?: Prisma.StringFilter<"tbl_dosen"> | string
-  nidn?: Prisma.StringFilter<"tbl_dosen"> | string
+  nuptk?: Prisma.StringFilter<"tbl_dosen"> | string
+  nidn?: Prisma.StringNullableFilter<"tbl_dosen"> | string | null
   jabatan_struktural?: Prisma.StringNullableFilter<"tbl_dosen"> | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFilter<"tbl_dosen"> | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFilter<"tbl_dosen"> | string
@@ -355,7 +363,8 @@ export type tbl_dosenOrderByWithRelationInput = {
   id_dosen?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   nama?: Prisma.SortOrder
-  nidn?: Prisma.SortOrder
+  nuptk?: Prisma.SortOrder
+  nidn?: Prisma.SortOrderInput | Prisma.SortOrder
   jabatan_struktural?: Prisma.SortOrderInput | Prisma.SortOrder
   jabatan_fungsional?: Prisma.SortOrder
   pendidikan_s1_bidang?: Prisma.SortOrder
@@ -384,6 +393,7 @@ export type tbl_dosenOrderByWithRelationInput = {
 export type tbl_dosenWhereUniqueInput = Prisma.AtLeast<{
   id_dosen?: bigint | number
   slug?: string
+  nuptk?: string
   nidn?: string
   email?: string
   AND?: Prisma.tbl_dosenWhereInput | Prisma.tbl_dosenWhereInput[]
@@ -412,13 +422,14 @@ export type tbl_dosenWhereUniqueInput = Prisma.AtLeast<{
   created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
   kerja_sama?: Prisma.Tbl_kerja_samaListRelationFilter
-}, "id_dosen" | "slug" | "nidn" | "email">
+}, "id_dosen" | "slug" | "nuptk" | "nidn" | "email">
 
 export type tbl_dosenOrderByWithAggregationInput = {
   id_dosen?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   nama?: Prisma.SortOrder
-  nidn?: Prisma.SortOrder
+  nuptk?: Prisma.SortOrder
+  nidn?: Prisma.SortOrderInput | Prisma.SortOrder
   jabatan_struktural?: Prisma.SortOrderInput | Prisma.SortOrder
   jabatan_fungsional?: Prisma.SortOrder
   pendidikan_s1_bidang?: Prisma.SortOrder
@@ -451,7 +462,8 @@ export type tbl_dosenScalarWhereWithAggregatesInput = {
   id_dosen?: Prisma.BigIntWithAggregatesFilter<"tbl_dosen"> | bigint | number
   slug?: Prisma.StringWithAggregatesFilter<"tbl_dosen"> | string
   nama?: Prisma.StringWithAggregatesFilter<"tbl_dosen"> | string
-  nidn?: Prisma.StringWithAggregatesFilter<"tbl_dosen"> | string
+  nuptk?: Prisma.StringWithAggregatesFilter<"tbl_dosen"> | string
+  nidn?: Prisma.StringNullableWithAggregatesFilter<"tbl_dosen"> | string | null
   jabatan_struktural?: Prisma.StringNullableWithAggregatesFilter<"tbl_dosen"> | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalWithAggregatesFilter<"tbl_dosen"> | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringWithAggregatesFilter<"tbl_dosen"> | string
@@ -476,7 +488,8 @@ export type tbl_dosenCreateInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -504,7 +517,8 @@ export type tbl_dosenUncheckedCreateInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -532,7 +546,8 @@ export type tbl_dosenUpdateInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -560,7 +575,8 @@ export type tbl_dosenUncheckedUpdateInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -588,7 +604,8 @@ export type tbl_dosenCreateManyInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -613,7 +630,8 @@ export type tbl_dosenUpdateManyMutationInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -636,7 +654,8 @@ export type tbl_dosenUncheckedUpdateManyInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -671,6 +690,7 @@ export type tbl_dosenCountOrderByAggregateInput = {
   id_dosen?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  nuptk?: Prisma.SortOrder
   nidn?: Prisma.SortOrder
   jabatan_struktural?: Prisma.SortOrder
   jabatan_fungsional?: Prisma.SortOrder
@@ -700,6 +720,7 @@ export type tbl_dosenMaxOrderByAggregateInput = {
   id_dosen?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  nuptk?: Prisma.SortOrder
   nidn?: Prisma.SortOrder
   jabatan_struktural?: Prisma.SortOrder
   jabatan_fungsional?: Prisma.SortOrder
@@ -723,6 +744,7 @@ export type tbl_dosenMinOrderByAggregateInput = {
   id_dosen?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   nama?: Prisma.SortOrder
+  nuptk?: Prisma.SortOrder
   nidn?: Prisma.SortOrder
   jabatan_struktural?: Prisma.SortOrder
   jabatan_fungsional?: Prisma.SortOrder
@@ -909,7 +931,8 @@ export type tbl_dosenCreateWithoutCreated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -936,7 +959,8 @@ export type tbl_dosenUncheckedCreateWithoutCreated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -973,7 +997,8 @@ export type tbl_dosenCreateWithoutUpdated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1000,7 +1025,8 @@ export type tbl_dosenUncheckedCreateWithoutUpdated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1056,7 +1082,8 @@ export type tbl_dosenScalarWhereInput = {
   id_dosen?: Prisma.BigIntFilter<"tbl_dosen"> | bigint | number
   slug?: Prisma.StringFilter<"tbl_dosen"> | string
   nama?: Prisma.StringFilter<"tbl_dosen"> | string
-  nidn?: Prisma.StringFilter<"tbl_dosen"> | string
+  nuptk?: Prisma.StringFilter<"tbl_dosen"> | string
+  nidn?: Prisma.StringNullableFilter<"tbl_dosen"> | string | null
   jabatan_struktural?: Prisma.StringNullableFilter<"tbl_dosen"> | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFilter<"tbl_dosen"> | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFilter<"tbl_dosen"> | string
@@ -1097,7 +1124,8 @@ export type tbl_dosenCreateWithoutKerja_samaInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1124,7 +1152,8 @@ export type tbl_dosenUncheckedCreateWithoutKerja_samaInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1167,7 +1196,8 @@ export type tbl_dosenUpdateWithoutKerja_samaInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1194,7 +1224,8 @@ export type tbl_dosenUncheckedUpdateWithoutKerja_samaInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1221,7 +1252,8 @@ export type tbl_dosenCreateWithoutJadwalInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1248,7 +1280,8 @@ export type tbl_dosenUncheckedCreateWithoutJadwalInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1291,7 +1324,8 @@ export type tbl_dosenUpdateWithoutJadwalInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1318,7 +1352,8 @@ export type tbl_dosenUncheckedUpdateWithoutJadwalInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1345,7 +1380,8 @@ export type tbl_dosenCreateWithoutStruktur_posisiInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1372,7 +1408,8 @@ export type tbl_dosenUncheckedCreateWithoutStruktur_posisiInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1415,7 +1452,8 @@ export type tbl_dosenUpdateWithoutStruktur_posisiInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1442,7 +1480,8 @@ export type tbl_dosenUncheckedUpdateWithoutStruktur_posisiInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1469,7 +1508,8 @@ export type tbl_dosenCreateManyCreated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1493,7 +1533,8 @@ export type tbl_dosenCreateManyUpdated_byInput = {
   id_dosen?: bigint | number
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn?: string | null
   jabatan_struktural?: string | null
   jabatan_fungsional: $Enums.JabatanFungsional
   pendidikan_s1_bidang: string
@@ -1517,7 +1558,8 @@ export type tbl_dosenUpdateWithoutCreated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1544,7 +1586,8 @@ export type tbl_dosenUncheckedUpdateWithoutCreated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1571,7 +1614,8 @@ export type tbl_dosenUncheckedUpdateManyWithoutCreated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1595,7 +1639,8 @@ export type tbl_dosenUpdateWithoutUpdated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1622,7 +1667,8 @@ export type tbl_dosenUncheckedUpdateWithoutUpdated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1649,7 +1695,8 @@ export type tbl_dosenUncheckedUpdateManyWithoutUpdated_byInput = {
   id_dosen?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   nama?: Prisma.StringFieldUpdateOperationsInput | string
-  nidn?: Prisma.StringFieldUpdateOperationsInput | string
+  nuptk?: Prisma.StringFieldUpdateOperationsInput | string
+  nidn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_struktural?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jabatan_fungsional?: Prisma.EnumJabatanFungsionalFieldUpdateOperationsInput | $Enums.JabatanFungsional
   pendidikan_s1_bidang?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1722,6 +1769,7 @@ export type tbl_dosenSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id_dosen?: boolean
   slug?: boolean
   nama?: boolean
+  nuptk?: boolean
   nidn?: boolean
   jabatan_struktural?: boolean
   jabatan_fungsional?: boolean
@@ -1753,6 +1801,7 @@ export type tbl_dosenSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id_dosen?: boolean
   slug?: boolean
   nama?: boolean
+  nuptk?: boolean
   nidn?: boolean
   jabatan_struktural?: boolean
   jabatan_fungsional?: boolean
@@ -1780,6 +1829,7 @@ export type tbl_dosenSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id_dosen?: boolean
   slug?: boolean
   nama?: boolean
+  nuptk?: boolean
   nidn?: boolean
   jabatan_struktural?: boolean
   jabatan_fungsional?: boolean
@@ -1807,6 +1857,7 @@ export type tbl_dosenSelectScalar = {
   id_dosen?: boolean
   slug?: boolean
   nama?: boolean
+  nuptk?: boolean
   nidn?: boolean
   jabatan_struktural?: boolean
   jabatan_fungsional?: boolean
@@ -1828,7 +1879,7 @@ export type tbl_dosenSelectScalar = {
   updated_at?: boolean
 }
 
-export type tbl_dosenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_dosen" | "slug" | "nama" | "nidn" | "jabatan_struktural" | "jabatan_fungsional" | "pendidikan_s1_bidang" | "pendidikan_s1_kampus" | "pendidikan_s2_bidang" | "pendidikan_s2_kampus" | "pendidikan_s3_bidang" | "pendidikan_s3_kampus" | "bidang_keahlian" | "mata_kuliah" | "email" | "foto" | "sinta" | "google_scholar" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_dosen"]>
+export type tbl_dosenOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_dosen" | "slug" | "nama" | "nuptk" | "nidn" | "jabatan_struktural" | "jabatan_fungsional" | "pendidikan_s1_bidang" | "pendidikan_s1_kampus" | "pendidikan_s2_bidang" | "pendidikan_s2_kampus" | "pendidikan_s3_bidang" | "pendidikan_s3_kampus" | "bidang_keahlian" | "mata_kuliah" | "email" | "foto" | "sinta" | "google_scholar" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_dosen"]>
 export type tbl_dosenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   struktur_posisi?: boolean | Prisma.tbl_dosen$struktur_posisiArgs<ExtArgs>
   jadwal?: boolean | Prisma.tbl_dosen$jadwalArgs<ExtArgs>
@@ -1859,7 +1910,8 @@ export type $tbl_dosenPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     id_dosen: bigint
     slug: string
     nama: string
-    nidn: string
+    nuptk: string
+    nidn: string | null
     jabatan_struktural: string | null
     jabatan_fungsional: $Enums.JabatanFungsional
     pendidikan_s1_bidang: string
@@ -2309,6 +2361,7 @@ export interface tbl_dosenFieldRefs {
   readonly id_dosen: Prisma.FieldRef<"tbl_dosen", 'BigInt'>
   readonly slug: Prisma.FieldRef<"tbl_dosen", 'String'>
   readonly nama: Prisma.FieldRef<"tbl_dosen", 'String'>
+  readonly nuptk: Prisma.FieldRef<"tbl_dosen", 'String'>
   readonly nidn: Prisma.FieldRef<"tbl_dosen", 'String'>
   readonly jabatan_struktural: Prisma.FieldRef<"tbl_dosen", 'String'>
   readonly jabatan_fungsional: Prisma.FieldRef<"tbl_dosen", 'JabatanFungsional'>

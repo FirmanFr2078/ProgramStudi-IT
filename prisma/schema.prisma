@@ -204,9 +204,10 @@ enum JabatanFungsional {
 model tbl_dosen {
   id_dosen BigInt @id @default(autoincrement())
 
-  slug String @unique @db.VarChar(150)
-  nama String @db.VarChar(150) // termasuk gelar, mis. "Dr. Ahmad Fauzi, M.Kom."
-  nidn String @unique @db.VarChar(20)
+  slug  String  @unique @db.VarChar(150)
+  nama  String  @db.VarChar(150) // termasuk gelar, mis. "Dr. Ahmad Fauzi, M.Kom."
+  nuptk String  @unique @db.VarChar(16) // Nomor Unik Pendidik dan Tenaga Kependidikan -- wajib, berlaku semua dosen
+  nidn  String? @unique @db.VarChar(20) // kosong = belum/tidak punya NIDN
 
   jabatan_struktural String?           @db.VarChar(100) // kosong = dosen biasa, bukan error
   jabatan_fungsional JabatanFungsional

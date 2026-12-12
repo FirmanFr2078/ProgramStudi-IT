@@ -32,8 +32,8 @@ import {
 type PendidikanKey = "s1" | "s2" | "s3"
 type PendidikanFieldKey = `${PendidikanKey}${"Bidang" | "Kampus"}`
 
-const TANPA_JABATAN = "__tanpa__"
-const JABATAN_LAINNYA = "__lainnya__"
+const TANPA_JABATAN = "tanpa"
+const JABATAN_LAINNYA = "lainnya"
 
 function formatTanggal(iso: string) {
   return new Date(iso).toLocaleString("id-ID", {
@@ -238,10 +238,27 @@ export function DosenForm({ initial }: { initial?: DosenAdmin }) {
               </div>
 
               <FormField
+                label="NUPTK"
+                htmlFor="nuptk"
+                required
+                hint="16 digit angka."
+                error={error("nuptk")}
+              >
+                <Input
+                  id="nuptk"
+                  inputMode="numeric"
+                  maxLength={16}
+                  value={values.nuptk}
+                  onChange={(event) => setField("nuptk", event.target.value.replace(/\D/g, ""))}
+                  placeholder="1234567890123456"
+                  aria-invalid={Boolean(error("nuptk"))}
+                />
+              </FormField>
+
+              <FormField
                 label="NIDN"
                 htmlFor="nidn"
-                required
-                hint="10 digit angka."
+                hint="Opsional — 10 digit angka. Kosongkan kalau belum/tidak punya NIDN."
                 error={error("nidn")}
               >
                 <Input
@@ -448,7 +465,7 @@ export function DosenForm({ initial }: { initial?: DosenAdmin }) {
           <section className="rounded-xl border bg-card p-4">
             <h2 className="mb-2 text-sm font-semibold">Simpan</h2>
             <p className="mb-3 text-xs text-muted-foreground">
-              Pastikan nama, NIDN, dan jabatan sudah benar sebelum menyimpan.
+              Pastikan nama, NUPTK, dan jabatan sudah benar sebelum menyimpan.
             </p>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
               <SaveIcon />

@@ -53,7 +53,8 @@ export function DosenListView() {
         searchPlaceholder="Cari nama, NIDN, email, atau keahlian..."
         searchFilter={(item, q) =>
           item.nama.toLowerCase().includes(q) ||
-          item.nidn.includes(q) ||
+          item.nuptk.includes(q) ||
+          (item.nidn?.includes(q) ?? false) ||
           item.email.toLowerCase().includes(q) ||
           item.bidangKeahlian.some((bidang) => bidang.toLowerCase().includes(q))
         }
@@ -99,7 +100,8 @@ export function DosenListView() {
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   <Badge variant="secondary">{item.jabatanFungsional}</Badge>
-                  <Badge variant="outline">NIDN {item.nidn}</Badge>
+                  <Badge variant="outline">NUPTK {item.nuptk}</Badge>
+                  {item.nidn && <Badge variant="outline">NIDN {item.nidn}</Badge>}
                 </div>
               </div>
             </div>

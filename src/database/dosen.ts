@@ -51,16 +51,22 @@ export class DosenConflictError extends Error {
 async function assertUnique(input: DosenInput, excludeId?: bigint) {
   const rows = await prisma.tbl_dosen.findMany({
     where: {
-      OR: [{ slug: input.slug }, { nidn: input.nidn }, { email: input.email }],
+      OR: [
+        { slug: input.slug },
+        { nuptk: input.nuptk },
+        ...(input.nidn ? [{ nidn: input.nidn }] : []),
+        { email: input.email },
+      ],
       ...(excludeId !== undefined ? { NOT: { id_dosen: excludeId } } : {}),
     },
-    select: { slug: true, nidn: true, email: true },
+    select: { slug: true, nuptk: true, nidn: true, email: true },
   })
 
   const errors: Record<string, string[]> = {}
   for (const row of rows) {
     if (row.slug === input.slug) errors.slug = ["Slug sudah dipakai dosen lain."]
-    if (row.nidn === input.nidn) errors.nidn = ["NIDN sudah terdaftar pada dosen lain."]
+    if (row.nuptk === input.nuptk) errors.nuptk = ["NUPTK sudah terdaftar pada dosen lain."]
+    if (input.nidn && row.nidn === input.nidn) errors.nidn = ["NIDN sudah terdaftar pada dosen lain."]
     if (row.email === input.email) errors.email = ["Email sudah dipakai dosen lain."]
   }
 
@@ -100,6 +106,7 @@ function toRowData(input: DosenInput) {
   return {
     slug: input.slug,
     nama: input.nama,
+    nuptk: input.nuptk,
     nidn: input.nidn,
     jabatan_struktural: input.jabatanStruktural,
     jabatan_fungsional: LABEL_TO_JABATAN[input.jabatanFungsional],
@@ -123,6 +130,7 @@ function toDosenAdmin(row: DosenRow): DosenAdmin {
     id: String(row.id_dosen),
     slug: row.slug,
     nama: row.nama,
+    nuptk: row.nuptk,
     nidn: row.nidn,
     jabatanStruktural: row.jabatan_struktural,
     jabatanFungsional: JABATAN_TO_LABEL[row.jabatan_fungsional],

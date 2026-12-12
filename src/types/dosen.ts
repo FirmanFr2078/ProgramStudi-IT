@@ -51,7 +51,8 @@ export type RiwayatPendidikan = {
 export type Dosen = {
   slug: string
   nama: string // termasuk gelar, mis. "Dr. Ahmad Fauzi, M.Kom."
-  nidn: string
+  nuptk: string
+  nidn?: string
   jabatanStruktural?: string // kosong = dosen biasa, bukan berarti error
   jabatanFungsional: JabatanFungsional
   pendidikan: RiwayatPendidikan[]
@@ -173,7 +174,17 @@ export const dosenInputSchema = z.object({
     .trim()
     .min(1, "Nama wajib diisi")
     .max(150, "Nama maksimal 150 karakter"),
-  nidn: z.string().trim().regex(/^\d{10}$/, "NIDN harus terdiri dari 10 digit angka"),
+  nuptk: z.string().trim().regex(/^\d{16}$/, "NUPTK harus terdiri dari 16 digit angka"),
+  nidn: z
+    .string()
+    .trim()
+    .nullable()
+    .optional()
+    .transform((value) => (value ? value : null))
+    .refine(
+      (value) => value === null || /^\d{10}$/.test(value),
+      "NIDN harus terdiri dari 10 digit angka",
+    ),
   jabatanStruktural: optionalText(100, "Jabatan struktural"),
   jabatanFungsional: z.enum(JABATAN_FUNGSIONAL, {
     message: "Jabatan fungsional tidak valid",
@@ -208,7 +219,8 @@ export type DosenAdmin = {
   id: string
   slug: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn: string | null
   jabatanStruktural: string | null
   jabatanFungsional: JabatanFungsional
   pendidikanS1: DosenPendidikanJenjang
