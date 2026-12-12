@@ -4,16 +4,20 @@ import { useCallback, useEffect, useState } from "react"
 
 import type { PeriodeAkademikAdmin } from "@/types"
 
-type PeriodeListResponse = {
-  success: boolean
-  data?: PeriodeAkademikAdmin[]
-  message?: string
-}
+type ListResponse = { success: boolean; data?: PeriodeAkademikAdmin[]; message?: string }
+type MutationResponse = { success: boolean; data?: PeriodeAkademikAdmin; message?: string }
+type DeleteResponse = { success: boolean; message?: string }
 
-type MutationResponse = {
-  success: boolean
-  data?: PeriodeAkademikAdmin
-  message?: string
+const ENDPOINT = "/api/dashboard/periode-akademik"
+
+async function requestList(signal?: AbortSignal): Promise<PeriodeAkademikAdmin[]> {
+  const response = await fetch(ENDPOINT, { credentials: "include", signal })
+  const result = (await response.json()) as ListResponse
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message ?? "Gagal memuat daftar periode akademik.")
+  }
+  return result.data ?? []
 }
 
 export function usePeriodeAkademikList() {
@@ -23,54 +27,28 @@ export function usePeriodeAkademikList() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [activatingId, setActivatingId] = useState<string | null>(null)
 
-  const fetchList = useCallback(async () => {
-    setIsLoading(true)
-    setErrorMessage(null)
+  useEffect(() => {
+    const controller = new AbortController()
 
-    try {
-      const response = await fetch("/api/dashboard/periode-akademik", { credentials: "include" })
-      const result = (await response.json()) as PeriodeListResponse
+    requestList(controller.signal)
+      .then((items) => setData(items))
+      .catch((error) => {
+        if (controller.signal.aborted) return
+        setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat periode akademik.")
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false)
+      })
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message ?? "Gagal memuat daftar periode akademik.")
-      }
-
-      setData(result.data ?? [])
-    } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat periode akademik.")
-    } finally {
-      setIsLoading(false)
-    }
+    return () => controller.abort()
   }, [])
 
-  // Muatan awal TIDAK manggil fetchList() langsung -- eslint
-  // react-hooks/set-state-in-effect menolak pola itu. Logiknya ditulis
-  // ulang inline di sini (dengan flag `ignore` biar aman dari race
-  // condition/unmount); fetchList tetap dipakai terpisah untuk refresh
-  // manual (dipanggil dari event handler: tombol, setelah delete/aktifkan).
-  useEffect(() => {
-    let ignore = false
-
-    fetch("/api/dashboard/periode-akademik", { credentials: "include" })
-      .then((response) => response.json() as Promise<PeriodeListResponse>)
-      .then((result) => {
-        if (ignore) return
-        if (!result.success) {
-          setErrorMessage(result.message ?? "Gagal memuat daftar periode akademik.")
-        } else {
-          setData(result.data ?? [])
-        }
-        setIsLoading(false)
-      })
-      .catch((error) => {
-        if (ignore) return
-        setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat periode akademik.")
-        setIsLoading(false)
-      })
-
-    return () => {
-      ignore = true
-    }
+  /** Dipanggil setelah create/edit berhasil -- update baris di memori tanpa fetch ulang. */
+  const upsert = useCallback((item: PeriodeAkademikAdmin) => {
+    setData((prev) => {
+      const exists = prev.some((row) => row.id === item.id)
+      return exists ? prev.map((row) => (row.id === item.id ? item : row)) : [...prev, item]
+    })
   }, [])
 
   async function deletePeriode(id: string) {
@@ -78,11 +56,8 @@ export function usePeriodeAkademikList() {
     setErrorMessage(null)
 
     try {
-      const response = await fetch(`/api/dashboard/periode-akademik/${id}`, {
-        method: "DELETE",
-        credentials: "include",
-      })
-      const result = (await response.json()) as { success: boolean; message?: string }
+      const response = await fetch(`${ENDPOINT}/${id}`, { method: "DELETE", credentials: "include" })
+      const result = (await response.json()) as DeleteResponse
 
       if (!response.ok || !result.success) {
         throw new Error(result.message ?? "Gagal menghapus periode akademik.")
@@ -96,24 +71,26 @@ export function usePeriodeAkademikList() {
     }
   }
 
+  /**
+   * Beda dari toggleAktif di Pengguna (yang cuma mengubah 1 baris): di sini
+   * SEMUA baris lain ikut berubah jadi nonaktif di server (lihat
+   * aktifkanPeriodeAkademik). Jadi di client juga di-update optimistically
+   * untuk semua baris, bukan cuma baris yang diklik.
+   */
   async function aktifkanPeriode(id: string) {
     setActivatingId(id)
     setErrorMessage(null)
 
     try {
-      const response = await fetch(`/api/dashboard/periode-akademik/${id}/aktifkan`, {
-        method: "POST",
-        credentials: "include",
-      })
+      const response = await fetch(`${ENDPOINT}/${id}/aktifkan`, { method: "POST", credentials: "include" })
       const result = (await response.json()) as MutationResponse
 
-      if (!response.ok || !result.success) {
+      if (!response.ok || !result.success || !result.data) {
         throw new Error(result.message ?? "Gagal mengaktifkan periode akademik.")
       }
 
-      // Server yang menentukan periode mana jadi aktif/nonaktif -- tarik ulang
-      // daftar lengkap biar status semua baris ikut sinkron, bukan cuma 1 baris.
-      await fetchList()
+      const activated = result.data
+      setData((prev) => prev.map((row) => (row.id === activated.id ? activated : { ...row, aktif: false })))
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat mengaktifkan.")
     } finally {
@@ -121,14 +98,5 @@ export function usePeriodeAkademikList() {
     }
   }
 
-  return {
-    data,
-    isLoading,
-    errorMessage,
-    deletingId,
-    activatingId,
-    deletePeriode,
-    aktifkanPeriode,
-    refresh: fetchList,
-  }
+  return { data, isLoading, errorMessage, deletingId, activatingId, deletePeriode, aktifkanPeriode, upsert }
 }

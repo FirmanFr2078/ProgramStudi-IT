@@ -112,6 +112,8 @@ web-prodi
 │  │  │  └─ migration.sql
 │  │  ├─ 20261212010941_revisi_riset_hki
 │  │  │  └─ migration.sql
+│  │  ├─ 20261212103923_add_nuptk_make_nidn_optional
+│  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
 │  └─ seed.ts
@@ -404,6 +406,8 @@ web-prodi
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  └─ page.tsx
+│  │  │  ├─ periode-akademik
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ profil
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ sdm
@@ -486,6 +490,9 @@ web-prodi
 │  │  │  │  ├─ pengguna-form-dialog.tsx
 │  │  │  │  ├─ pengguna-table.tsx
 │  │  │  │  └─ reset-password-dialog.tsx
+│  │  │  ├─ periode-akademik
+│  │  │  │  ├─ periode-akademik-form-dialog.tsx
+│  │  │  │  └─ periode-akademik-table.tsx
 │  │  │  ├─ profil
 │  │  │  │  ├─ ketua-prodi-preview.tsx
 │  │  │  │  └─ profil-form.tsx
