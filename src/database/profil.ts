@@ -47,6 +47,7 @@ export async function getKetuaProgramStudi(): Promise<ProfilProdiSambutanDosen |
     select: {
       id_dosen: true,
       nama: true,
+      nuptk: true,
       nidn: true,
       foto: true,
       jabatan_fungsional: true,
@@ -61,6 +62,7 @@ export async function getKetuaProgramStudi(): Promise<ProfilProdiSambutanDosen |
   return {
     id: String(dosen.id_dosen),
     nama: dosen.nama,
+    nuptk: dosen.nuptk,
     nidn: dosen.nidn,
     foto: resolveFoto(dosen.foto),
     jabatanFungsional: JABATAN_TO_LABEL[dosen.jabatan_fungsional],

@@ -122,6 +122,7 @@ export function PosisiNode({ posisi, hasChildren, readOnly = false, onEdit, onCr
           ) : (
             <p className="truncate text-xs text-muted-foreground">
               {namaTampil ?? "Belum diisi"}
+              {posisi.dosenNuptk && <span> · NUPTK: {posisi.dosenNuptk}</span>}
               {posisi.dosenNidn && <span> · NIDN: {posisi.dosenNidn}</span>}
             </p>
           )}

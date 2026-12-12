@@ -21,13 +21,13 @@ export class StrukturError extends Error {
 }
 
 const POSISI_ADMIN_INCLUDE = {
-  dosen: { select: { id_dosen: true, nama: true, nidn: true, foto: true } },
+  dosen: { select: { id_dosen: true, nama: true, nuptk: true, nidn: true, foto: true } },
   tupoksi: { orderBy: { urutan: "asc" } },
 } satisfies Prisma.tbl_struktur_posisiInclude
 
 type PosisiRow = Prisma.tbl_struktur_posisiGetPayload<{ include: typeof POSISI_ADMIN_INCLUDE }>
 
-type DosenCard = { id_dosen: bigint; nama: string; nidn: string; foto: string | null }
+type DosenCard = { id_dosen: bigint; nama: string; nuptk: string; nidn: string | null; foto: string | null }
 
 function resolveFoto(value: string | null): string | null {
   if (!value) return null
@@ -60,6 +60,7 @@ function toStrukturPosisiAdmin(row: PosisiRow, kaprodiDosen: DosenCard[]): Struk
     nama: dosen || isKaprodi ? null : row.nama,
     dosenId: dosen ? String(dosen.id_dosen) : null,
     dosenNama: dosen?.nama ?? null,
+    dosenNuptk: dosen?.nuptk ?? null,
     dosenNidn: dosen?.nidn ?? null,
     dosenFoto: dosen ? resolveFoto(dosen.foto) : null,
     level: row.level,
@@ -112,7 +113,7 @@ export async function getStrukturTreeAdmin(): Promise<StrukturPosisiAdmin[]> {
     }),
     prisma.tbl_dosen.findMany({
       where: { jabatan_struktural: KETUA_PROGRAM_STUDI },
-      select: { id_dosen: true, nama: true, nidn: true, foto: true },
+      select: { id_dosen: true, nama: true, nuptk: true, nidn: true, foto: true },
       orderBy: { id_dosen: "asc" },
       take: 2, // cukup untuk membedakan 0 / 1 / lebih dari 1
     }),
@@ -288,6 +289,7 @@ function toStrukturPosisiPublic(admin: StrukturPosisiAdmin): StrukturPosisiPubli
     jabatan: admin.jabatan,
     nama: admin.nama,
     dosenNama: admin.dosenNama,
+    dosenNuptk: admin.dosenNuptk,
     dosenNidn: admin.dosenNidn,
     dosenFoto: admin.dosenFoto,
     level: admin.level,

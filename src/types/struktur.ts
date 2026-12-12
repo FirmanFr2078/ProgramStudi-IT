@@ -53,6 +53,7 @@ export type StrukturPosisiAdmin = {
   nama: string | null
   dosenId: string | null
   dosenNama: string | null
+  dosenNuptk: string | null
   dosenNidn: string | null
   dosenFoto: string | null
   /** Baris (level) di bawah atasannya, mulai dari 1. */
@@ -110,6 +111,7 @@ export type StrukturPosisiPublic = {
   jabatan: string
   nama: string | null
   dosenNama: string | null
+  dosenNuptk: string | null
   dosenNidn: string | null
   dosenFoto: string | null
   level: number

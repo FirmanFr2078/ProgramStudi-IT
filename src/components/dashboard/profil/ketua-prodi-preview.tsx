@@ -45,7 +45,8 @@ export function KetuaProdiPreview({
           <p className="mt-0.5 text-xs text-muted-foreground">
             {ketuaProdi.jabatanFungsional}{" "}
             <span aria-hidden="true">·</span>{" "}
-            NIDN: {ketuaProdi.nidn}
+            NUPTK: {ketuaProdi.nuptk}
+            {ketuaProdi.nidn && <> · NIDN: {ketuaProdi.nidn}</>}
           </p>
 
           <p className="mt-1 text-xs font-medium text-primary">

@@ -54,7 +54,8 @@ export type ProfilProdiInput = z.infer<typeof profilProdiInputSchema>
 export type ProfilProdiSambutanDosen = {
   id: string
   nama: string
-  nidn: string
+  nuptk: string
+  nidn: string | null
   foto: string | null
   jabatanFungsional: string
   jabatanStruktural: string
