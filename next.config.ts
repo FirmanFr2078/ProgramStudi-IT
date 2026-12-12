@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    turbopackFileSystemCacheForDev: false,
+    turbopackMemoryEviction: false,
+  },
   images: {
     remotePatterns: supabaseHost
       ? [

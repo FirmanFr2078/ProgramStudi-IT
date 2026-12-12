@@ -406,6 +406,8 @@ web-prodi
 │  │  │  │  ├─ page.tsx
 │  │  │  │  └─ referensi
 │  │  │  │     └─ page.tsx
+│  │  │  ├─ kurikulum
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ layout.tsx
 │  │  │  ├─ page.tsx
 │  │  │  ├─ pendaftaran
@@ -483,6 +485,11 @@ web-prodi
 │  │  │  │  │  └─ kategori-mitra-manager.tsx
 │  │  │  │  └─ shared
 │  │  │  │     └─ berkas-panel.tsx
+│  │  │  ├─ kurikulum
+│  │  │  │  ├─ kurikulum-card.tsx
+│  │  │  │  ├─ kurikulum-form-dialog.tsx
+│  │  │  │  ├─ kurikulum-section.tsx
+│  │  │  │  └─ mata-kuliah-row.tsx
 │  │  │  ├─ nav-main.tsx
 │  │  │  ├─ nav-user.tsx
 │  │  │  ├─ pendaftaran
@@ -634,6 +641,7 @@ web-prodi
 │  │     ├─ sidebar.tsx
 │  │     ├─ skeleton.tsx
 │  │     ├─ table.tsx
+│  │     ├─ tabs.tsx
 │  │     ├─ textarea.tsx
 │  │     └─ tooltip.tsx
 │  ├─ config
