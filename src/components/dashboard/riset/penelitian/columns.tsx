@@ -33,7 +33,6 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
       id: "drag",
       header: () => null,
       cell: () => <DragHandleCell disabled={dragDisabled} />,
-      size: 36,
     }),
     columnHelper.display({
       id: "select",
@@ -52,7 +51,6 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
           aria-label="Pilih baris"
         />
       ),
-      size: 36,
     }),
     columnHelper.accessor("judul", {
       header: "Judul",
@@ -115,7 +113,6 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
           </DropdownMenu>
         )
       },
-      size: 48,
     }),
   ])
 }

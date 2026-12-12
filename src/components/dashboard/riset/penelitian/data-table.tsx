@@ -20,7 +20,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
-import { useTable, type ColumnDef, type Row } from "@tanstack/react-table"
+import { useTable, type ColumnDef, type Row, type RowSelectionState } from "@tanstack/react-table"
 
 import {
   Table,
@@ -38,8 +38,8 @@ import { RowDragHandleContext } from "./row-drag-handle"
 type PenelitianDataTableProps = {
   columns: ColumnDef<PenelitianTableFeatures, RisetAdmin>[]
   data: RisetAdmin[]
-  rowSelection: Record<string, boolean>
-  onRowSelectionChange: (next: Record<string, boolean>) => void
+  rowSelection: RowSelectionState
+  onRowSelectionChange: (next: RowSelectionState) => void
   onReorder: (newOrder: RisetAdmin[]) => void
   dragDisabled: boolean
 }

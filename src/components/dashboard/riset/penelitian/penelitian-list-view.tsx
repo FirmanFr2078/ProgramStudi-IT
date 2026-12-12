@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Plus, Trash2 } from "lucide-react"
+import type { RowSelectionState } from "@tanstack/react-table"
 
 import {
   AlertDialog,
@@ -28,7 +29,7 @@ export function PenelitianListView() {
     usePenelitianList()
 
   const [pencarian, setPencarian] = useState("")
-  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({})
   const [akanDihapus, setAkanDihapus] = useState<RisetAdmin | null>(null)
   const [konfirmasiHapusMasal, setKonfirmasiHapusMasal] = useState(false)
   const [sedangHapusMasal, setSedangHapusMasal] = useState(false)

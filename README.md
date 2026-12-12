@@ -418,6 +418,9 @@ web-prodi
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ profil
 │  │  │  │  └─ page.tsx
+│  │  │  ├─ riset
+│  │  │  │  └─ penelitian
+│  │  │  │     └─ page.tsx
 │  │  │  ├─ sdm
 │  │  │  │  └─ dosen
 │  │  │  │     ├─ page.tsx
@@ -509,6 +512,13 @@ web-prodi
 │  │  │  ├─ profil
 │  │  │  │  ├─ ketua-prodi-preview.tsx
 │  │  │  │  └─ profil-form.tsx
+│  │  │  ├─ riset
+│  │  │  │  └─ penelitian
+│  │  │  │     ├─ columns.tsx
+│  │  │  │     ├─ data-table-features.ts
+│  │  │  │     ├─ data-table.tsx
+│  │  │  │     ├─ penelitian-list-view.tsx
+│  │  │  │     └─ row-drag-handle.tsx
 │  │  │  ├─ sdm
 │  │  │  │  ├─ dosen-form.tsx
 │  │  │  │  └─ dosen-list-view.tsx
