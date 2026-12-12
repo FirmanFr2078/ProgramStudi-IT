@@ -326,6 +326,15 @@ web-prodi
 │  │  │     │     └─ route.ts
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
+│  │  │     ├─ riset
+│  │  │     │  ├─ penelitian
+│  │  │     │  │  ├─ route.ts
+│  │  │     │  │  └─ [id]
+│  │  │     │  │     └─ route.ts
+│  │  │     │  └─ pengabdian
+│  │  │     │     ├─ route.ts
+│  │  │     │     └─ [id]
+│  │  │     │        └─ route.ts
 │  │  │     ├─ sdm
 │  │  │     │  ├─ dosen
 │  │  │     │  │  ├─ route.ts
@@ -675,6 +684,7 @@ web-prodi
 │  │  ├─ pengguna.ts
 │  │  ├─ periode-akademik.ts
 │  │  ├─ profil.ts
+│  │  ├─ riset.ts
 │  │  ├─ struktur.ts
 │  │  └─ tendik.ts
 │  ├─ hooks
@@ -730,6 +740,10 @@ web-prodi
 │  │  │  │  └─ use-periode-akademik-list.ts
 │  │  │  ├─ profil
 │  │  │  │  └─ use-profil-form.ts
+│  │  │  ├─ riset
+│  │  │  │  ├─ api.ts
+│  │  │  │  ├─ use-penelitian-list.ts
+│  │  │  │  └─ use-pengabdian-list.ts
 │  │  │  ├─ sdm
 │  │  │  │  ├─ use-dosen-form.ts
 │  │  │  │  ├─ use-dosen-list.ts
