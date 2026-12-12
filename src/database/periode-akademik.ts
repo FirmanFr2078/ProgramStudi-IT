@@ -68,6 +68,18 @@ export async function getPeriodeAkademikByIdAdmin(id: bigint): Promise<PeriodeAk
   return row ? toPeriodeAkademikAdmin(row) : null
 }
 
+/**
+ * Dipakai modul lain (Jadwal, Kalender) buat tahu periode mana yang
+ * ditampilkan default kalau klien tidak memilih periode secara eksplisit.
+ */
+export async function getPeriodeAkademikAktifId(): Promise<string | null> {
+  const row = await prisma.tbl_periode_akademik.findFirst({
+    where: { aktif: true },
+    select: { id_periode: true },
+  })
+  return row ? String(row.id_periode) : null
+}
+
 // ============================================================
 // MUTASI
 // ============================================================

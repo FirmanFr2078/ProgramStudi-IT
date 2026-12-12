@@ -110,6 +110,8 @@ web-prodi
 │  │  │  └─ migration.sql
 │  │  ├─ 20261211115357_tambah_periode_kurikulum_jadwal_kalender
 │  │  │  └─ migration.sql
+│  │  ├─ 20261212010941_revisi_riset_hki
+│  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
 │  └─ seed.ts
@@ -239,6 +241,10 @@ web-prodi
 │  │  │     │  │  └─ route.ts
 │  │  │     │  ├─ upload-galeri
 │  │  │     │  │  └─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
+│  │  │     ├─ jadwal
+│  │  │     │  ├─ route.ts
 │  │  │     │  └─ [id]
 │  │  │     │     └─ route.ts
 │  │  │     ├─ kabar
@@ -650,6 +656,7 @@ web-prodi
 │  │  │  ├─ publik.ts
 │  │  │  ├─ referensi.ts
 │  │  │  └─ shared.ts
+│  │  ├─ jadwal.ts
 │  │  ├─ kabar.ts
 │  │  ├─ kerja-sama
 │  │  │  ├─ berkas.ts
@@ -688,6 +695,9 @@ web-prodi
 │  │  │  │  ├─ use-fasilitas-list.ts
 │  │  │  │  ├─ use-gedung-ringkas.ts
 │  │  │  │  └─ use-kategori-fasilitas.ts
+│  │  │  ├─ jadwal
+│  │  │  │  ├─ use-jadwal-form.ts
+│  │  │  │  └─ use-jadwal-list.ts
 │  │  │  ├─ kabar
 │  │  │  │  ├─ use-kabar-form.ts
 │  │  │  │  └─ use-kabar-list.ts
