@@ -49,10 +49,10 @@ export const navGroups: NavGroup[] = [
   {
     label: "Pendidikan",
     items: [
-      { title: "Jadwal", url: "/dashboard/pendidikan/jadwal", icon: CalendarClockIcon, permission: "pendidikan:manage" },
-      { title: "Kalender", url: "/dashboard/pendidikan/kalender", icon: CalendarIcon, permission: "pendidikan:manage" },
-      { title: "Kurikulum", url: "/dashboard/pendidikan/kurikulum", icon: BookOpenIcon, permission: "pendidikan:manage" },
-      { title: "MBKM", url: "/dashboard/pendidikan/mbkm", icon: RouteIcon, permission: "pendidikan:manage" },
+      { title: "Jadwal", url: "/dashboard/jadwal", icon: CalendarClockIcon, permission: "pendidikan:manage" },
+      { title: "Kalender", url: "/dashboard/kalender", icon: CalendarIcon, permission: "pendidikan:manage" },
+      { title: "Kurikulum", url: "/dashboard/kurikulum", icon: BookOpenIcon, permission: "pendidikan:manage" },
+      { title: "MBKM", url: "/dashboard/mbkm", icon: RouteIcon, permission: "pendidikan:manage" },
     ],
   },
   {

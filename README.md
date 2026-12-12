@@ -40,11 +40,13 @@ web-prodi
 │  │  │  ├─ tbl_kerja_sama_kegiatan.ts
 │  │  │  ├─ tbl_kerja_sama_kode_gagal.ts
 │  │  │  ├─ tbl_kerja_sama_kode_unduh.ts
+│  │  │  ├─ tbl_kurikulum.ts
 │  │  │  ├─ tbl_langkah_mbkm.ts
 │  │  │  ├─ tbl_langkah_pendaftaran.ts
 │  │  │  ├─ tbl_mata_kuliah.ts
 │  │  │  ├─ tbl_mitra.ts
 │  │  │  ├─ tbl_pengaturan_halaman.ts
+│  │  │  ├─ tbl_periode_akademik.ts
 │  │  │  ├─ tbl_prestasi.ts
 │  │  │  ├─ tbl_profiles.ts
 │  │  │  ├─ tbl_profil_prodi.ts
@@ -105,6 +107,8 @@ web-prodi
 │  │  ├─ 20261201121455_struktur_agenda_baru
 │  │  │  └─ migration.sql
 │  │  ├─ 20261211082359_add_tendik_audit
+│  │  │  └─ migration.sql
+│  │  ├─ 20261211115357_tambah_periode_kurikulum_jadwal_kalender
 │  │  │  └─ migration.sql
 │  │  └─ migration_lock.toml
 │  ├─ schema.prisma
@@ -289,6 +293,10 @@ web-prodi
 │  │  │     │  │        └─ route.ts
 │  │  │     │  └─ unduh
 │  │  │     │     └─ route.ts
+│  │  │     ├─ kurikulum
+│  │  │     │  ├─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
 │  │  │     ├─ pendaftaran
 │  │  │     │  ├─ jalur
 │  │  │     │  │  ├─ route.ts
@@ -302,6 +310,12 @@ web-prodi
 │  │  │     │  ├─ route.ts
 │  │  │     │  └─ [id]
 │  │  │     │     ├─ reset-password
+│  │  │     │     │  └─ route.ts
+│  │  │     │     └─ route.ts
+│  │  │     ├─ periode-akademik
+│  │  │     │  ├─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     ├─ aktifkan
 │  │  │     │     │  └─ route.ts
 │  │  │     │     └─ route.ts
 │  │  │     ├─ profil
@@ -649,8 +663,10 @@ web-prodi
 │  │  │  ├─ publik.ts
 │  │  │  ├─ referensi.ts
 │  │  │  └─ shared.ts
+│  │  ├─ kurikulum.ts
 │  │  ├─ pendaftaran.ts
 │  │  ├─ pengguna.ts
+│  │  ├─ periode-akademik.ts
 │  │  ├─ profil.ts
 │  │  ├─ struktur.ts
 │  │  └─ tendik.ts
@@ -688,6 +704,9 @@ web-prodi
 │  │  │  │  ├─ use-naskah-opsi.ts
 │  │  │  │  ├─ use-referensi.ts
 │  │  │  │  └─ use-semua-kode-unduh.ts
+│  │  │  ├─ kurikulum
+│  │  │  │  ├─ use-kurikulum-form.ts
+│  │  │  │  └─ use-kurikulum-list.ts
 │  │  │  ├─ pendaftaran
 │  │  │  │  ├─ use-jalur-form.ts
 │  │  │  │  ├─ use-jalur-list.ts
@@ -696,6 +715,9 @@ web-prodi
 │  │  │  ├─ pengguna
 │  │  │  │  ├─ use-pengguna-form.ts
 │  │  │  │  └─ use-pengguna-list.ts
+│  │  │  ├─ periode-akademik
+│  │  │  │  ├─ use-periode-akademik-form.ts
+│  │  │  │  └─ use-periode-akademik-list.ts
 │  │  │  ├─ profil
 │  │  │  │  └─ use-profil-form.ts
 │  │  │  ├─ sdm
@@ -770,6 +792,7 @@ web-prodi
 │     ├─ navigation.ts
 │     ├─ pendaftaran.ts
 │     ├─ pengguna.ts
+│     ├─ periode-akademik.ts
 │     ├─ prestasi.ts
 │     ├─ profil.ts
 │     ├─ riset.ts
