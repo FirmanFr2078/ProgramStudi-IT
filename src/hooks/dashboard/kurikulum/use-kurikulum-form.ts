@@ -85,7 +85,14 @@ export function useKurikulumForm(initial?: KurikulumAdmin, options?: Options) {
         nama: values.nama,
         angkatanMulai: values.angkatanMulai,
         angkatanSelesai: values.angkatanSelesai,
-        mataKuliah: values.mataKuliah.map(({ localKey: _localKey, ...rest }) => rest),
+        mataKuliah: values.mataKuliah.map((row) => ({
+          id: row.id,
+          kode: row.kode,
+          nama: row.nama,
+          sks: row.sks,
+          jenis: row.jenis,
+          semester: row.semester,
+        })),
       }
 
       const url = isEditing ? `/api/dashboard/kurikulum/${initial?.id}` : "/api/dashboard/kurikulum"

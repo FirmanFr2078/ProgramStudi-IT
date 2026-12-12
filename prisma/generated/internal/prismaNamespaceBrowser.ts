@@ -430,10 +430,17 @@ export const Tbl_risetScalarFieldEnum = {
   id_riset: 'id_riset',
   jenis: 'jenis',
   judul: 'judul',
+  skema: 'skema',
   ketua: 'ketua',
   anggota: 'anggota',
   tahun: 'tahun',
-  sumber_dana: 'sumber_dana'
+  sumber_dana: 'sumber_dana',
+  luaran: 'luaran',
+  tampil_publik: 'tampil_publik',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_risetScalarFieldEnum = (typeof Tbl_risetScalarFieldEnum)[keyof typeof Tbl_risetScalarFieldEnum]
@@ -443,10 +450,21 @@ export const Tbl_hkiScalarFieldEnum = {
   id_hki: 'id_hki',
   judul: 'judul',
   jenis: 'jenis',
+  bidang: 'bidang',
   pencipta: 'pencipta',
   nomor: 'nomor',
+  tanggal_pengajuan: 'tanggal_pengajuan',
+  tanggal_terbit: 'tanggal_terbit',
   tahun: 'tahun',
-  status: 'status'
+  status: 'status',
+  sertifikat: 'sertifikat',
+  sertifikat_mime: 'sertifikat_mime',
+  link_verifikasi: 'link_verifikasi',
+  tampil_publik: 'tampil_publik',
+  created_by_id: 'created_by_id',
+  updated_by_id: 'updated_by_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
 } as const
 
 export type Tbl_hkiScalarFieldEnum = (typeof Tbl_hkiScalarFieldEnum)[keyof typeof Tbl_hkiScalarFieldEnum]

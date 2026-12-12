@@ -40,28 +40,61 @@ export type Tbl_hkiMinAggregateOutputType = {
   id_hki: bigint | null
   judul: string | null
   jenis: $Enums.JenisHki | null
+  bidang: string | null
   nomor: string | null
+  tanggal_pengajuan: Date | null
+  tanggal_terbit: Date | null
   tahun: number | null
   status: $Enums.StatusHki | null
+  sertifikat: string | null
+  sertifikat_mime: string | null
+  link_verifikasi: string | null
+  tampil_publik: boolean | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_hkiMaxAggregateOutputType = {
   id_hki: bigint | null
   judul: string | null
   jenis: $Enums.JenisHki | null
+  bidang: string | null
   nomor: string | null
+  tanggal_pengajuan: Date | null
+  tanggal_terbit: Date | null
   tahun: number | null
   status: $Enums.StatusHki | null
+  sertifikat: string | null
+  sertifikat_mime: string | null
+  link_verifikasi: string | null
+  tampil_publik: boolean | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_hkiCountAggregateOutputType = {
   id_hki: number
   judul: number
   jenis: number
+  bidang: number
   pencipta: number
   nomor: number
+  tanggal_pengajuan: number
+  tanggal_terbit: number
   tahun: number
   status: number
+  sertifikat: number
+  sertifikat_mime: number
+  link_verifikasi: number
+  tampil_publik: number
+  created_by_id: number
+  updated_by_id: number
+  created_at: number
+  updated_at: number
   _all: number
 }
 
@@ -80,28 +113,61 @@ export type Tbl_hkiMinAggregateInputType = {
   id_hki?: true
   judul?: true
   jenis?: true
+  bidang?: true
   nomor?: true
+  tanggal_pengajuan?: true
+  tanggal_terbit?: true
   tahun?: true
   status?: true
+  sertifikat?: true
+  sertifikat_mime?: true
+  link_verifikasi?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_hkiMaxAggregateInputType = {
   id_hki?: true
   judul?: true
   jenis?: true
+  bidang?: true
   nomor?: true
+  tanggal_pengajuan?: true
+  tanggal_terbit?: true
   tahun?: true
   status?: true
+  sertifikat?: true
+  sertifikat_mime?: true
+  link_verifikasi?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_hkiCountAggregateInputType = {
   id_hki?: true
   judul?: true
   jenis?: true
+  bidang?: true
   pencipta?: true
   nomor?: true
+  tanggal_pengajuan?: true
+  tanggal_terbit?: true
   tahun?: true
   status?: true
+  sertifikat?: true
+  sertifikat_mime?: true
+  link_verifikasi?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
   _all?: true
 }
 
@@ -195,10 +261,21 @@ export type Tbl_hkiGroupByOutputType = {
   id_hki: bigint
   judul: string
   jenis: $Enums.JenisHki
+  bidang: string | null
   pencipta: string[]
   nomor: string
+  tanggal_pengajuan: Date
+  tanggal_terbit: Date | null
   tahun: number
   status: $Enums.StatusHki
+  sertifikat: string | null
+  sertifikat_mime: string | null
+  link_verifikasi: string | null
+  tampil_publik: boolean
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date
+  updated_at: Date
   _count: Tbl_hkiCountAggregateOutputType | null
   _avg: Tbl_hkiAvgAggregateOutputType | null
   _sum: Tbl_hkiSumAggregateOutputType | null
@@ -228,20 +305,46 @@ export type tbl_hkiWhereInput = {
   id_hki?: Prisma.BigIntFilter<"tbl_hki"> | bigint | number
   judul?: Prisma.StringFilter<"tbl_hki"> | string
   jenis?: Prisma.EnumJenisHkiFilter<"tbl_hki"> | $Enums.JenisHki
+  bidang?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
   pencipta?: Prisma.StringNullableListFilter<"tbl_hki">
   nomor?: Prisma.StringFilter<"tbl_hki"> | string
+  tanggal_pengajuan?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  tanggal_terbit?: Prisma.DateTimeNullableFilter<"tbl_hki"> | Date | string | null
   tahun?: Prisma.IntFilter<"tbl_hki"> | number
   status?: Prisma.EnumStatusHkiFilter<"tbl_hki"> | $Enums.StatusHki
+  sertifikat?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  sertifikat_mime?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  link_verifikasi?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_hki"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_hkiOrderByWithRelationInput = {
   id_hki?: Prisma.SortOrder
   judul?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
+  bidang?: Prisma.SortOrderInput | Prisma.SortOrder
   pencipta?: Prisma.SortOrder
   nomor?: Prisma.SortOrder
+  tanggal_pengajuan?: Prisma.SortOrder
+  tanggal_terbit?: Prisma.SortOrderInput | Prisma.SortOrder
   tahun?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sertifikat?: Prisma.SortOrderInput | Prisma.SortOrder
+  sertifikat_mime?: Prisma.SortOrderInput | Prisma.SortOrder
+  link_verifikasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_hkiWhereUniqueInput = Prisma.AtLeast<{
@@ -252,19 +355,43 @@ export type tbl_hkiWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.tbl_hkiWhereInput | Prisma.tbl_hkiWhereInput[]
   judul?: Prisma.StringFilter<"tbl_hki"> | string
   jenis?: Prisma.EnumJenisHkiFilter<"tbl_hki"> | $Enums.JenisHki
+  bidang?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
   pencipta?: Prisma.StringNullableListFilter<"tbl_hki">
+  tanggal_pengajuan?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  tanggal_terbit?: Prisma.DateTimeNullableFilter<"tbl_hki"> | Date | string | null
   tahun?: Prisma.IntFilter<"tbl_hki"> | number
   status?: Prisma.EnumStatusHkiFilter<"tbl_hki"> | $Enums.StatusHki
+  sertifikat?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  sertifikat_mime?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  link_verifikasi?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_hki"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_hki" | "nomor">
 
 export type tbl_hkiOrderByWithAggregationInput = {
   id_hki?: Prisma.SortOrder
   judul?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
+  bidang?: Prisma.SortOrderInput | Prisma.SortOrder
   pencipta?: Prisma.SortOrder
   nomor?: Prisma.SortOrder
+  tanggal_pengajuan?: Prisma.SortOrder
+  tanggal_terbit?: Prisma.SortOrderInput | Prisma.SortOrder
   tahun?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sertifikat?: Prisma.SortOrderInput | Prisma.SortOrder
+  sertifikat_mime?: Prisma.SortOrderInput | Prisma.SortOrder
+  link_verifikasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_hkiCountOrderByAggregateInput
   _avg?: Prisma.tbl_hkiAvgOrderByAggregateInput
   _max?: Prisma.tbl_hkiMaxOrderByAggregateInput
@@ -279,90 +406,197 @@ export type tbl_hkiScalarWhereWithAggregatesInput = {
   id_hki?: Prisma.BigIntWithAggregatesFilter<"tbl_hki"> | bigint | number
   judul?: Prisma.StringWithAggregatesFilter<"tbl_hki"> | string
   jenis?: Prisma.EnumJenisHkiWithAggregatesFilter<"tbl_hki"> | $Enums.JenisHki
+  bidang?: Prisma.StringNullableWithAggregatesFilter<"tbl_hki"> | string | null
   pencipta?: Prisma.StringNullableListFilter<"tbl_hki">
   nomor?: Prisma.StringWithAggregatesFilter<"tbl_hki"> | string
+  tanggal_pengajuan?: Prisma.DateTimeWithAggregatesFilter<"tbl_hki"> | Date | string
+  tanggal_terbit?: Prisma.DateTimeNullableWithAggregatesFilter<"tbl_hki"> | Date | string | null
   tahun?: Prisma.IntWithAggregatesFilter<"tbl_hki"> | number
   status?: Prisma.EnumStatusHkiWithAggregatesFilter<"tbl_hki"> | $Enums.StatusHki
+  sertifikat?: Prisma.StringNullableWithAggregatesFilter<"tbl_hki"> | string | null
+  sertifikat_mime?: Prisma.StringNullableWithAggregatesFilter<"tbl_hki"> | string | null
+  link_verifikasi?: Prisma.StringNullableWithAggregatesFilter<"tbl_hki"> | string | null
+  tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_hki"> | boolean
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_hki"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_hki"> | string | null
+  created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_hki"> | Date | string
+  updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_hki"> | Date | string
 }
 
 export type tbl_hkiCreateInput = {
   id_hki?: bigint | number
   judul: string
   jenis: $Enums.JenisHki
+  bidang?: string | null
   pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
   nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
   tahun: number
   status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutHki_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutHki_updatedInput
 }
 
 export type tbl_hkiUncheckedCreateInput = {
   id_hki?: bigint | number
   judul: string
   jenis: $Enums.JenisHki
+  bidang?: string | null
   pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
   nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
   tahun: number
   status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_hkiUpdateInput = {
   id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   judul?: Prisma.StringFieldUpdateOperationsInput | string
   jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
   nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutHki_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutHki_updatedNestedInput
 }
 
 export type tbl_hkiUncheckedUpdateInput = {
   id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   judul?: Prisma.StringFieldUpdateOperationsInput | string
   jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
   nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_hkiCreateManyInput = {
   id_hki?: bigint | number
   judul: string
   jenis: $Enums.JenisHki
+  bidang?: string | null
   pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
   nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
   tahun: number
   status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_hkiUpdateManyMutationInput = {
   id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   judul?: Prisma.StringFieldUpdateOperationsInput | string
   jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
   nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_hkiUncheckedUpdateManyInput = {
   id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   judul?: Prisma.StringFieldUpdateOperationsInput | string
   jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
   nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_hkiListRelationFilter = {
+  every?: Prisma.tbl_hkiWhereInput
+  some?: Prisma.tbl_hkiWhereInput
+  none?: Prisma.tbl_hkiWhereInput
+}
+
+export type tbl_hkiOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_hkiCountOrderByAggregateInput = {
   id_hki?: Prisma.SortOrder
   judul?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
+  bidang?: Prisma.SortOrder
   pencipta?: Prisma.SortOrder
   nomor?: Prisma.SortOrder
+  tanggal_pengajuan?: Prisma.SortOrder
+  tanggal_terbit?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sertifikat?: Prisma.SortOrder
+  sertifikat_mime?: Prisma.SortOrder
+  link_verifikasi?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_hkiAvgOrderByAggregateInput = {
@@ -374,23 +608,129 @@ export type tbl_hkiMaxOrderByAggregateInput = {
   id_hki?: Prisma.SortOrder
   judul?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
+  bidang?: Prisma.SortOrder
   nomor?: Prisma.SortOrder
+  tanggal_pengajuan?: Prisma.SortOrder
+  tanggal_terbit?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sertifikat?: Prisma.SortOrder
+  sertifikat_mime?: Prisma.SortOrder
+  link_verifikasi?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_hkiMinOrderByAggregateInput = {
   id_hki?: Prisma.SortOrder
   judul?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
+  bidang?: Prisma.SortOrder
   nomor?: Prisma.SortOrder
+  tanggal_pengajuan?: Prisma.SortOrder
+  tanggal_terbit?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  sertifikat?: Prisma.SortOrder
+  sertifikat_mime?: Prisma.SortOrder
+  link_verifikasi?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_hkiSumOrderByAggregateInput = {
   id_hki?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
+}
+
+export type tbl_hkiCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_hkiCreateWithoutCreated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+}
+
+export type tbl_hkiCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_hkiCreateWithoutUpdated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+}
+
+export type tbl_hkiUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_hkiCreateWithoutCreated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+}
+
+export type tbl_hkiUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_hkiCreateWithoutUpdated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+}
+
+export type tbl_hkiUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_hkiCreateWithoutCreated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_hkiUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_hkiUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  disconnect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  delete?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  update?: Prisma.tbl_hkiUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_hkiUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_hkiUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_hkiUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
+}
+
+export type tbl_hkiUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_hkiCreateWithoutUpdated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_hkiUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_hkiUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  disconnect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  delete?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  update?: Prisma.tbl_hkiUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_hkiUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_hkiUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_hkiUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
+}
+
+export type tbl_hkiUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_hkiCreateWithoutCreated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_hkiUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_hkiUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  disconnect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  delete?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  update?: Prisma.tbl_hkiUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_hkiUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_hkiUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_hkiUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
+}
+
+export type tbl_hkiUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_hkiCreateWithoutUpdated_byInput[] | Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_hkiCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_hkiUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_hkiUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_hkiCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  disconnect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  delete?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  connect?: Prisma.tbl_hkiWhereUniqueInput | Prisma.tbl_hkiWhereUniqueInput[]
+  update?: Prisma.tbl_hkiUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_hkiUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_hkiUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_hkiUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
 }
 
 export type tbl_hkiCreatepenciptaInput = {
@@ -410,61 +750,453 @@ export type EnumStatusHkiFieldUpdateOperationsInput = {
   set?: $Enums.StatusHki
 }
 
+export type tbl_hkiCreateWithoutCreated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutHki_updatedInput
+}
+
+export type tbl_hkiUncheckedCreateWithoutCreated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_hkiCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_hkiCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_hkiCreateManyCreated_byInput | Prisma.tbl_hkiCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_hkiCreateWithoutUpdated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutHki_createdInput
+}
+
+export type tbl_hkiUncheckedCreateWithoutUpdated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_hkiCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_hkiCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_hkiCreateManyUpdated_byInput | Prisma.tbl_hkiCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_hkiUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_hkiUpdateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_hkiCreateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_hkiUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_hkiUpdateWithoutCreated_byInput, Prisma.tbl_hkiUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_hkiUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_hkiScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_hkiUpdateManyMutationInput, Prisma.tbl_hkiUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_hkiScalarWhereInput = {
+  AND?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
+  OR?: Prisma.tbl_hkiScalarWhereInput[]
+  NOT?: Prisma.tbl_hkiScalarWhereInput | Prisma.tbl_hkiScalarWhereInput[]
+  id_hki?: Prisma.BigIntFilter<"tbl_hki"> | bigint | number
+  judul?: Prisma.StringFilter<"tbl_hki"> | string
+  jenis?: Prisma.EnumJenisHkiFilter<"tbl_hki"> | $Enums.JenisHki
+  bidang?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  pencipta?: Prisma.StringNullableListFilter<"tbl_hki">
+  nomor?: Prisma.StringFilter<"tbl_hki"> | string
+  tanggal_pengajuan?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  tanggal_terbit?: Prisma.DateTimeNullableFilter<"tbl_hki"> | Date | string | null
+  tahun?: Prisma.IntFilter<"tbl_hki"> | number
+  status?: Prisma.EnumStatusHkiFilter<"tbl_hki"> | $Enums.StatusHki
+  sertifikat?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  sertifikat_mime?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  link_verifikasi?: Prisma.StringNullableFilter<"tbl_hki"> | string | null
+  tampil_publik?: Prisma.BoolFilter<"tbl_hki"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_hki"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_hki"> | Date | string
+}
+
+export type tbl_hkiUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_hkiUpdateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_hkiCreateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_hkiUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_hkiWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_hkiUpdateWithoutUpdated_byInput, Prisma.tbl_hkiUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_hkiUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_hkiScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_hkiUpdateManyMutationInput, Prisma.tbl_hkiUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_hkiCreateManyCreated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_hkiCreateManyUpdated_byInput = {
+  id_hki?: bigint | number
+  judul: string
+  jenis: $Enums.JenisHki
+  bidang?: string | null
+  pencipta?: Prisma.tbl_hkiCreatepenciptaInput | string[]
+  nomor: string
+  tanggal_pengajuan: Date | string
+  tanggal_terbit?: Date | string | null
+  tahun: number
+  status: $Enums.StatusHki
+  sertifikat?: string | null
+  sertifikat_mime?: string | null
+  link_verifikasi?: string | null
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_hkiUpdateWithoutCreated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutHki_updatedNestedInput
+}
+
+export type tbl_hkiUncheckedUpdateWithoutCreated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_hkiUncheckedUpdateManyWithoutCreated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_hkiUpdateWithoutUpdated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutHki_createdNestedInput
+}
+
+export type tbl_hkiUncheckedUpdateWithoutUpdated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_hkiUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_hki?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  jenis?: Prisma.EnumJenisHkiFieldUpdateOperationsInput | $Enums.JenisHki
+  bidang?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pencipta?: Prisma.tbl_hkiUpdatepenciptaInput | string[]
+  nomor?: Prisma.StringFieldUpdateOperationsInput | string
+  tanggal_pengajuan?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tanggal_terbit?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusHkiFieldUpdateOperationsInput | $Enums.StatusHki
+  sertifikat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sertifikat_mime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  link_verifikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type tbl_hkiSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_hki?: boolean
   judul?: boolean
   jenis?: boolean
+  bidang?: boolean
   pencipta?: boolean
   nomor?: boolean
+  tanggal_pengajuan?: boolean
+  tanggal_terbit?: boolean
   tahun?: boolean
   status?: boolean
+  sertifikat?: boolean
+  sertifikat_mime?: boolean
+  link_verifikasi?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_hki"]>
 
 export type tbl_hkiSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_hki?: boolean
   judul?: boolean
   jenis?: boolean
+  bidang?: boolean
   pencipta?: boolean
   nomor?: boolean
+  tanggal_pengajuan?: boolean
+  tanggal_terbit?: boolean
   tahun?: boolean
   status?: boolean
+  sertifikat?: boolean
+  sertifikat_mime?: boolean
+  link_verifikasi?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_hki"]>
 
 export type tbl_hkiSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_hki?: boolean
   judul?: boolean
   jenis?: boolean
+  bidang?: boolean
   pencipta?: boolean
   nomor?: boolean
+  tanggal_pengajuan?: boolean
+  tanggal_terbit?: boolean
   tahun?: boolean
   status?: boolean
+  sertifikat?: boolean
+  sertifikat_mime?: boolean
+  link_verifikasi?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_hki"]>
 
 export type tbl_hkiSelectScalar = {
   id_hki?: boolean
   judul?: boolean
   jenis?: boolean
+  bidang?: boolean
   pencipta?: boolean
   nomor?: boolean
+  tanggal_pengajuan?: boolean
+  tanggal_terbit?: boolean
   tahun?: boolean
   status?: boolean
+  sertifikat?: boolean
+  sertifikat_mime?: boolean
+  link_verifikasi?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
 }
 
-export type tbl_hkiOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_hki" | "judul" | "jenis" | "pencipta" | "nomor" | "tahun" | "status", ExtArgs["result"]["tbl_hki"]>
+export type tbl_hkiOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_hki" | "judul" | "jenis" | "bidang" | "pencipta" | "nomor" | "tanggal_pengajuan" | "tanggal_terbit" | "tahun" | "status" | "sertifikat" | "sertifikat_mime" | "link_verifikasi" | "tampil_publik" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_hki"]>
+export type tbl_hkiInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
+}
+export type tbl_hkiIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
+}
+export type tbl_hkiIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_hki$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_hki$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_hkiPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_hki"
-  objects: {}
+  objects: {
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_hki: bigint
     judul: string
     jenis: $Enums.JenisHki
+    bidang: string | null
     pencipta: string[]
     nomor: string
+    tanggal_pengajuan: Date
+    tanggal_terbit: Date | null
     tahun: number
     status: $Enums.StatusHki
+    sertifikat: string | null
+    sertifikat_mime: string | null
+    link_verifikasi: string | null
+    tampil_publik: boolean
+    created_by_id: string | null
+    updated_by_id: string | null
+    created_at: Date
+    updated_at: Date
   }, ExtArgs["result"]["tbl_hki"]>
   composites: {}
 }
@@ -859,6 +1591,8 @@ readonly fields: tbl_hkiFieldRefs;
  */
 export interface Prisma__tbl_hkiClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  created_by<T extends Prisma.tbl_hki$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_hki$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_hki$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_hki$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -891,10 +1625,21 @@ export interface tbl_hkiFieldRefs {
   readonly id_hki: Prisma.FieldRef<"tbl_hki", 'BigInt'>
   readonly judul: Prisma.FieldRef<"tbl_hki", 'String'>
   readonly jenis: Prisma.FieldRef<"tbl_hki", 'JenisHki'>
+  readonly bidang: Prisma.FieldRef<"tbl_hki", 'String'>
   readonly pencipta: Prisma.FieldRef<"tbl_hki", 'String[]'>
   readonly nomor: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly tanggal_pengajuan: Prisma.FieldRef<"tbl_hki", 'DateTime'>
+  readonly tanggal_terbit: Prisma.FieldRef<"tbl_hki", 'DateTime'>
   readonly tahun: Prisma.FieldRef<"tbl_hki", 'Int'>
   readonly status: Prisma.FieldRef<"tbl_hki", 'StatusHki'>
+  readonly sertifikat: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly sertifikat_mime: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly link_verifikasi: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly tampil_publik: Prisma.FieldRef<"tbl_hki", 'Boolean'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_hki", 'String'>
+  readonly created_at: Prisma.FieldRef<"tbl_hki", 'DateTime'>
+  readonly updated_at: Prisma.FieldRef<"tbl_hki", 'DateTime'>
 }
     
 
@@ -911,6 +1656,10 @@ export type tbl_hkiFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
   /**
    * Filter, which tbl_hki to fetch.
    */
@@ -930,6 +1679,10 @@ export type tbl_hkiFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_hki to fetch.
    */
   where: Prisma.tbl_hkiWhereUniqueInput
@@ -947,6 +1700,10 @@ export type tbl_hkiFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
   /**
    * Filter, which tbl_hki to fetch.
    */
@@ -996,6 +1753,10 @@ export type tbl_hkiFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_hki to fetch.
    */
   where?: Prisma.tbl_hkiWhereInput
@@ -1043,6 +1804,10 @@ export type tbl_hkiFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
   /**
    * Filter, which tbl_hkis to fetch.
    */
@@ -1092,6 +1857,10 @@ export type tbl_hkiCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_hki.
    */
   data: Prisma.XOR<Prisma.tbl_hkiCreateInput, Prisma.tbl_hkiUncheckedCreateInput>
@@ -1125,6 +1894,10 @@ export type tbl_hkiCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.tbl_hkiCreateManyInput | Prisma.tbl_hkiCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1139,6 +1912,10 @@ export type tbl_hkiUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_hki.
    */
@@ -1191,6 +1968,10 @@ export type tbl_hkiUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many tbl_hkis to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1205,6 +1986,10 @@ export type tbl_hkiUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_hki to update in case it exists.
    */
@@ -1232,6 +2017,10 @@ export type tbl_hkiDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
+  /**
    * Filter which tbl_hki to delete.
    */
   where: Prisma.tbl_hkiWhereUniqueInput
@@ -1252,6 +2041,44 @@ export type tbl_hkiDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * tbl_hki.created_by
+ */
+export type tbl_hki$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_hki.updated_by
+ */
+export type tbl_hki$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_hki without action
  */
 export type tbl_hkiDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1263,4 +2090,8 @@ export type tbl_hkiDefaultArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the tbl_hki
    */
   omit?: Prisma.tbl_hkiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_hkiInclude<ExtArgs> | null
 }

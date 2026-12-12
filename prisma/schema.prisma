@@ -60,6 +60,10 @@ model tbl_profiles {
   kurikulum_updated tbl_kurikulum[]             @relation("KurikulumUpdatedBy")
   jadwal_created    tbl_jadwal[]                @relation("JadwalCreatedBy")
   jadwal_updated    tbl_jadwal[]                @relation("JadwalUpdatedBy")
+  riset_created     tbl_riset[]                 @relation("RisetCreatedBy")
+  riset_updated     tbl_riset[]                 @relation("RisetUpdatedBy")
+  hki_created       tbl_hki[]                   @relation("HkiCreatedBy")
+  hki_updated       tbl_hki[]                   @relation("HkiUpdatedBy")
 
   created_at DateTime @default(now()) @db.Timestamptz(6)
   updated_at DateTime @updatedAt @db.Timestamptz(6)
@@ -584,10 +588,24 @@ model tbl_riset {
   id_riset    BigInt     @id @default(autoincrement())
   jenis       JenisRiset
   judul       String     @db.VarChar(250)
+  skema       String     @db.VarChar(150) // mis. "Penelitian Dasar", "PKM Reguler" -- beda konsep dari sumber_dana
   ketua       String     @db.VarChar(150)
   anggota     String[]
   tahun       Int
   sumber_dana String     @db.VarChar(150)
+  luaran      String[] // bukti hasil, teks bebas (mis. "Jurnal SINTA 2 - JOIN Vol 5 No 1, https://...")
+
+  tampil_publik Boolean @default(false)
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("RisetCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("RisetUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@index([jenis])
+  @@index([tahun])
 }
 
 enum JenisHki {
@@ -604,13 +622,32 @@ enum StatusHki {
 }
 
 model tbl_hki {
-  id_hki   BigInt    @id @default(autoincrement())
-  judul    String    @db.VarChar(250)
-  jenis    JenisHki
-  pencipta String[]
-  nomor    String    @unique @db.VarChar(100) // nomor pendaftaran/sertifikat
-  tahun    Int
-  status   StatusHki
+  id_hki            BigInt    @id @default(autoincrement())
+  judul             String    @db.VarChar(250)
+  jenis             JenisHki
+  bidang            String?   @db.VarChar(100) // sub-kategori/lingkup ciptaan, teks bebas (mis. "Program Komputer", "Modul Ajar") -- khususnya relevan utk Hak Cipta
+  pencipta          String[]
+  nomor             String    @unique @db.VarChar(100) // nomor permohonan/pendaftaran
+  tanggal_pengajuan DateTime  @db.Date
+  tanggal_terbit    DateTime? @db.Date // kosong = masih Dalam Proses
+  tahun             Int // tahun pengajuan -- dipakai filter cepat di landing
+  status            StatusHki
+
+  sertifikat      String? @db.VarChar(255) // path bucket "documents", file sertifikat (PDF/gambar)
+  sertifikat_mime String? @db.VarChar(100)
+  link_verifikasi String? @db.VarChar(255) // link cek keaslian di PDKI (pdki-indonesia.dgip.go.id)
+
+  tampil_publik Boolean @default(false)
+
+  created_by_id String?       @db.Uuid
+  created_by    tbl_profiles? @relation("HkiCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)
+  updated_by_id String?       @db.Uuid
+  updated_by    tbl_profiles? @relation("HkiUpdatedBy", fields: [updated_by_id], references: [id_profile], onDelete: SetNull)
+  created_at    DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime      @updatedAt @db.Timestamptz(6)
+
+  @@index([jenis])
+  @@index([tahun])
 }
 
 // ============================================================

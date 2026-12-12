@@ -40,28 +40,47 @@ export type Tbl_risetMinAggregateOutputType = {
   id_riset: bigint | null
   jenis: $Enums.JenisRiset | null
   judul: string | null
+  skema: string | null
   ketua: string | null
   tahun: number | null
   sumber_dana: string | null
+  tampil_publik: boolean | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_risetMaxAggregateOutputType = {
   id_riset: bigint | null
   jenis: $Enums.JenisRiset | null
   judul: string | null
+  skema: string | null
   ketua: string | null
   tahun: number | null
   sumber_dana: string | null
+  tampil_publik: boolean | null
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date | null
+  updated_at: Date | null
 }
 
 export type Tbl_risetCountAggregateOutputType = {
   id_riset: number
   jenis: number
   judul: number
+  skema: number
   ketua: number
   anggota: number
   tahun: number
   sumber_dana: number
+  luaran: number
+  tampil_publik: number
+  created_by_id: number
+  updated_by_id: number
+  created_at: number
+  updated_at: number
   _all: number
 }
 
@@ -80,28 +99,47 @@ export type Tbl_risetMinAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  skema?: true
   ketua?: true
   tahun?: true
   sumber_dana?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_risetMaxAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  skema?: true
   ketua?: true
   tahun?: true
   sumber_dana?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
 }
 
 export type Tbl_risetCountAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  skema?: true
   ketua?: true
   anggota?: true
   tahun?: true
   sumber_dana?: true
+  luaran?: true
+  tampil_publik?: true
+  created_by_id?: true
+  updated_by_id?: true
+  created_at?: true
+  updated_at?: true
   _all?: true
 }
 
@@ -195,10 +233,17 @@ export type Tbl_risetGroupByOutputType = {
   id_riset: bigint
   jenis: $Enums.JenisRiset
   judul: string
+  skema: string
   ketua: string
   anggota: string[]
   tahun: number
   sumber_dana: string
+  luaran: string[]
+  tampil_publik: boolean
+  created_by_id: string | null
+  updated_by_id: string | null
+  created_at: Date
+  updated_at: Date
   _count: Tbl_risetCountAggregateOutputType | null
   _avg: Tbl_risetAvgAggregateOutputType | null
   _sum: Tbl_risetSumAggregateOutputType | null
@@ -228,20 +273,38 @@ export type tbl_risetWhereInput = {
   id_riset?: Prisma.BigIntFilter<"tbl_riset"> | bigint | number
   jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringFilter<"tbl_riset"> | string
+  skema?: Prisma.StringFilter<"tbl_riset"> | string
   ketua?: Prisma.StringFilter<"tbl_riset"> | string
   anggota?: Prisma.StringNullableListFilter<"tbl_riset">
   tahun?: Prisma.IntFilter<"tbl_riset"> | number
   sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
+  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }
 
 export type tbl_risetOrderByWithRelationInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
+  luaran?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
+  created_by?: Prisma.tbl_profilesOrderByWithRelationInput
+  updated_by?: Prisma.tbl_profilesOrderByWithRelationInput
 }
 
 export type tbl_risetWhereUniqueInput = Prisma.AtLeast<{
@@ -251,20 +314,36 @@ export type tbl_risetWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.tbl_risetWhereInput | Prisma.tbl_risetWhereInput[]
   jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringFilter<"tbl_riset"> | string
+  skema?: Prisma.StringFilter<"tbl_riset"> | string
   ketua?: Prisma.StringFilter<"tbl_riset"> | string
   anggota?: Prisma.StringNullableListFilter<"tbl_riset">
   tahun?: Prisma.IntFilter<"tbl_riset"> | number
   sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
+  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+  created_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
+  updated_by?: Prisma.XOR<Prisma.Tbl_profilesNullableScalarRelationFilter, Prisma.tbl_profilesWhereInput> | null
 }, "id_riset">
 
 export type tbl_risetOrderByWithAggregationInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
+  luaran?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
   _count?: Prisma.tbl_risetCountOrderByAggregateInput
   _avg?: Prisma.tbl_risetAvgOrderByAggregateInput
   _max?: Prisma.tbl_risetMaxOrderByAggregateInput
@@ -279,90 +358,161 @@ export type tbl_risetScalarWhereWithAggregatesInput = {
   id_riset?: Prisma.BigIntWithAggregatesFilter<"tbl_riset"> | bigint | number
   jenis?: Prisma.EnumJenisRisetWithAggregatesFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
+  skema?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
   ketua?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
   anggota?: Prisma.StringNullableListFilter<"tbl_riset">
   tahun?: Prisma.IntWithAggregatesFilter<"tbl_riset"> | number
   sumber_dana?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
+  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_riset"> | boolean
+  created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_riset"> | string | null
+  updated_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_riset"> | string | null
+  created_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_riset"> | Date | string
+  updated_at?: Prisma.DateTimeWithAggregatesFilter<"tbl_riset"> | Date | string
 }
 
 export type tbl_risetCreateInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
+  skema: string
   ketua: string
   anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
   tahun: number
   sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_createdInput
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_updatedInput
 }
 
 export type tbl_risetUncheckedCreateInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
+  skema: string
   ketua: string
   anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
   tahun: number
   sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_risetUpdateInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
   anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_createdNestedInput
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_updatedNestedInput
 }
 
 export type tbl_risetUncheckedUpdateInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
   anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_risetCreateManyInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
+  skema: string
   ketua: string
   anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
   tahun: number
   sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
 }
 
 export type tbl_risetUpdateManyMutationInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
   anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type tbl_risetUncheckedUpdateManyInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
   anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
   sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type Tbl_risetListRelationFilter = {
+  every?: Prisma.tbl_risetWhereInput
+  some?: Prisma.tbl_risetWhereInput
+  none?: Prisma.tbl_risetWhereInput
+}
+
+export type tbl_risetOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type tbl_risetCountOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
+  luaran?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_risetAvgOrderByAggregateInput = {
@@ -374,18 +524,30 @@ export type tbl_risetMaxOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_risetMinOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
   sumber_dana?: Prisma.SortOrder
+  tampil_publik?: Prisma.SortOrder
+  created_by_id?: Prisma.SortOrder
+  updated_by_id?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
+  updated_at?: Prisma.SortOrder
 }
 
 export type tbl_risetSumOrderByAggregateInput = {
@@ -393,7 +555,95 @@ export type tbl_risetSumOrderByAggregateInput = {
   tahun?: Prisma.SortOrder
 }
 
+export type tbl_risetCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_risetCreateWithoutCreated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput | Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+}
+
+export type tbl_risetCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_risetCreateWithoutUpdated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+}
+
+export type tbl_risetUncheckedCreateNestedManyWithoutCreated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_risetCreateWithoutCreated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput | Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyCreated_byInputEnvelope
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+}
+
+export type tbl_risetUncheckedCreateNestedManyWithoutUpdated_byInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_risetCreateWithoutUpdated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyUpdated_byInputEnvelope
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+}
+
+export type tbl_risetUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_risetCreateWithoutCreated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput | Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_risetUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_risetUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  disconnect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  delete?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  update?: Prisma.tbl_risetUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_risetUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_risetUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_risetUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+}
+
+export type tbl_risetUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_risetCreateWithoutUpdated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_risetUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_risetUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  disconnect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  delete?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  update?: Prisma.tbl_risetUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_risetUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_risetUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_risetUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+}
+
+export type tbl_risetUncheckedUpdateManyWithoutCreated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput> | Prisma.tbl_risetCreateWithoutCreated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput | Prisma.tbl_risetCreateOrConnectWithoutCreated_byInput[]
+  upsert?: Prisma.tbl_risetUpsertWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_risetUpsertWithWhereUniqueWithoutCreated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyCreated_byInputEnvelope
+  set?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  disconnect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  delete?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  update?: Prisma.tbl_risetUpdateWithWhereUniqueWithoutCreated_byInput | Prisma.tbl_risetUpdateWithWhereUniqueWithoutCreated_byInput[]
+  updateMany?: Prisma.tbl_risetUpdateManyWithWhereWithoutCreated_byInput | Prisma.tbl_risetUpdateManyWithWhereWithoutCreated_byInput[]
+  deleteMany?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+}
+
+export type tbl_risetUncheckedUpdateManyWithoutUpdated_byNestedInput = {
+  create?: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput> | Prisma.tbl_risetCreateWithoutUpdated_byInput[] | Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput[]
+  connectOrCreate?: Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput | Prisma.tbl_risetCreateOrConnectWithoutUpdated_byInput[]
+  upsert?: Prisma.tbl_risetUpsertWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_risetUpsertWithWhereUniqueWithoutUpdated_byInput[]
+  createMany?: Prisma.tbl_risetCreateManyUpdated_byInputEnvelope
+  set?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  disconnect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  delete?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  connect?: Prisma.tbl_risetWhereUniqueInput | Prisma.tbl_risetWhereUniqueInput[]
+  update?: Prisma.tbl_risetUpdateWithWhereUniqueWithoutUpdated_byInput | Prisma.tbl_risetUpdateWithWhereUniqueWithoutUpdated_byInput[]
+  updateMany?: Prisma.tbl_risetUpdateManyWithWhereWithoutUpdated_byInput | Prisma.tbl_risetUpdateManyWithWhereWithoutUpdated_byInput[]
+  deleteMany?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+}
+
 export type tbl_risetCreateanggotaInput = {
+  set: string[]
+}
+
+export type tbl_risetCreateluaranInput = {
   set: string[]
 }
 
@@ -406,61 +656,386 @@ export type tbl_risetUpdateanggotaInput = {
   push?: string | string[]
 }
 
+export type tbl_risetUpdateluaranInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type tbl_risetCreateWithoutCreated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  updated_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_updatedInput
+}
+
+export type tbl_risetUncheckedCreateWithoutCreated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_risetCreateOrConnectWithoutCreated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_risetCreateManyCreated_byInputEnvelope = {
+  data: Prisma.tbl_risetCreateManyCreated_byInput | Prisma.tbl_risetCreateManyCreated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_risetCreateWithoutUpdated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  created_by?: Prisma.tbl_profilesCreateNestedOneWithoutRiset_createdInput
+}
+
+export type tbl_risetUncheckedCreateWithoutUpdated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_risetCreateOrConnectWithoutUpdated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  create: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_risetCreateManyUpdated_byInputEnvelope = {
+  data: Prisma.tbl_risetCreateManyUpdated_byInput | Prisma.tbl_risetCreateManyUpdated_byInput[]
+  skipDuplicates?: boolean
+}
+
+export type tbl_risetUpsertWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_risetUpdateWithoutCreated_byInput, Prisma.tbl_risetUncheckedUpdateWithoutCreated_byInput>
+  create: Prisma.XOR<Prisma.tbl_risetCreateWithoutCreated_byInput, Prisma.tbl_risetUncheckedCreateWithoutCreated_byInput>
+}
+
+export type tbl_risetUpdateWithWhereUniqueWithoutCreated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_risetUpdateWithoutCreated_byInput, Prisma.tbl_risetUncheckedUpdateWithoutCreated_byInput>
+}
+
+export type tbl_risetUpdateManyWithWhereWithoutCreated_byInput = {
+  where: Prisma.tbl_risetScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_risetUpdateManyMutationInput, Prisma.tbl_risetUncheckedUpdateManyWithoutCreated_byInput>
+}
+
+export type tbl_risetScalarWhereInput = {
+  AND?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+  OR?: Prisma.tbl_risetScalarWhereInput[]
+  NOT?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
+  id_riset?: Prisma.BigIntFilter<"tbl_riset"> | bigint | number
+  jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
+  judul?: Prisma.StringFilter<"tbl_riset"> | string
+  skema?: Prisma.StringFilter<"tbl_riset"> | string
+  ketua?: Prisma.StringFilter<"tbl_riset"> | string
+  anggota?: Prisma.StringNullableListFilter<"tbl_riset">
+  tahun?: Prisma.IntFilter<"tbl_riset"> | number
+  sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
+  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
+  created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  updated_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
+  created_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"tbl_riset"> | Date | string
+}
+
+export type tbl_risetUpsertWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  update: Prisma.XOR<Prisma.tbl_risetUpdateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedUpdateWithoutUpdated_byInput>
+  create: Prisma.XOR<Prisma.tbl_risetCreateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedCreateWithoutUpdated_byInput>
+}
+
+export type tbl_risetUpdateWithWhereUniqueWithoutUpdated_byInput = {
+  where: Prisma.tbl_risetWhereUniqueInput
+  data: Prisma.XOR<Prisma.tbl_risetUpdateWithoutUpdated_byInput, Prisma.tbl_risetUncheckedUpdateWithoutUpdated_byInput>
+}
+
+export type tbl_risetUpdateManyWithWhereWithoutUpdated_byInput = {
+  where: Prisma.tbl_risetScalarWhereInput
+  data: Prisma.XOR<Prisma.tbl_risetUpdateManyMutationInput, Prisma.tbl_risetUncheckedUpdateManyWithoutUpdated_byInput>
+}
+
+export type tbl_risetCreateManyCreated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  updated_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_risetCreateManyUpdated_byInput = {
+  id_riset?: bigint | number
+  jenis: $Enums.JenisRiset
+  judul: string
+  skema: string
+  ketua: string
+  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  tahun: number
+  sumber_dana: string
+  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  tampil_publik?: boolean
+  created_by_id?: string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type tbl_risetUpdateWithoutCreated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_updatedNestedInput
+}
+
+export type tbl_risetUncheckedUpdateWithoutCreated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_risetUncheckedUpdateManyWithoutCreated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_risetUpdateWithoutUpdated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.tbl_profilesUpdateOneWithoutRiset_createdNestedInput
+}
+
+export type tbl_risetUncheckedUpdateWithoutUpdated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type tbl_risetUncheckedUpdateManyWithoutUpdated_byInput = {
+  id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  ketua?: Prisma.StringFieldUpdateOperationsInput | string
+  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  tahun?: Prisma.IntFieldUpdateOperationsInput | number
+  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
+  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 
 
 export type tbl_risetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  skema?: boolean
   ketua?: boolean
   anggota?: boolean
   tahun?: boolean
   sumber_dana?: boolean
+  luaran?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_riset"]>
 
 export type tbl_risetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  skema?: boolean
   ketua?: boolean
   anggota?: boolean
   tahun?: boolean
   sumber_dana?: boolean
+  luaran?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_riset"]>
 
 export type tbl_risetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  skema?: boolean
   ketua?: boolean
   anggota?: boolean
   tahun?: boolean
   sumber_dana?: boolean
+  luaran?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
 }, ExtArgs["result"]["tbl_riset"]>
 
 export type tbl_risetSelectScalar = {
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  skema?: boolean
   ketua?: boolean
   anggota?: boolean
   tahun?: boolean
   sumber_dana?: boolean
+  luaran?: boolean
+  tampil_publik?: boolean
+  created_by_id?: boolean
+  updated_by_id?: boolean
+  created_at?: boolean
+  updated_at?: boolean
 }
 
-export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "ketua" | "anggota" | "tahun" | "sumber_dana", ExtArgs["result"]["tbl_riset"]>
+export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "skema" | "ketua" | "anggota" | "tahun" | "sumber_dana" | "luaran" | "tampil_publik" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_riset"]>
+export type tbl_risetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
+}
+export type tbl_risetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
+}
+export type tbl_risetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
+  updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
+}
 
 export type $tbl_risetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "tbl_riset"
-  objects: {}
+  objects: {
+    created_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+    updated_by: Prisma.$tbl_profilesPayload<ExtArgs> | null
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id_riset: bigint
     jenis: $Enums.JenisRiset
     judul: string
+    skema: string
     ketua: string
     anggota: string[]
     tahun: number
     sumber_dana: string
+    luaran: string[]
+    tampil_publik: boolean
+    created_by_id: string | null
+    updated_by_id: string | null
+    created_at: Date
+    updated_at: Date
   }, ExtArgs["result"]["tbl_riset"]>
   composites: {}
 }
@@ -855,6 +1430,8 @@ readonly fields: tbl_risetFieldRefs;
  */
 export interface Prisma__tbl_risetClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  created_by<T extends Prisma.tbl_riset$created_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_riset$created_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  updated_by<T extends Prisma.tbl_riset$updated_byArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tbl_riset$updated_byArgs<ExtArgs>>): Prisma.Prisma__tbl_profilesClient<runtime.Types.Result.GetResult<Prisma.$tbl_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -887,10 +1464,17 @@ export interface tbl_risetFieldRefs {
   readonly id_riset: Prisma.FieldRef<"tbl_riset", 'BigInt'>
   readonly jenis: Prisma.FieldRef<"tbl_riset", 'JenisRiset'>
   readonly judul: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly skema: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly ketua: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly anggota: Prisma.FieldRef<"tbl_riset", 'String[]'>
   readonly tahun: Prisma.FieldRef<"tbl_riset", 'Int'>
   readonly sumber_dana: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly luaran: Prisma.FieldRef<"tbl_riset", 'String[]'>
+  readonly tampil_publik: Prisma.FieldRef<"tbl_riset", 'Boolean'>
+  readonly created_by_id: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly updated_by_id: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly created_at: Prisma.FieldRef<"tbl_riset", 'DateTime'>
+  readonly updated_at: Prisma.FieldRef<"tbl_riset", 'DateTime'>
 }
     
 
@@ -907,6 +1491,10 @@ export type tbl_risetFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
   /**
    * Filter, which tbl_riset to fetch.
    */
@@ -926,6 +1514,10 @@ export type tbl_risetFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_riset to fetch.
    */
   where: Prisma.tbl_risetWhereUniqueInput
@@ -943,6 +1535,10 @@ export type tbl_risetFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
   /**
    * Filter, which tbl_riset to fetch.
    */
@@ -992,6 +1588,10 @@ export type tbl_risetFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
+  /**
    * Filter, which tbl_riset to fetch.
    */
   where?: Prisma.tbl_risetWhereInput
@@ -1039,6 +1639,10 @@ export type tbl_risetFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
   /**
    * Filter, which tbl_risets to fetch.
    */
@@ -1088,6 +1692,10 @@ export type tbl_risetCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
+  /**
    * The data needed to create a tbl_riset.
    */
   data: Prisma.XOR<Prisma.tbl_risetCreateInput, Prisma.tbl_risetUncheckedCreateInput>
@@ -1121,6 +1729,10 @@ export type tbl_risetCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    */
   data: Prisma.tbl_risetCreateManyInput | Prisma.tbl_risetCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1135,6 +1747,10 @@ export type tbl_risetUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
   /**
    * The data needed to update a tbl_riset.
    */
@@ -1187,6 +1803,10 @@ export type tbl_risetUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many tbl_risets to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1201,6 +1821,10 @@ export type tbl_risetUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
   /**
    * The filter to search for the tbl_riset to update in case it exists.
    */
@@ -1228,6 +1852,10 @@ export type tbl_risetDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
+  /**
    * Filter which tbl_riset to delete.
    */
   where: Prisma.tbl_risetWhereUniqueInput
@@ -1248,6 +1876,44 @@ export type tbl_risetDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * tbl_riset.created_by
+ */
+export type tbl_riset$created_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
+ * tbl_riset.updated_by
+ */
+export type tbl_riset$updated_byArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the tbl_profiles
+   */
+  select?: Prisma.tbl_profilesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the tbl_profiles
+   */
+  omit?: Prisma.tbl_profilesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_profilesInclude<ExtArgs> | null
+  where?: Prisma.tbl_profilesWhereInput
+}
+
+/**
  * tbl_riset without action
  */
 export type tbl_risetDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1259,4 +1925,8 @@ export type tbl_risetDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the tbl_riset
    */
   omit?: Prisma.tbl_risetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.tbl_risetInclude<ExtArgs> | null
 }
