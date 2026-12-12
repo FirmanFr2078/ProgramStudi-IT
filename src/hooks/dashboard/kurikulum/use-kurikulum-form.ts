@@ -60,8 +60,8 @@ export function useKurikulumForm(initial?: KurikulumAdmin, options?: Options) {
     setValues((prev) => ({ ...prev, [key]: value }))
   }
 
-  function addMataKuliah() {
-    setValues((prev) => ({ ...prev, mataKuliah: [...prev.mataKuliah, makeMataKuliahRow()] }))
+  function addMataKuliah(semester = 1) {
+    setValues((prev) => ({ ...prev, mataKuliah: [...prev.mataKuliah, makeMataKuliahRow(semester)] }))
   }
 
   function updateMataKuliah(localKey: string, patch: Partial<MataKuliahFormRow>) {
