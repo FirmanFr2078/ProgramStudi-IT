@@ -86,7 +86,9 @@ export function MataKuliahCombobox({ value, onValueChange, fallbackLabel, disabl
       disabled={disabled || isLoading}
     >
       <ComboboxTrigger className="flex h-9 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-3 text-sm">
-        <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih mata kuliah..."} className="flex-1 text-left" />
+        <span className="flex-1 truncate text-left">
+          <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih mata kuliah..."} />
+        </span>
       </ComboboxTrigger>
       <ComboboxContent>
         <ComboboxInput placeholder="Cari kode/nama mata kuliah..." showTrigger={false} />

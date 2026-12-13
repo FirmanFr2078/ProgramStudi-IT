@@ -66,7 +66,9 @@ export function DosenCombobox({ value, onValueChange, fallbackLabel, disabled }:
       disabled={disabled || isLoading}
     >
       <ComboboxTrigger className="flex h-9 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-3 text-sm">
-        <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih dosen (opsional)"} className="flex-1 text-left" />
+        <span className="flex-1 truncate text-left">
+          <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih dosen (opsional)"} />
+        </span>
       </ComboboxTrigger>
       <ComboboxContent>
         <ComboboxInput placeholder="Cari dosen terdaftar..." showTrigger={false} />
