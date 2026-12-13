@@ -55,17 +55,17 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
     columnHelper.accessor("judul", {
       header: "Judul",
       cell: ({ row }) => (
-        <div className="max-w-xs space-y-0.5">
-          <p className="leading-snug font-medium">{row.original.judul}</p>
-          <p className="text-xs text-muted-foreground">{row.original.skema}</p>
+        <div className="space-y-0.5" title={row.original.judul}>
+          <p className="truncate leading-snug font-medium">{row.original.judul}</p>
+          <p className="truncate text-xs text-muted-foreground">{row.original.skema}</p>
         </div>
       ),
     }),
     columnHelper.accessor("ketua", {
       header: "Ketua & Anggota",
       cell: ({ row }) => (
-        <div className="space-y-0.5 text-sm">
-          <p>{row.original.ketua}</p>
+        <div className="space-y-0.5 text-sm" title={row.original.ketua}>
+          <p className="truncate">{row.original.ketua}</p>
           {row.original.anggota.length > 0 && (
             <p className="text-xs text-muted-foreground">+{row.original.anggota.length} anggota</p>
           )}
@@ -78,6 +78,11 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
     }),
     columnHelper.accessor("sumberDana", {
       header: "Sumber Dana",
+      cell: ({ row }) => (
+        <p className="truncate text-sm" title={row.original.sumberDana}>
+          {row.original.sumberDana}
+        </p>
+      ),
     }),
     columnHelper.accessor("tampilPublik", {
       header: "Tampil",

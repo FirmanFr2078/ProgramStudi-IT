@@ -35,6 +35,20 @@ import type { RisetAdmin } from "@/types"
 import { penelitianTableFeatures, type PenelitianTableFeatures } from "./data-table-features"
 import { RowDragHandleContext } from "./row-drag-handle"
 
+// table-layout: fixed butuh lebar pasti di baris header buat kolom-kolom
+// kecil (drag/checkbox/tahun/tampil/aksi) -- sisa ruangnya baru jatuh ke
+// kolom yang nggak disebut di sini (Judul). Tanpa ini, browser melebarkan
+// kolom sesuai isi terpanjang dan menimpa kolom sebelahnya.
+const COLUMN_WIDTH: Record<string, string> = {
+  drag: "w-9",
+  select: "w-9",
+  ketua: "w-48",
+  tahun: "w-20",
+  sumberDana: "w-40",
+  tampilPublik: "w-24",
+  actions: "w-12",
+}
+
 type PenelitianDataTableProps = {
   columns: ColumnDef<PenelitianTableFeatures, RisetAdmin>[]
   data: RisetAdmin[]
@@ -91,12 +105,12 @@ export function PenelitianDataTable({
         modifiers={[restrictToVerticalAxis]}
         onDragEnd={handleDragEnd}
       >
-        <Table>
+        <Table className="table-fixed">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead key={header.id} className={COLUMN_WIDTH[header.column.id]}>
                     {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                   </TableHead>
                 ))}

@@ -44,6 +44,10 @@ export function DosenCombobox({ value, onValueChange, placeholder, disabled }: D
           setOptions((result.data ?? []).map((dosen) => ({ id: dosen.id, nama: dosen.nama })))
         }
       })
+      .catch((error) => {
+        if (controller.signal.aborted) return
+        console.error("[DOSEN_COMBOBOX]", error)
+      })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false)
       })

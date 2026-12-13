@@ -62,6 +62,10 @@ export function MataKuliahCombobox({ value, onValueChange, disabled }: MataKulia
           setOptions(flat)
         }
       })
+      .catch((error) => {
+        if (controller.signal.aborted) return
+        console.error("[MATA_KULIAH_COMBOBOX]", error)
+      })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false)
       })
