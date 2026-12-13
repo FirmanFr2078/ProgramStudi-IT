@@ -9,12 +9,17 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-  ComboboxTrigger,
-  ComboboxValue,
+  createComboboxItems,
 } from "@/components/ui/combobox"
 import type { KurikulumAdmin } from "@/types"
 
-export type MataKuliahEntry = { kode: string; nama: string; semester: number; kurikulumNama: string }
+export type MataKuliahEntry = {
+  id: string
+  kode: string
+  nama: string
+  semester: number
+  kurikulumNama: string
+}
 type KurikulumListResponse = { success: boolean; data?: KurikulumAdmin[]; message?: string }
 
 function formatLabel(entry: MataKuliahEntry) {
@@ -29,15 +34,15 @@ type MataKuliahComboboxProps = {
 }
 
 /**
- * Pola "Popup" di dokumentasi Base UI Combobox: kotak yang kelihatan pas
- * TERTUTUP itu ComboboxTrigger+ComboboxValue (sama persis prinsipnya kayak
- * SelectTrigger+SelectValue) -- ComboboxInput dipindah ke DALAM popup,
- * murni jadi kotak pencarian doang. Sebelumnya ComboboxInput salah dipakai
- * sebagai kotak tertutupnya juga, itu sumber bug label nggak sinkronnya.
+ * Mata kuliah digabung dari SEMUA kurikulum sekaligus (bukan 1 kurikulum
+ * saja) -- 1 periode akademik bisa punya kelas dari angkatan dengan
+ * kurikulum berbeda. Nama kurikulum ditempel di label tiap baris.
+ *
+ * Pakai createComboboxItems (= Combobox.createItems bawaan Base UI) supaya
+ * label yang kelihatan di kotak otomatis ikut terformat -- bukan id mentah.
  */
 export function MataKuliahCombobox({ value, onValueChange, fallbackLabel, disabled }: MataKuliahComboboxProps) {
-  const [entryById, setEntryById] = useState<Map<string, MataKuliahEntry>>(new Map())
-  const [ids, setIds] = useState<string[]>([])
+  const [entries, setEntries] = useState<MataKuliahEntry[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -48,14 +53,19 @@ export function MataKuliahCombobox({ value, onValueChange, fallbackLabel, disabl
       .then((result) => {
         if (controller.signal.aborted) return
         if (result.success) {
-          const map = new Map<string, MataKuliahEntry>()
+          const flat: MataKuliahEntry[] = []
           for (const kurikulum of result.data ?? []) {
             for (const mk of kurikulum.mataKuliah) {
-              map.set(mk.id, { kode: mk.kode, nama: mk.nama, semester: mk.semester, kurikulumNama: kurikulum.nama })
+              flat.push({
+                id: mk.id,
+                kode: mk.kode,
+                nama: mk.nama,
+                semester: mk.semester,
+                kurikulumNama: kurikulum.nama,
+              })
             }
           }
-          setEntryById(map)
-          setIds([...map.keys()])
+          setEntries(flat)
         }
       })
       .catch(() => {
@@ -68,40 +78,34 @@ export function MataKuliahCombobox({ value, onValueChange, fallbackLabel, disabl
     return () => controller.abort()
   }, [])
 
-  const itemToStringValue = useMemo(
-    () => (id: string) => {
-      if (id === "") return ""
-      const entry = entryById.get(id)
-      return entry ? formatLabel(entry) : (fallbackLabel ?? id)
-    },
-    [entryById, fallbackLabel],
-  )
+  const items = useMemo(() => {
+    const source =
+      value && !entries.some((entry) => entry.id === value) && fallbackLabel
+        ? [...entries, { id: value, kode: "", nama: fallbackLabel, semester: 0, kurikulumNama: "" }]
+        : entries
+
+    return createComboboxItems(source, {
+      getValue: (entry: MataKuliahEntry) => entry.id,
+      getLabel: (entry: MataKuliahEntry) => (entry.kode ? formatLabel(entry) : entry.nama),
+    })
+  }, [entries, value, fallbackLabel])
 
   return (
     <Combobox
-      items={ids}
-      value={value}
-      onValueChange={(next) => onValueChange(next ?? "")}
-      itemToStringValue={itemToStringValue}
+      items={items}
+      value={value || null}
+      onValueChange={(next) => onValueChange((next as string | null) ?? "")}
       disabled={disabled || isLoading}
     >
-      <ComboboxTrigger className="flex h-9 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-3 text-sm">
-        <span className="flex-1 truncate text-left">
-          <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih mata kuliah..."} />
-        </span>
-      </ComboboxTrigger>
+      <ComboboxInput placeholder={isLoading ? "Memuat..." : "Cari kode/nama mata kuliah..."} />
       <ComboboxContent>
-        <ComboboxInput placeholder="Cari kode/nama mata kuliah..." showTrigger={false} />
         <ComboboxEmpty>Mata kuliah tidak ditemukan.</ComboboxEmpty>
         <ComboboxList>
-          {(id: string) => {
-            const entry = entryById.get(id)
-            return (
-              <ComboboxItem key={id} value={id}>
-                {entry ? formatLabel(entry) : id}
-              </ComboboxItem>
-            )
-          }}
+          {(entry: MataKuliahEntry) => (
+            <ComboboxItem key={entry.id} value={entry.id}>
+              {entry.kode ? formatLabel(entry) : entry.nama}
+            </ComboboxItem>
+          )}
         </ComboboxList>
       </ComboboxContent>
     </Combobox>

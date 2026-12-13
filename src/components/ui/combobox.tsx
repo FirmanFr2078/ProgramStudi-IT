@@ -15,6 +15,15 @@ import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
 const Combobox = ComboboxPrimitive.Root
 
+/**
+ * Re-export tipis dari Combobox.createItems bawaan Base UI. Pakai ini kalau
+ * item combobox-nya objek dari API (atau array lokal), tapi kamu cuma mau
+ * simpan ID sebagai value -- combobox akan otomatis nampilin LABEL-nya di
+ * kotak input, bukan ID mentah. Tanpa ini, item berupa string/objek polos
+ * nggak pernah diformat apa-apa oleh Base UI.
+ */
+const createComboboxItems = ComboboxPrimitive.createItems
+
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
 }
@@ -279,6 +288,7 @@ function useComboboxAnchor() {
 
 export {
   Combobox,
+  createComboboxItems,
   ComboboxInput,
   ComboboxContent,
   ComboboxList,

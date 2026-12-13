@@ -9,11 +9,11 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-  ComboboxTrigger,
-  ComboboxValue,
+  createComboboxItems,
 } from "@/components/ui/combobox"
 import type { DosenAdmin } from "@/types"
 
+type DosenOption = { id: string; nama: string }
 type DosenListResponse = { success: boolean; data?: DosenAdmin[]; message?: string }
 
 type DosenComboboxProps = {
@@ -25,8 +25,7 @@ type DosenComboboxProps = {
 
 /** Pola sama dengan MataKuliahCombobox -- lihat catatan di file itu. */
 export function DosenCombobox({ value, onValueChange, fallbackLabel, disabled }: DosenComboboxProps) {
-  const [namaById, setNamaById] = useState<Map<string, string>>(new Map())
-  const [ids, setIds] = useState<string[]>([])
+  const [options, setOptions] = useState<DosenOption[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -37,9 +36,7 @@ export function DosenCombobox({ value, onValueChange, fallbackLabel, disabled }:
       .then((result) => {
         if (controller.signal.aborted) return
         if (result.success) {
-          const map = new Map((result.data ?? []).map((dosen) => [dosen.id, dosen.nama]))
-          setNamaById(map)
-          setIds([...map.keys()])
+          setOptions((result.data ?? []).map((dosen) => ({ id: dosen.id, nama: dosen.nama })))
         }
       })
       .catch(() => {
@@ -52,31 +49,35 @@ export function DosenCombobox({ value, onValueChange, fallbackLabel, disabled }:
     return () => controller.abort()
   }, [])
 
-  const itemToStringValue = useMemo(
-    () => (id: string) => (id === "" ? "" : (namaById.get(id) ?? fallbackLabel ?? id)),
-    [namaById, fallbackLabel],
-  )
+  // Kalau dosen yang lagi kepilih (data lama pas edit) belum ada di hasil
+  // fetch -- mis. masih loading -- tempel sementara pakai fallbackLabel
+  // biar kotaknya nggak sempat nampilin id mentah.
+  const items = useMemo(() => {
+    const source =
+      value && !options.some((option) => option.id === value) && fallbackLabel
+        ? [...options, { id: value, nama: fallbackLabel }]
+        : options
+
+    return createComboboxItems(source, {
+      getValue: (option: DosenOption) => option.id,
+      getLabel: (option: DosenOption) => option.nama,
+    })
+  }, [options, value, fallbackLabel])
 
   return (
     <Combobox
-      items={ids}
-      value={value}
-      onValueChange={(next) => onValueChange(next ?? "")}
-      itemToStringValue={itemToStringValue}
+      items={items}
+      value={value || null}
+      onValueChange={(next) => onValueChange((next as string | null) ?? "")}
       disabled={disabled || isLoading}
     >
-      <ComboboxTrigger className="flex h-9 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-3 text-sm">
-        <span className="flex-1 truncate text-left">
-          <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih dosen (opsional)"} />
-        </span>
-      </ComboboxTrigger>
+      <ComboboxInput placeholder={isLoading ? "Memuat..." : "Pilih dosen (opsional)"} />
       <ComboboxContent>
-        <ComboboxInput placeholder="Cari dosen terdaftar..." showTrigger={false} />
         <ComboboxEmpty>Dosen tidak ditemukan di daftar.</ComboboxEmpty>
         <ComboboxList>
-          {(id: string) => (
-            <ComboboxItem key={id} value={id}>
-              {namaById.get(id) ?? id}
+          {(option: DosenOption) => (
+            <ComboboxItem key={option.id} value={option.id}>
+              {option.nama}
             </ComboboxItem>
           )}
         </ComboboxList>
