@@ -412,7 +412,12 @@ web-prodi
 │  │  │  ├─ pendaftaran
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ penelitian
-│  │  │  │  └─ page.tsx
+│  │  │  │  ├─ page.tsx
+│  │  │  │  ├─ tambah
+│  │  │  │  │  └─ page.tsx
+│  │  │  │  └─ [id]
+│  │  │  │     └─ edit
+│  │  │  │        └─ page.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ periode-akademik
@@ -504,6 +509,7 @@ web-prodi
 │  │  │  │  ├─ columns.tsx
 │  │  │  │  ├─ data-table-features.ts
 │  │  │  │  ├─ data-table.tsx
+│  │  │  │  ├─ penelitian-form.tsx
 │  │  │  │  ├─ penelitian-list-view.tsx
 │  │  │  │  └─ row-drag-handle.tsx
 │  │  │  ├─ pengguna
@@ -772,6 +778,7 @@ web-prodi
 │  │  │  │  └─ use-profil-form.ts
 │  │  │  ├─ riset
 │  │  │  │  ├─ api.ts
+│  │  │  │  ├─ use-penelitian-form.ts
 │  │  │  │  ├─ use-penelitian-list.ts
 │  │  │  │  └─ use-pengabdian-list.ts
 │  │  │  ├─ sdm
