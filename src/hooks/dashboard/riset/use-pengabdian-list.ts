@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import type { RisetAdmin } from "@/types"
 
-import { RISET_API, risetFetch } from "./api"
+import { PENGABDIAN_API, risetFetch } from "./api"
 
 export function usePengabdianList() {
   const [data, setData] = useState<RisetAdmin[]>([])
@@ -13,7 +13,7 @@ export function usePengabdianList() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const muatInti = useCallback(() => {
-    return risetFetch<RisetAdmin[]>(`${RISET_API}/pengabdian`).then((result) => {
+    return risetFetch<RisetAdmin[]>(PENGABDIAN_API).then((result) => {
       if (result.ok) {
         setData(result.data)
         setErrorMessage(null)
@@ -36,7 +36,7 @@ export function usePengabdianList() {
   async function deletePengabdian(id: string) {
     setDeletingId(id)
     setErrorMessage(null)
-    const result = await risetFetch(`${RISET_API}/pengabdian/${id}`, { method: "DELETE" })
+    const result = await risetFetch(`${PENGABDIAN_API}/${id}`, { method: "DELETE" })
     setDeletingId(null)
 
     if (!result.ok) {
@@ -57,7 +57,7 @@ export function usePengabdianList() {
     setData(newOrder)
     setErrorMessage(null)
 
-    const result = await risetFetch(`${RISET_API}/pengabdian/urutan`, {
+    const result = await risetFetch(`${PENGABDIAN_API}/urutan`, {
       method: "PATCH",
       json: { ids: newOrder.map((item) => item.id) },
     })
