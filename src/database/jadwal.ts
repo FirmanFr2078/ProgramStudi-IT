@@ -17,7 +17,7 @@ export class JadwalReferensiError extends Error {
 }
 
 const JADWAL_ADMIN_INCLUDE = {
-  mata_kuliah: { select: { kode: true } },
+  mata_kuliah: { select: { kode: true, kurikulum: { select: { nama: true } } } },
   created_by: { select: { id_profile: true, nama: true, foto: true } },
   updated_by: { select: { id_profile: true, nama: true, foto: true } },
 } satisfies Prisma.tbl_jadwalInclude
@@ -38,6 +38,7 @@ function toJadwalAdmin(row: JadwalRow): JadwalAdmin {
     mataKuliahId: row.mata_kuliah_id !== null ? String(row.mata_kuliah_id) : null,
     mataKuliahKode: row.mata_kuliah?.kode ?? null,
     mataKuliahNama: row.mata_kuliah_nama,
+    mataKuliahKurikulumNama: row.mata_kuliah?.kurikulum.nama ?? null,
     sks: row.sks,
     kelas: row.kelas,
     dosenId: row.dosen_id !== null ? String(row.dosen_id) : null,
@@ -63,7 +64,10 @@ async function resolveReferensi(input: JadwalInput) {
 
   const [periode, mataKuliah, dosen] = await Promise.all([
     prisma.tbl_periode_akademik.findUnique({ where: { id_periode: periodeId }, select: { id_periode: true } }),
-    prisma.tbl_mata_kuliah.findUnique({ where: { id_mata_kuliah: mataKuliahId }, select: { nama: true, sks: true } }),
+    prisma.tbl_mata_kuliah.findUnique({
+      where: { id_mata_kuliah: mataKuliahId },
+      select: { nama: true, sks: true, kurikulum: { select: { nama: true } } },
+    }),
     dosenId
       ? prisma.tbl_dosen.findUnique({ where: { id_dosen: dosenId }, select: { nama: true } })
       : Promise.resolve(null),
@@ -76,13 +80,18 @@ async function resolveReferensi(input: JadwalInput) {
 
   if (Object.keys(errors).length > 0) throw new JadwalReferensiError(errors)
 
+  // Prioritas: FK dosen (kalau dipilih) > nama manual (teks bebas, dosen
+  // lintas fakultas/prodi yang belum terdaftar di tbl_dosen) > tanpa dosen.
+  const dosenNama = dosen?.nama ?? (input.dosenNamaManual ? input.dosenNamaManual : null)
+
   return {
     periodeId,
     mataKuliahId,
     mataKuliahNama: mataKuliah!.nama,
+    mataKuliahKurikulumNama: mataKuliah!.kurikulum.nama,
     sks: mataKuliah!.sks,
     dosenId,
-    dosenNama: dosen?.nama ?? null,
+    dosenNama,
   }
 }
 

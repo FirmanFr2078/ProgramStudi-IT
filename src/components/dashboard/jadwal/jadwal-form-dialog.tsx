@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import { XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -15,11 +14,11 @@ import {
 import { FormField } from "@/components/dashboard/shared/form-field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { DosenCombobox, type DosenOption } from "@/components/dashboard/shared/dosen-combobox"
+import { DosenCombobox } from "@/components/dashboard/shared/dosen-combobox"
 import { useJadwalForm } from "@/hooks/dashboard/jadwal/use-jadwal-form"
 import { HARI, type Hari, type JadwalAdmin, type PeriodeAkademikAdmin } from "@/types"
 
-import { MataKuliahCombobox, type MataKuliahOption } from "./mata-kuliah-combobox"
+import { MataKuliahCombobox } from "./mata-kuliah-combobox"
 
 type JadwalFormDialogProps = {
   open: boolean
@@ -42,20 +41,14 @@ export function JadwalFormDialog({
   const form = useJadwalForm(defaultPeriodeId, initial, { onSuccess: onSaved })
   const isEditing = Boolean(initial)
 
-  const [dosenValue, setDosenValue] = useState<DosenOption | null>(
-    initial?.dosenId ? { id: initial.dosenId, nama: initial.dosenNama ?? "" } : null,
-  )
-  const [mataKuliahValue, setMataKuliahValue] = useState<MataKuliahOption | null>(
-    initial?.mataKuliahId
-      ? {
-          id: initial.mataKuliahId,
-          kode: initial.mataKuliahKode ?? "",
-          nama: initial.mataKuliahNama,
-          semester: 0,
-          kurikulumNama: "",
-        }
-      : null,
-  )
+  const periodeItems = periodeOptions.map((periode) => ({
+    value: periode.id,
+    label: `${periode.tahunAjaran} ${periode.semester}${periode.aktif ? " \u00b7 Aktif" : ""}`,
+  }))
+
+  const mataKuliahFallback =
+    initial && initial.mataKuliahId ? `${initial.mataKuliahKode ?? ""} ${initial.mataKuliahNama}`.trim() : null
+  const dosenFallback = initial?.dosenId ? initial.dosenNama : null
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -63,7 +56,7 @@ export function JadwalFormDialog({
         <DialogHeader>
           <DialogTitle>{isEditing ? "Edit Jadwal" : "Tambah Jadwal"}</DialogTitle>
           <DialogDescription>
-            Nama &amp; SKS mata kuliah, serta nama dosen, diambil otomatis dari data yang dipilih.
+            Nama &amp; SKS mata kuliah, serta nama dosen (kalau dipilih dari daftar), diambil otomatis dari data yang dipilih.
           </DialogDescription>
         </DialogHeader>
 
@@ -71,7 +64,7 @@ export function JadwalFormDialog({
           <FormField label="Periode akademik" required error={form.fieldErrors.periodeId?.[0]}>
             <Select value={form.values.periodeId} onValueChange={(value) => value && form.setField("periodeId", value)}>
               <SelectTrigger className="w-full">
-                <SelectValue />
+                <SelectValue items={periodeItems} />
               </SelectTrigger>
               <SelectContent>
                 {periodeOptions.map((periode) => (
@@ -86,11 +79,9 @@ export function JadwalFormDialog({
 
           <FormField label="Mata kuliah" required error={form.fieldErrors.mataKuliahId?.[0]}>
             <MataKuliahCombobox
-              value={mataKuliahValue}
-              onValueChange={(value) => {
-                setMataKuliahValue(value)
-                form.setField("mataKuliahId", value?.id ?? "")
-              }}
+              value={form.values.mataKuliahId}
+              onValueChange={(id) => form.setField("mataKuliahId", id)}
+              fallbackLabel={mataKuliahFallback}
             />
           </FormField>
 
@@ -155,33 +146,49 @@ export function JadwalFormDialog({
 
           <FormField
             label="Dosen pengampu"
-            hint="Kosongkan kalau mata kuliah ini memang tanpa dosen (mis. Skripsi, KKN)."
-            error={form.fieldErrors.dosenId?.[0]}
+            hint="Kosongkan keduanya kalau mata kuliah ini memang tanpa dosen (mis. Skripsi, KKN)."
+            error={form.fieldErrors.dosenId?.[0] ?? form.fieldErrors.dosenNamaManual?.[0]}
           >
-            <div className="flex items-center gap-2">
-              <div className="flex-1">
-                <DosenCombobox
-                  value={dosenValue}
-                  onValueChange={(value) => {
-                    setDosenValue(value)
-                    form.setField("dosenId", value?.id ?? null)
-                  }}
-                />
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <div className="flex-1">
+                  <DosenCombobox
+                    value={form.values.dosenId ?? ""}
+                    onValueChange={(id) => {
+                      form.setField("dosenId", id || null)
+                      if (id) form.setField("dosenNamaManual", null)
+                    }}
+                    fallbackLabel={dosenFallback}
+                    disabled={Boolean(form.values.dosenNamaManual)}
+                  />
+                </div>
+                {form.values.dosenId && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Kosongkan dosen"
+                    onClick={() => form.setField("dosenId", null)}
+                  >
+                    <XIcon />
+                  </Button>
+                )}
               </div>
-              {dosenValue && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Kosongkan dosen"
-                  onClick={() => {
-                    setDosenValue(null)
-                    form.setField("dosenId", null)
-                  }}
-                >
-                  <XIcon />
-                </Button>
-              )}
+
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="h-px flex-1 bg-border" /> atau ketik manual <span className="h-px flex-1 bg-border" />
+              </div>
+
+              <Input
+                placeholder="mis. Cita Puspita Inayati, S.Kom. (dosen fakultas/prodi lain)"
+                value={form.values.dosenNamaManual ?? ""}
+                onChange={(event) => {
+                  const text = event.target.value
+                  form.setField("dosenNamaManual", text || null)
+                  if (text) form.setField("dosenId", null)
+                }}
+                disabled={Boolean(form.values.dosenId)}
+              />
             </div>
           </FormField>
 

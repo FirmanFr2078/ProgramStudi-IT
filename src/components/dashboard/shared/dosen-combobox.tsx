@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import {
   Combobox,
@@ -9,28 +9,24 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
 } from "@/components/ui/combobox"
 import type { DosenAdmin } from "@/types"
-
-export type DosenOption = { id: string; nama: string }
 
 type DosenListResponse = { success: boolean; data?: DosenAdmin[]; message?: string }
 
 type DosenComboboxProps = {
-  value: DosenOption | null
-  onValueChange: (value: DosenOption | null) => void
-  placeholder?: string
+  value: string
+  onValueChange: (id: string) => void
+  fallbackLabel?: string | null
   disabled?: boolean
 }
 
-/**
- * Mandiri -- fetch sendiri daftar dosen HIDUP dari /api/dashboard/sdm/dosen
- * setiap kali komponen ini dipasang. Jadi kalau seorang dosen dihapus,
- * combobox manapun yang dibuka berikutnya otomatis nggak nampilin dia lagi
- * -- tanpa perlu refresh manual dari pemanggil.
- */
-export function DosenCombobox({ value, onValueChange, placeholder, disabled }: DosenComboboxProps) {
-  const [options, setOptions] = useState<DosenOption[]>([])
+/** Pola sama dengan MataKuliahCombobox -- lihat catatan di file itu. */
+export function DosenCombobox({ value, onValueChange, fallbackLabel, disabled }: DosenComboboxProps) {
+  const [namaById, setNamaById] = useState<Map<string, string>>(new Map())
+  const [ids, setIds] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -41,12 +37,13 @@ export function DosenCombobox({ value, onValueChange, placeholder, disabled }: D
       .then((result) => {
         if (controller.signal.aborted) return
         if (result.success) {
-          setOptions((result.data ?? []).map((dosen) => ({ id: dosen.id, nama: dosen.nama })))
+          const map = new Map((result.data ?? []).map((dosen) => [dosen.id, dosen.nama]))
+          setNamaById(map)
+          setIds([...map.keys()])
         }
       })
-      .catch((error) => {
-        if (controller.signal.aborted) return
-        console.error("[DOSEN_COMBOBOX]", error)
+      .catch(() => {
+        // Diabaikan kalau akibat cleanup efek (controller.abort()).
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -55,21 +52,29 @@ export function DosenCombobox({ value, onValueChange, placeholder, disabled }: D
     return () => controller.abort()
   }, [])
 
+  const itemToStringValue = useMemo(
+    () => (id: string) => (id === "" ? "" : (namaById.get(id) ?? fallbackLabel ?? id)),
+    [namaById, fallbackLabel],
+  )
+
   return (
     <Combobox
-      items={options}
+      items={ids}
       value={value}
-      onValueChange={onValueChange}
-      itemToStringValue={(item: DosenOption) => item.nama}
+      onValueChange={(next) => onValueChange(next ?? "")}
+      itemToStringValue={itemToStringValue}
       disabled={disabled || isLoading}
     >
-      <ComboboxInput placeholder={isLoading ? "Memuat daftar dosen..." : (placeholder ?? "Pilih dosen (opsional)")} />
+      <ComboboxTrigger className="flex h-9 w-full items-center justify-between gap-1.5 rounded-lg border border-input bg-transparent px-3 text-sm">
+        <ComboboxValue placeholder={isLoading ? "Memuat..." : "Pilih dosen (opsional)"} className="flex-1 text-left" />
+      </ComboboxTrigger>
       <ComboboxContent>
-        <ComboboxEmpty>Dosen tidak ditemukan.</ComboboxEmpty>
+        <ComboboxInput placeholder="Cari dosen terdaftar..." showTrigger={false} />
+        <ComboboxEmpty>Dosen tidak ditemukan di daftar.</ComboboxEmpty>
         <ComboboxList>
-          {(item: DosenOption) => (
-            <ComboboxItem key={item.id} value={item}>
-              {item.nama}
+          {(id: string) => (
+            <ComboboxItem key={id} value={id}>
+              {namaById.get(id) ?? id}
             </ComboboxItem>
           )}
         </ComboboxList>

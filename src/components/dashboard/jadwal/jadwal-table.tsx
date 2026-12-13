@@ -83,7 +83,16 @@ export function JadwalTable() {
       <div className="flex flex-wrap items-center gap-3">
         <Select value={periodeId} onValueChange={(value) => value && selectPeriode(value)}>
           <SelectTrigger className="w-56">
-            <SelectValue placeholder={periodeId === "" ? "Memuat..." : "Filter periode"} />
+            <SelectValue
+              placeholder={periodeId === "" ? "Memuat..." : "Filter periode"}
+              items={[
+                { value: "all", label: "Semua periode" },
+                ...periodeOptions.map((periode) => ({
+                  value: periode.id,
+                  label: `${periode.tahunAjaran} ${periode.semester}${periode.aktif ? " \u00b7 Aktif" : ""}`,
+                })),
+              ]}
+            />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">Semua periode</SelectItem>
@@ -149,6 +158,7 @@ export function JadwalTable() {
                     <div className="font-medium">{item.mataKuliahNama}</div>
                     <div className="text-xs text-muted-foreground">
                       {item.mataKuliahKode ?? "—"} · {item.sks} SKS
+                      {item.mataKuliahKurikulumNama && ` · ${item.mataKuliahKurikulumNama}`}
                     </div>
                   </TableCell>
                   <TableCell className="py-3 text-center">{item.kelas}</TableCell>

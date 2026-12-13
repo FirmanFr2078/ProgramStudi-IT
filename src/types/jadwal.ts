@@ -50,8 +50,18 @@ export const jadwalInputSchema = z
     // di server, lihat catatan di src/database/jadwal.ts.
     mataKuliahId: idSchema("Mata kuliah"),
     kelas: z.string().trim().min(1, "Kelas wajib diisi").max(20, "Kelas maksimal 20 karakter"),
-    // Beneran opsional -- MK seperti Skripsi/KKN/Seminar memang tanpa dosen pengampu.
+    // Dosen punya 2 jalur yang saling meniadakan di sisi UI: pilih dari daftar
+    // (dosenId, FK ke tbl_dosen) ATAU ketik manual (dosenNamaManual, teks
+    // bebas -- buat dosen lintas fakultas/prodi yang belum terdaftar di
+    // tbl_dosen). Server memprioritaskan dosenId kalau dua-duanya kebetulan terisi.
     dosenId: optionalIdSchema("Dosen"),
+    dosenNamaManual: z
+      .string()
+      .trim()
+      .max(150, "Nama dosen maksimal 150 karakter")
+      .nullable()
+      .optional()
+      .transform((value) => (value ? value : null)),
     ruang: z.string().trim().min(1, "Ruang wajib diisi").max(50, "Ruang maksimal 50 karakter"),
   })
   .refine((value) => value.jamSelesai > value.jamMulai, {
@@ -75,6 +85,7 @@ export type JadwalAdmin = {
   mataKuliahId: string | null
   mataKuliahKode: string | null
   mataKuliahNama: string
+  mataKuliahKurikulumNama: string | null
   sks: number
   kelas: string
   dosenId: string | null

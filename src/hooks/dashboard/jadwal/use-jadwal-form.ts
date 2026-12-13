@@ -20,6 +20,7 @@ function emptyValues(periodeId: string): JadwalInput {
     mataKuliahId: "",
     kelas: "",
     dosenId: null,
+    dosenNamaManual: null,
     ruang: "",
   }
 }
@@ -41,6 +42,10 @@ export function useJadwalForm(periodeId: string, initial?: JadwalAdmin, options?
           mataKuliahId: initial.mataKuliahId ?? "",
           kelas: initial.kelas,
           dosenId: initial.dosenId,
+          // Dosen tersimpan tanpa FK -- entah karena dulu diketik manual,
+          // entah karena FK-nya kehapus -- diperlakukan sama: muncul di
+          // kolom manual, bukan dianggap error.
+          dosenNamaManual: initial.dosenId ? null : initial.dosenNama,
           ruang: initial.ruang,
         }
       : emptyValues(periodeId),
