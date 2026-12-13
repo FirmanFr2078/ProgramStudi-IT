@@ -1,30 +1,31 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 
 import type { JadwalAdmin } from "@/types"
 
-type JadwalListResponse = {
-  success: boolean
-  data?: JadwalAdmin[]
-  periodeId?: string | null
-  message?: string
-}
+type JadwalListResponse = { success: boolean; data?: JadwalAdmin[]; periodeId?: string | null; message?: string }
+type DeleteResponse = { success: boolean; message?: string }
 
-function buildUrl(id: string | null) {
-  return id ? `/api/dashboard/jadwal?periodeId=${id}` : "/api/dashboard/jadwal"
+function buildUrl(id: string) {
+  if (id === "") return "/api/dashboard/jadwal"
+  if (id === "all") return "/api/dashboard/jadwal?periodeId=all"
+  return `/api/dashboard/jadwal?periodeId=${id}`
 }
 
 export function useJadwalList() {
-  const [periodeId, setPeriodeIdState] = useState<string | null>(null)
+  // "" = belum tahu (lagi resolve periode aktif dari server), "all" = tanpa
+  // filter, selain itu id periode spesifik. SENGAJA bukan `string | null` --
+  // Select di UI wajib controlled sejak render pertama (lihat catatan di
+  // JadwalTable), dan "" tetap dianggap controlled, beda dari null/undefined.
+  const [periodeId, setPeriodeIdState] = useState("")
   const [data, setData] = useState<JadwalAdmin[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [hasLoaded, setHasLoaded] = useState(false)
 
-  // Dipanggil dari EVENT HANDLER (klik tab periode, tombol refresh, setelah
-  // delete) -- bukan dari dalam useEffect, jadi aman manggil setState langsung.
-  const fetchForPeriode = useCallback(async (id: string | null) => {
+  const fetchForPeriode = useCallback(async (id: string) => {
     setIsLoading(true)
     setErrorMessage(null)
 
@@ -37,7 +38,7 @@ export function useJadwalList() {
       }
 
       setData(result.data ?? [])
-      if (!id && result.periodeId) setPeriodeIdState(result.periodeId)
+      if (result.periodeId) setPeriodeIdState(result.periodeId)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat jadwal.")
     } finally {
@@ -45,16 +46,13 @@ export function useJadwalList() {
     }
   }, [])
 
-  // Muatan awal ditulis inline (bukan manggil fetchForPeriode() di body
-  // efek) -- pola sama dengan hook-hook sebelumnya, biar aman dari eslint
-  // react-hooks/set-state-in-effect.
-  useEffect(() => {
-    let ignore = false
-
-    fetch(buildUrl(null), { credentials: "include" })
+  const controllerRef = useState(() => new AbortController())[0]
+  if (!hasLoaded) {
+    setHasLoaded(true)
+    fetch(buildUrl(""), { credentials: "include", signal: controllerRef.signal })
       .then((response) => response.json() as Promise<JadwalListResponse>)
       .then((result) => {
-        if (ignore) return
+        if (controllerRef.signal.aborted) return
         if (!result.success) {
           setErrorMessage(result.message ?? "Gagal memuat daftar jadwal.")
         } else {
@@ -64,17 +62,19 @@ export function useJadwalList() {
         setIsLoading(false)
       })
       .catch((error) => {
-        if (ignore) return
+        if (controllerRef.signal.aborted) return
         setErrorMessage(error instanceof Error ? error.message : "Terjadi kesalahan saat memuat jadwal.")
         setIsLoading(false)
       })
+  }
 
-    return () => {
-      ignore = true
-    }
+  const upsert = useCallback((item: JadwalAdmin) => {
+    setData((prev) => {
+      const exists = prev.some((row) => row.id === item.id)
+      return exists ? prev.map((row) => (row.id === item.id ? item : row)) : [...prev, item]
+    })
   }, [])
 
-  /** Dipakai dari UI (klik tab periode lain) -- event handler, bukan efek. */
   function selectPeriode(id: string) {
     setPeriodeIdState(id)
     fetchForPeriode(id)
@@ -86,7 +86,7 @@ export function useJadwalList() {
 
     try {
       const response = await fetch(`/api/dashboard/jadwal/${id}`, { method: "DELETE", credentials: "include" })
-      const result = (await response.json()) as { success: boolean; message?: string }
+      const result = (await response.json()) as DeleteResponse
 
       if (!response.ok || !result.success) {
         throw new Error(result.message ?? "Gagal menghapus jadwal.")
@@ -100,14 +100,5 @@ export function useJadwalList() {
     }
   }
 
-  return {
-    periodeId,
-    selectPeriode,
-    data,
-    isLoading,
-    errorMessage,
-    deletingId,
-    deleteJadwal,
-    refresh: () => fetchForPeriode(periodeId),
-  }
+  return { periodeId, selectPeriode, data, isLoading, errorMessage, deletingId, deleteJadwal, upsert }
 }

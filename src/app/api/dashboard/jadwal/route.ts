@@ -14,8 +14,13 @@ export async function GET(request: Request) {
 
     const { searchParams } = new URL(request.url)
     const queryPeriodeId = searchParams.get("periodeId")
-    const periodeId = queryPeriodeId ?? (await getPeriodeAkademikAktifId())
 
+    if (queryPeriodeId === "all") {
+      const data = await listJadwalAdmin(null)
+      return apiResponse({ success: true, data, periodeId: "all" })
+    }
+
+    const periodeId = queryPeriodeId ?? (await getPeriodeAkademikAktifId())
     if (!periodeId) {
       return apiResponse({ success: true, data: [], periodeId: null })
     }

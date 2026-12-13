@@ -373,6 +373,8 @@ web-prodi
 │  │  │  │     ├─ edit
 │  │  │  │     │  └─ page.tsx
 │  │  │  │     └─ page.tsx
+│  │  │  ├─ jadwal
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ kabar
 │  │  │  │  ├─ page.tsx
 │  │  │  │  ├─ tambah
@@ -460,6 +462,10 @@ web-prodi
 │  │  │  │  ├─ fasilitas-form.tsx
 │  │  │  │  ├─ fasilitas-list-view.tsx
 │  │  │  │  └─ kategori-manager-dialog.tsx
+│  │  │  ├─ jadwal
+│  │  │  │  ├─ jadwal-form-dialog.tsx
+│  │  │  │  ├─ jadwal-table.tsx
+│  │  │  │  └─ mata-kuliah-combobox.tsx
 │  │  │  ├─ kabar
 │  │  │  │  ├─ kabar-form.tsx
 │  │  │  │  └─ kabar-list-view.tsx
@@ -527,6 +533,7 @@ web-prodi
 │  │  │  │  └─ dosen-list-view.tsx
 │  │  │  ├─ shared
 │  │  │  │  ├─ confirm-dialog.tsx
+│  │  │  │  ├─ dosen-combobox.tsx
 │  │  │  │  ├─ form-field.tsx
 │  │  │  │  ├─ resource-card
 │  │  │  │  │  ├─ card-footer-row.tsx

@@ -106,12 +106,16 @@ function toRowData(resolved: Awaited<ReturnType<typeof resolveReferensi>>, input
 // QUERY
 // ============================================================
 
-export async function listJadwalAdmin(periodeId: bigint): Promise<JadwalAdmin[]> {
+/** periodeId null = tanpa filter (mode "Semua periode" di dashboard). */
+export async function listJadwalAdmin(periodeId: bigint | null): Promise<JadwalAdmin[]> {
   const rows = await prisma.tbl_jadwal.findMany({
-    where: { periode_id: periodeId },
+    where: periodeId !== null ? { periode_id: periodeId } : {},
     include: JADWAL_ADMIN_INCLUDE,
     // Urutan enum Hari di schema.prisma SUDAH Senin..Jumat -- asc di sini otomatis benar.
-    orderBy: [{ hari: "asc" }, { jam_mulai: "asc" }, { kelas: "asc" }],
+    orderBy:
+      periodeId !== null
+        ? [{ hari: "asc" }, { jam_mulai: "asc" }, { kelas: "asc" }]
+        : [{ periode_id: "desc" }, { hari: "asc" }, { jam_mulai: "asc" }, { kelas: "asc" }],
   })
   return rows.map(toJadwalAdmin)
 }
