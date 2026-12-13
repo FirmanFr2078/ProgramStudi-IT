@@ -3,7 +3,7 @@ import { apiResponse, handleApiError } from "@/lib/api-response"
 import { reorderRiset, RisetJenisMismatchError } from "@/database/riset"
 import { risetReorderSchema } from "@/types"
 
-const ROUTE = "/api/dashboard/riset/penelitian/urutan"
+const ROUTE = "/api/dashboard/penelitian/urutan"
 const JENIS = "Penelitian" as const
 
 export async function PATCH(request: Request) {

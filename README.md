@@ -316,6 +316,18 @@ web-prodi
 │  │  │     │     ├─ route.ts
 │  │  │     │     └─ [id]
 │  │  │     │        └─ route.ts
+│  │  │     ├─ penelitian
+│  │  │     │  ├─ route.ts
+│  │  │     │  ├─ urutan
+│  │  │     │  │  └─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
+│  │  │     ├─ pengabdian
+│  │  │     │  ├─ route.ts
+│  │  │     │  ├─ urutan
+│  │  │     │  │  └─ route.ts
+│  │  │     │  └─ [id]
+│  │  │     │     └─ route.ts
 │  │  │     ├─ pengguna
 │  │  │     │  ├─ route.ts
 │  │  │     │  └─ [id]
@@ -330,19 +342,6 @@ web-prodi
 │  │  │     │     └─ route.ts
 │  │  │     ├─ profil
 │  │  │     │  └─ route.ts
-│  │  │     ├─ riset
-│  │  │     │  ├─ penelitian
-│  │  │     │  │  ├─ route.ts
-│  │  │     │  │  ├─ urutan
-│  │  │     │  │  │  └─ route.ts
-│  │  │     │  │  └─ [id]
-│  │  │     │  │     └─ route.ts
-│  │  │     │  └─ pengabdian
-│  │  │     │     ├─ route.ts
-│  │  │     │     ├─ urutan
-│  │  │     │     │  └─ route.ts
-│  │  │     │     └─ [id]
-│  │  │     │        └─ route.ts
 │  │  │     ├─ sdm
 │  │  │     │  ├─ dosen
 │  │  │     │  │  ├─ route.ts
@@ -412,15 +411,14 @@ web-prodi
 │  │  │  ├─ page.tsx
 │  │  │  ├─ pendaftaran
 │  │  │  │  └─ page.tsx
+│  │  │  ├─ penelitian
+│  │  │  │  └─ page.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ periode-akademik
 │  │  │  │  └─ page.tsx
 │  │  │  ├─ profil
 │  │  │  │  └─ page.tsx
-│  │  │  ├─ riset
-│  │  │  │  └─ penelitian
-│  │  │  │     └─ page.tsx
 │  │  │  ├─ sdm
 │  │  │  │  └─ dosen
 │  │  │  │     ├─ page.tsx
@@ -502,6 +500,12 @@ web-prodi
 │  │  │  │  ├─ langkah-card.tsx
 │  │  │  │  ├─ langkah-form-dialog.tsx
 │  │  │  │  └─ langkah-section.tsx
+│  │  │  ├─ penelitian
+│  │  │  │  ├─ columns.tsx
+│  │  │  │  ├─ data-table-features.ts
+│  │  │  │  ├─ data-table.tsx
+│  │  │  │  ├─ penelitian-list-view.tsx
+│  │  │  │  └─ row-drag-handle.tsx
 │  │  │  ├─ pengguna
 │  │  │  │  ├─ pengguna-form-dialog.tsx
 │  │  │  │  ├─ pengguna-table.tsx
@@ -512,13 +516,6 @@ web-prodi
 │  │  │  ├─ profil
 │  │  │  │  ├─ ketua-prodi-preview.tsx
 │  │  │  │  └─ profil-form.tsx
-│  │  │  ├─ riset
-│  │  │  │  └─ penelitian
-│  │  │  │     ├─ columns.tsx
-│  │  │  │     ├─ data-table-features.ts
-│  │  │  │     ├─ data-table.tsx
-│  │  │  │     ├─ penelitian-list-view.tsx
-│  │  │  │     └─ row-drag-handle.tsx
 │  │  │  ├─ sdm
 │  │  │  │  ├─ dosen-form.tsx
 │  │  │  │  └─ dosen-list-view.tsx

@@ -4,7 +4,7 @@ import { parseBigIntId } from "@/lib/ids"
 import { deleteRiset, getRisetByIdAdmin, updateRiset } from "@/database/riset"
 import { risetInputSchema } from "@/types"
 
-const ROUTE = "/api/dashboard/riset/penelitian/[id]"
+const ROUTE = "/api/dashboard/penelitian/[id]"
 const JENIS = "Penelitian" as const
 
 type RouteContext = { params: Promise<{ id: string }> }

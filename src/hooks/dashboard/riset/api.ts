@@ -3,12 +3,10 @@
 // error). Pola respons API-nya sama dengan modul lain:
 // { success, data?, message?, errors? }.
 
-export const RISET_API = "/api/dashboard/riset"
-
-export const RISET_URL = {
-  penelitian: "/dashboard/riset/penelitian",
-  pengabdian: "/dashboard/riset/pengabdian",
-} as const
+// Bukan "/api/dashboard/riset/penelitian" lagi -- route API-nya sudah flat,
+// nggak dikelompokkan di bawah "riset" (sama kayak halaman dashboard-nya).
+export const PENELITIAN_API = "/api/dashboard/penelitian"
+export const PENGABDIAN_API = "/api/dashboard/pengabdian"
 
 export type FieldErrors = Record<string, string[] | undefined>
 

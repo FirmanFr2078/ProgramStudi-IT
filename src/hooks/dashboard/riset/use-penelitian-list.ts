@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import type { RisetAdmin } from "@/types"
 
-import { RISET_API, risetFetch } from "./api"
+import { PENELITIAN_API, risetFetch } from "./api"
 
 export function usePenelitianList() {
   const [data, setData] = useState<RisetAdmin[]>([])
@@ -13,7 +13,7 @@ export function usePenelitianList() {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const muatInti = useCallback(() => {
-    return risetFetch<RisetAdmin[]>(`${RISET_API}/penelitian`).then((result) => {
+    return risetFetch<RisetAdmin[]>(PENELITIAN_API).then((result) => {
       if (result.ok) {
         setData(result.data)
         setErrorMessage(null)
@@ -36,7 +36,7 @@ export function usePenelitianList() {
   async function deletePenelitian(id: string) {
     setDeletingId(id)
     setErrorMessage(null)
-    const result = await risetFetch(`${RISET_API}/penelitian/${id}`, { method: "DELETE" })
+    const result = await risetFetch(`${PENELITIAN_API}/${id}`, { method: "DELETE" })
     setDeletingId(null)
 
     if (!result.ok) {
@@ -57,7 +57,7 @@ export function usePenelitianList() {
     setData(newOrder)
     setErrorMessage(null)
 
-    const result = await risetFetch(`${RISET_API}/penelitian/urutan`, {
+    const result = await risetFetch(`${PENELITIAN_API}/urutan`, {
       method: "PATCH",
       json: { ids: newOrder.map((item) => item.id) },
     })

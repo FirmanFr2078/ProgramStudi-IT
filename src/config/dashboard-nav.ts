@@ -6,6 +6,7 @@ import {
   CalendarClockIcon,
   CalendarDaysIcon,
   CalendarIcon,
+  CalendarRangeIcon,
   ClipboardListIcon,
   FlaskConicalIcon,
   HandshakeIcon,
@@ -49,6 +50,12 @@ export const navGroups: NavGroup[] = [
   {
     label: "Pendidikan",
     items: [
+      {
+        title: "Periode Akademik",
+        url: "/dashboard/periode-akademik",
+        icon: CalendarRangeIcon,
+        permission: "pendidikan:manage",
+      },
       { title: "Jadwal", url: "/dashboard/jadwal", icon: CalendarClockIcon, permission: "pendidikan:manage" },
       { title: "Kalender", url: "/dashboard/kalender", icon: CalendarIcon, permission: "pendidikan:manage" },
       { title: "Kurikulum", url: "/dashboard/kurikulum", icon: BookOpenIcon, permission: "pendidikan:manage" },
@@ -65,8 +72,8 @@ export const navGroups: NavGroup[] = [
   {
     label: "Riset",
     items: [
-      { title: "Penelitian", url: "/dashboard/riset/penelitian", icon: FlaskConicalIcon, permission: "penelitian:manage" },
-      { title: "Pengabdian", url: "/dashboard/riset/pengabdian", icon: HeartHandshakeIcon, permission: "penelitian:manage" },
+      { title: "Penelitian", url: "/dashboard/penelitian", icon: FlaskConicalIcon, permission: "penelitian:manage" },
+      { title: "Pengabdian", url: "/dashboard/pengabdian", icon: HeartHandshakeIcon, permission: "penelitian:manage" },
       { title: "HKI", url: "/dashboard/hki", icon: ShieldCheckIcon, permission: "penelitian:manage" },
     ],
   },

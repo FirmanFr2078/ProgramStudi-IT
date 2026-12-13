@@ -3,7 +3,7 @@ import { apiResponse, handleApiError } from "@/lib/api-response"
 import { createRiset, listRisetAdmin } from "@/database/riset"
 import { risetInputSchema } from "@/types"
 
-const ROUTE = "/api/dashboard/riset/penelitian"
+const ROUTE = "/api/dashboard/penelitian"
 const JENIS = "Penelitian" as const
 
 export async function GET() {

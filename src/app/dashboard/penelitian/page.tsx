@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 import { requirePermissionPage } from "@/lib/auth"
-import { PenelitianListView } from "@/components/dashboard/riset/penelitian/penelitian-list-view"
+import { PenelitianListView } from "@/components/dashboard/penelitian/penelitian-list-view"
 
 export const metadata: Metadata = { title: "Penelitian" }
 

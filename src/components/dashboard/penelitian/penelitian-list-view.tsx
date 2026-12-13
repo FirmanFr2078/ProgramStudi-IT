@@ -88,7 +88,11 @@ export function PenelitianListView() {
               Hapus ({idTerpilih.length})
             </Button>
           )}
-          <Button render={<Link href="/dashboard/riset/penelitian/tambah" />} size="sm">
+          <Button
+            render={<Link href="/dashboard/penelitian/tambah" />}
+            nativeButton={false}
+            size="sm"
+          >
             <Plus className="size-4" />
             Tambah Penelitian
           </Button>

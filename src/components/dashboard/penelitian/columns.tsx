@@ -100,7 +100,7 @@ export function getPenelitianColumns({ dragDisabled, onMintaHapus }: ColumnsOpti
               <MoreHorizontal className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem render={<Link href={`/dashboard/riset/penelitian/${item.id}`} />}>
+              <DropdownMenuItem render={<Link href={`/dashboard/penelitian/${item.id}`} />}>
                 <Pencil className="size-4" />
                 Ubah
               </DropdownMenuItem>
