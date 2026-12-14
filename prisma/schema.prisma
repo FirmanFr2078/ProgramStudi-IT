@@ -588,16 +588,18 @@ enum JenisRiset {
 model tbl_riset {
   id_riset    BigInt     @id @default(autoincrement())
   jenis       JenisRiset
-  judul       String     @db.VarChar(250)
-  skema       String     @db.VarChar(150) // mis. "Penelitian Dasar", "PKM Reguler" -- beda konsep dari sumber_dana
+  judul       String     @db.Text // dulu VarChar(250), sekarang bisa panjang (textarea di form)
+  publikasi   String?    @db.VarChar(300) // nama jurnal atau prosiding, opsional
+  indeksasi   String?    @db.VarChar(100) // mis. "SINTA 2", "Garuda", "Scopus", atau teks bebas, opsional
+  skema       String?    @db.VarChar(150) // sekarang opsional, teks bebas (nama skema hibah berubah tiap tahun)
   ketua       String     @db.VarChar(150)
-  anggota     String[]
+  anggota     Json       @default("[]") // array { nama, peran }, peran: "Dosen" | "Mahasiswa" | null
   tahun       Int
-  sumber_dana String     @db.VarChar(150)
-  luaran      String[] // bukti hasil, teks bebas (mis. "Jurnal SINTA 2 - JOIN Vol 5 No 1, https://...")
+  sumber_dana String?    @db.VarChar(150) // sekarang opsional, teks bebas (dropdown + opsi lainnya diatur di form)
+  luaran      Json       @default("[]") // array { jenis, tautan }, tautan opsional per item
 
   tampil_publik Boolean @default(false)
-  urutan        Int     @default(0) // posisi tampil (hasil drag di dashboard)
+  urutan        Int     @default(0)
 
   created_by_id String?       @db.Uuid
   created_by    tbl_profiles? @relation("RisetCreatedBy", fields: [created_by_id], references: [id_profile], onDelete: SetNull)

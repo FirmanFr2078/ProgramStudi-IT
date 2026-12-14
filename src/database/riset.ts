@@ -1,11 +1,21 @@
 import "server-only"
 
 import type { Prisma } from "@generated/client"
+import { z } from "zod"
 
 import { logEntityMutation, stampCreatedBy, stampUpdatedBy, type Actor } from "@/lib/authorship"
 import { prisma } from "@/lib/prisma"
 import { getPublicUrl } from "@/lib/storage"
-import type { JenisRiset, RisetAdmin, RisetAttribution, RisetInput } from "@/types"
+import {
+  anggotaSchema,
+  luaranSchema,
+  type AnggotaPeneliti,
+  type JenisRiset,
+  type LuaranItem,
+  type RisetAdmin,
+  type RisetAttribution,
+  type RisetInput,
+} from "@/types"
 
 const ENTITY = "tbl_riset"
 
@@ -28,17 +38,35 @@ function toAttribution(
   return row ? { id: row.id_profile, nama: row.nama, foto: resolveFoto(row.foto) } : null
 }
 
+/**
+ * Kolom `anggota`/`luaran` disimpan sebagai Json -- dibaca ulang lewat skema
+ * Zod yang sama dengan validasi input, supaya bentuknya konsisten dan kalau
+ * suatu saat ada data lama/tidak terduga di database, dashboard tidak error,
+ * cukup dianggap daftar kosong.
+ */
+function parseAnggota(value: Prisma.JsonValue): AnggotaPeneliti[] {
+  const parsed = z.array(anggotaSchema).safeParse(value)
+  return parsed.success ? parsed.data : []
+}
+
+function parseLuaran(value: Prisma.JsonValue): LuaranItem[] {
+  const parsed = z.array(luaranSchema).safeParse(value)
+  return parsed.success ? parsed.data : []
+}
+
 function toRisetAdmin(row: RisetRow): RisetAdmin {
   return {
     id: String(row.id_riset),
     jenis: row.jenis,
     judul: row.judul,
+    publikasi: row.publikasi,
+    indeksasi: row.indeksasi,
     skema: row.skema,
     ketua: row.ketua,
-    anggota: row.anggota,
+    anggota: parseAnggota(row.anggota),
     tahun: row.tahun,
     sumberDana: row.sumber_dana,
-    luaran: row.luaran,
+    luaran: parseLuaran(row.luaran),
     tampilPublik: row.tampil_publik,
     urutan: row.urutan,
     createdAt: row.created_at.toISOString(),
@@ -51,12 +79,14 @@ function toRisetAdmin(row: RisetRow): RisetAdmin {
 function toRisetRowData(input: RisetInput) {
   return {
     judul: input.judul,
+    publikasi: input.publikasi,
+    indeksasi: input.indeksasi,
     skema: input.skema,
     ketua: input.ketua,
-    anggota: input.anggota,
+    anggota: input.anggota as Prisma.InputJsonValue,
     tahun: input.tahun,
     sumber_dana: input.sumberDana,
-    luaran: input.luaran,
+    luaran: input.luaran as Prisma.InputJsonValue,
     tampil_publik: input.tampilPublik,
   }
 }
@@ -84,8 +114,6 @@ export async function createRiset(
   input: RisetInput,
   actor: Actor,
 ): Promise<RisetAdmin> {
-  // Data baru selalu ditaruh paling akhir -- admin tinggal drag kalau mau
-  // dipindah ke posisi lain, bukan nebak angka urutan manual.
   const terakhir = await prisma.tbl_riset.aggregate({
     where: { jenis },
     _max: { urutan: true },

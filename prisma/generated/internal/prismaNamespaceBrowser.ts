@@ -431,6 +431,8 @@ export const Tbl_risetScalarFieldEnum = {
   id_riset: 'id_riset',
   jenis: 'jenis',
   judul: 'judul',
+  publikasi: 'publikasi',
+  indeksasi: 'indeksasi',
   skema: 'skema',
   ketua: 'ketua',
   anggota: 'anggota',

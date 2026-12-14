@@ -42,6 +42,8 @@ export type Tbl_risetMinAggregateOutputType = {
   id_riset: bigint | null
   jenis: $Enums.JenisRiset | null
   judul: string | null
+  publikasi: string | null
+  indeksasi: string | null
   skema: string | null
   ketua: string | null
   tahun: number | null
@@ -58,6 +60,8 @@ export type Tbl_risetMaxAggregateOutputType = {
   id_riset: bigint | null
   jenis: $Enums.JenisRiset | null
   judul: string | null
+  publikasi: string | null
+  indeksasi: string | null
   skema: string | null
   ketua: string | null
   tahun: number | null
@@ -74,6 +78,8 @@ export type Tbl_risetCountAggregateOutputType = {
   id_riset: number
   jenis: number
   judul: number
+  publikasi: number
+  indeksasi: number
   skema: number
   ketua: number
   anggota: number
@@ -106,6 +112,8 @@ export type Tbl_risetMinAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  publikasi?: true
+  indeksasi?: true
   skema?: true
   ketua?: true
   tahun?: true
@@ -122,6 +130,8 @@ export type Tbl_risetMaxAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  publikasi?: true
+  indeksasi?: true
   skema?: true
   ketua?: true
   tahun?: true
@@ -138,6 +148,8 @@ export type Tbl_risetCountAggregateInputType = {
   id_riset?: true
   jenis?: true
   judul?: true
+  publikasi?: true
+  indeksasi?: true
   skema?: true
   ketua?: true
   anggota?: true
@@ -243,12 +255,14 @@ export type Tbl_risetGroupByOutputType = {
   id_riset: bigint
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi: string | null
+  indeksasi: string | null
+  skema: string | null
   ketua: string
-  anggota: string[]
+  anggota: runtime.JsonValue
   tahun: number
-  sumber_dana: string
-  luaran: string[]
+  sumber_dana: string | null
+  luaran: runtime.JsonValue
   tampil_publik: boolean
   urutan: number
   created_by_id: string | null
@@ -284,12 +298,14 @@ export type tbl_risetWhereInput = {
   id_riset?: Prisma.BigIntFilter<"tbl_riset"> | bigint | number
   jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringFilter<"tbl_riset"> | string
-  skema?: Prisma.StringFilter<"tbl_riset"> | string
+  publikasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  indeksasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  skema?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
   ketua?: Prisma.StringFilter<"tbl_riset"> | string
-  anggota?: Prisma.StringNullableListFilter<"tbl_riset">
+  anggota?: Prisma.JsonFilter<"tbl_riset">
   tahun?: Prisma.IntFilter<"tbl_riset"> | number
-  sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
-  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  sumber_dana?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  luaran?: Prisma.JsonFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
   urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
@@ -304,11 +320,13 @@ export type tbl_risetOrderByWithRelationInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
-  skema?: Prisma.SortOrder
+  publikasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  indeksasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  skema?: Prisma.SortOrderInput | Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
-  sumber_dana?: Prisma.SortOrder
+  sumber_dana?: Prisma.SortOrderInput | Prisma.SortOrder
   luaran?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
   urutan?: Prisma.SortOrder
@@ -327,12 +345,14 @@ export type tbl_risetWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.tbl_risetWhereInput | Prisma.tbl_risetWhereInput[]
   jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringFilter<"tbl_riset"> | string
-  skema?: Prisma.StringFilter<"tbl_riset"> | string
+  publikasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  indeksasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  skema?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
   ketua?: Prisma.StringFilter<"tbl_riset"> | string
-  anggota?: Prisma.StringNullableListFilter<"tbl_riset">
+  anggota?: Prisma.JsonFilter<"tbl_riset">
   tahun?: Prisma.IntFilter<"tbl_riset"> | number
-  sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
-  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  sumber_dana?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  luaran?: Prisma.JsonFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
   urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
@@ -347,11 +367,13 @@ export type tbl_risetOrderByWithAggregationInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
-  skema?: Prisma.SortOrder
+  publikasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  indeksasi?: Prisma.SortOrderInput | Prisma.SortOrder
+  skema?: Prisma.SortOrderInput | Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
-  sumber_dana?: Prisma.SortOrder
+  sumber_dana?: Prisma.SortOrderInput | Prisma.SortOrder
   luaran?: Prisma.SortOrder
   tampil_publik?: Prisma.SortOrder
   urutan?: Prisma.SortOrder
@@ -373,12 +395,14 @@ export type tbl_risetScalarWhereWithAggregatesInput = {
   id_riset?: Prisma.BigIntWithAggregatesFilter<"tbl_riset"> | bigint | number
   jenis?: Prisma.EnumJenisRisetWithAggregatesFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
-  skema?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
+  publikasi?: Prisma.StringNullableWithAggregatesFilter<"tbl_riset"> | string | null
+  indeksasi?: Prisma.StringNullableWithAggregatesFilter<"tbl_riset"> | string | null
+  skema?: Prisma.StringNullableWithAggregatesFilter<"tbl_riset"> | string | null
   ketua?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
-  anggota?: Prisma.StringNullableListFilter<"tbl_riset">
+  anggota?: Prisma.JsonWithAggregatesFilter<"tbl_riset">
   tahun?: Prisma.IntWithAggregatesFilter<"tbl_riset"> | number
-  sumber_dana?: Prisma.StringWithAggregatesFilter<"tbl_riset"> | string
-  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  sumber_dana?: Prisma.StringNullableWithAggregatesFilter<"tbl_riset"> | string | null
+  luaran?: Prisma.JsonWithAggregatesFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolWithAggregatesFilter<"tbl_riset"> | boolean
   urutan?: Prisma.IntWithAggregatesFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableWithAggregatesFilter<"tbl_riset"> | string | null
@@ -391,12 +415,14 @@ export type tbl_risetCreateInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_at?: Date | string
@@ -409,12 +435,14 @@ export type tbl_risetUncheckedCreateInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_by_id?: string | null
@@ -427,12 +455,14 @@ export type tbl_risetUpdateInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -445,12 +475,14 @@ export type tbl_risetUncheckedUpdateInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -463,12 +495,14 @@ export type tbl_risetCreateManyInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_by_id?: string | null
@@ -481,12 +515,14 @@ export type tbl_risetUpdateManyMutationInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -497,12 +533,14 @@ export type tbl_risetUncheckedUpdateManyInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -525,6 +563,8 @@ export type tbl_risetCountOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  publikasi?: Prisma.SortOrder
+  indeksasi?: Prisma.SortOrder
   skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   anggota?: Prisma.SortOrder
@@ -549,6 +589,8 @@ export type tbl_risetMaxOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  publikasi?: Prisma.SortOrder
+  indeksasi?: Prisma.SortOrder
   skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
@@ -565,6 +607,8 @@ export type tbl_risetMinOrderByAggregateInput = {
   id_riset?: Prisma.SortOrder
   jenis?: Prisma.SortOrder
   judul?: Prisma.SortOrder
+  publikasi?: Prisma.SortOrder
+  indeksasi?: Prisma.SortOrder
   skema?: Prisma.SortOrder
   ketua?: Prisma.SortOrder
   tahun?: Prisma.SortOrder
@@ -667,38 +711,22 @@ export type tbl_risetUncheckedUpdateManyWithoutUpdated_byNestedInput = {
   deleteMany?: Prisma.tbl_risetScalarWhereInput | Prisma.tbl_risetScalarWhereInput[]
 }
 
-export type tbl_risetCreateanggotaInput = {
-  set: string[]
-}
-
-export type tbl_risetCreateluaranInput = {
-  set: string[]
-}
-
 export type EnumJenisRisetFieldUpdateOperationsInput = {
   set?: $Enums.JenisRiset
-}
-
-export type tbl_risetUpdateanggotaInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type tbl_risetUpdateluaranInput = {
-  set?: string[]
-  push?: string | string[]
 }
 
 export type tbl_risetCreateWithoutCreated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_at?: Date | string
@@ -710,12 +738,14 @@ export type tbl_risetUncheckedCreateWithoutCreated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   updated_by_id?: string | null
@@ -737,12 +767,14 @@ export type tbl_risetCreateWithoutUpdated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_at?: Date | string
@@ -754,12 +786,14 @@ export type tbl_risetUncheckedCreateWithoutUpdated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_by_id?: string | null
@@ -800,12 +834,14 @@ export type tbl_risetScalarWhereInput = {
   id_riset?: Prisma.BigIntFilter<"tbl_riset"> | bigint | number
   jenis?: Prisma.EnumJenisRisetFilter<"tbl_riset"> | $Enums.JenisRiset
   judul?: Prisma.StringFilter<"tbl_riset"> | string
-  skema?: Prisma.StringFilter<"tbl_riset"> | string
+  publikasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  indeksasi?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  skema?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
   ketua?: Prisma.StringFilter<"tbl_riset"> | string
-  anggota?: Prisma.StringNullableListFilter<"tbl_riset">
+  anggota?: Prisma.JsonFilter<"tbl_riset">
   tahun?: Prisma.IntFilter<"tbl_riset"> | number
-  sumber_dana?: Prisma.StringFilter<"tbl_riset"> | string
-  luaran?: Prisma.StringNullableListFilter<"tbl_riset">
+  sumber_dana?: Prisma.StringNullableFilter<"tbl_riset"> | string | null
+  luaran?: Prisma.JsonFilter<"tbl_riset">
   tampil_publik?: Prisma.BoolFilter<"tbl_riset"> | boolean
   urutan?: Prisma.IntFilter<"tbl_riset"> | number
   created_by_id?: Prisma.UuidNullableFilter<"tbl_riset"> | string | null
@@ -834,12 +870,14 @@ export type tbl_risetCreateManyCreated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   updated_by_id?: string | null
@@ -851,12 +889,14 @@ export type tbl_risetCreateManyUpdated_byInput = {
   id_riset?: bigint | number
   jenis: $Enums.JenisRiset
   judul: string
-  skema: string
+  publikasi?: string | null
+  indeksasi?: string | null
+  skema?: string | null
   ketua: string
-  anggota?: Prisma.tbl_risetCreateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun: number
-  sumber_dana: string
-  luaran?: Prisma.tbl_risetCreateluaranInput | string[]
+  sumber_dana?: string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: boolean
   urutan?: number
   created_by_id?: string | null
@@ -868,12 +908,14 @@ export type tbl_risetUpdateWithoutCreated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -885,12 +927,14 @@ export type tbl_risetUncheckedUpdateWithoutCreated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -902,12 +946,14 @@ export type tbl_risetUncheckedUpdateManyWithoutCreated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   updated_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -919,12 +965,14 @@ export type tbl_risetUpdateWithoutUpdated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -936,12 +984,14 @@ export type tbl_risetUncheckedUpdateWithoutUpdated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -953,12 +1003,14 @@ export type tbl_risetUncheckedUpdateManyWithoutUpdated_byInput = {
   id_riset?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   jenis?: Prisma.EnumJenisRisetFieldUpdateOperationsInput | $Enums.JenisRiset
   judul?: Prisma.StringFieldUpdateOperationsInput | string
-  skema?: Prisma.StringFieldUpdateOperationsInput | string
+  publikasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  indeksasi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skema?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ketua?: Prisma.StringFieldUpdateOperationsInput | string
-  anggota?: Prisma.tbl_risetUpdateanggotaInput | string[]
+  anggota?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tahun?: Prisma.IntFieldUpdateOperationsInput | number
-  sumber_dana?: Prisma.StringFieldUpdateOperationsInput | string
-  luaran?: Prisma.tbl_risetUpdateluaranInput | string[]
+  sumber_dana?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  luaran?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   tampil_publik?: Prisma.BoolFieldUpdateOperationsInput | boolean
   urutan?: Prisma.IntFieldUpdateOperationsInput | number
   created_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -972,6 +1024,8 @@ export type tbl_risetSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  publikasi?: boolean
+  indeksasi?: boolean
   skema?: boolean
   ketua?: boolean
   anggota?: boolean
@@ -992,6 +1046,8 @@ export type tbl_risetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  publikasi?: boolean
+  indeksasi?: boolean
   skema?: boolean
   ketua?: boolean
   anggota?: boolean
@@ -1012,6 +1068,8 @@ export type tbl_risetSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  publikasi?: boolean
+  indeksasi?: boolean
   skema?: boolean
   ketua?: boolean
   anggota?: boolean
@@ -1032,6 +1090,8 @@ export type tbl_risetSelectScalar = {
   id_riset?: boolean
   jenis?: boolean
   judul?: boolean
+  publikasi?: boolean
+  indeksasi?: boolean
   skema?: boolean
   ketua?: boolean
   anggota?: boolean
@@ -1046,7 +1106,7 @@ export type tbl_risetSelectScalar = {
   updated_at?: boolean
 }
 
-export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "skema" | "ketua" | "anggota" | "tahun" | "sumber_dana" | "luaran" | "tampil_publik" | "urutan" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_riset"]>
+export type tbl_risetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id_riset" | "jenis" | "judul" | "publikasi" | "indeksasi" | "skema" | "ketua" | "anggota" | "tahun" | "sumber_dana" | "luaran" | "tampil_publik" | "urutan" | "created_by_id" | "updated_by_id" | "created_at" | "updated_at", ExtArgs["result"]["tbl_riset"]>
 export type tbl_risetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   created_by?: boolean | Prisma.tbl_riset$created_byArgs<ExtArgs>
   updated_by?: boolean | Prisma.tbl_riset$updated_byArgs<ExtArgs>
@@ -1070,12 +1130,14 @@ export type $tbl_risetPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     id_riset: bigint
     jenis: $Enums.JenisRiset
     judul: string
-    skema: string
+    publikasi: string | null
+    indeksasi: string | null
+    skema: string | null
     ketua: string
-    anggota: string[]
+    anggota: runtime.JsonValue
     tahun: number
-    sumber_dana: string
-    luaran: string[]
+    sumber_dana: string | null
+    luaran: runtime.JsonValue
     tampil_publik: boolean
     urutan: number
     created_by_id: string | null
@@ -1510,12 +1572,14 @@ export interface tbl_risetFieldRefs {
   readonly id_riset: Prisma.FieldRef<"tbl_riset", 'BigInt'>
   readonly jenis: Prisma.FieldRef<"tbl_riset", 'JenisRiset'>
   readonly judul: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly publikasi: Prisma.FieldRef<"tbl_riset", 'String'>
+  readonly indeksasi: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly skema: Prisma.FieldRef<"tbl_riset", 'String'>
   readonly ketua: Prisma.FieldRef<"tbl_riset", 'String'>
-  readonly anggota: Prisma.FieldRef<"tbl_riset", 'String[]'>
+  readonly anggota: Prisma.FieldRef<"tbl_riset", 'Json'>
   readonly tahun: Prisma.FieldRef<"tbl_riset", 'Int'>
   readonly sumber_dana: Prisma.FieldRef<"tbl_riset", 'String'>
-  readonly luaran: Prisma.FieldRef<"tbl_riset", 'String[]'>
+  readonly luaran: Prisma.FieldRef<"tbl_riset", 'Json'>
   readonly tampil_publik: Prisma.FieldRef<"tbl_riset", 'Boolean'>
   readonly urutan: Prisma.FieldRef<"tbl_riset", 'Int'>
   readonly created_by_id: Prisma.FieldRef<"tbl_riset", 'String'>
